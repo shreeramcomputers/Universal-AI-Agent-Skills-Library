@@ -3,7 +3,7 @@ name: mariadb-database-engineering
 description: Design, inspect, migrate, optimize, and validate MariaDB/MySQL schemas, queries, transactions, and data workflows.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -59,6 +59,16 @@ For projects that begin with mock/sample data or change database providers, foll
 - Avoid storing unnecessary personal data. Apply access control, encryption where appropriate, retention limits, and safe deletion procedures.
 - Never put production credentials, dumps, or personal records into source control.
 - Validate SQL mode, collation, time zone, transaction semantics, and version-specific syntax against the real target.
+
+## Business-record and ledger integrity
+
+- Model customers, suppliers, sales, invoices, payments, payment allocations, purchases, and ledger postings as distinct entities with explicit foreign-key relationships and ownership scope where appropriate.
+- Enforce uniqueness for business references and idempotency keys at the database boundary. Application-level duplicate checks alone are vulnerable to concurrent requests.
+- Keep invoice/payment allocation separate from the payment event itself. Define constraints that prevent one allocation or payment event from being posted twice, while supporting approved partial and multi-invoice allocations.
+- Use exact numeric types for money and explicit currency/rounding rules. Do not derive authoritative financial values from browser-submitted totals.
+- Use transactions and suitable row-level locking or atomic conditional updates for balance-affecting operations. Test concurrent requests, deadlocks, rollback, retry, and partial failure against the actual storage engine and isolation level.
+- Preserve immutable source events and linked reversals/corrections. Build independent reconciliation queries or fixtures that compare source events, allocations, subledgers, and report totals.
+- Keep customer receivables and supplier payables separate in schema, constraints, queries, and reporting. Do not rely on a shared contact/mobile field to infer that two records represent the same legal or accounting party.
 
 ## Output
 
