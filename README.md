@@ -22,6 +22,7 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [One-time persistent-memory setup prompt](docs/AI_CUSTOM_INSTRUCTION.md)
 - [Personal Assistant context export, review and import](docs/PERSONAL_ASSISTANT_DATA_WORKFLOW.md)
 - [Website/software legal and project page standard](docs/WEBSITE_PROJECT_PAGE_STANDARD.md)
+- [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
 
 ## Quick start
 
