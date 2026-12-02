@@ -3,7 +3,7 @@ name: financial-data-governance
 description: Govern financial records, credit data, statements, calculations, account matching, AI access, and consent across personal or business finance systems.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -47,6 +47,15 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not expose credentials, account numbers, full identity numbers, or unnecessary transaction descriptions in prompts and logs.
 - Do not present estimates, readiness indicators, or internal scores as official bureau scores or guaranteed outcomes.
 - Distinguish educational information from regulated financial, tax, investment, lending, or legal advice; escalate when professional review is required.
+
+## Customer identity and business-record matching
+
+- Do not automatically merge customer, supplier, or account records solely because a mobile number, email address, name, or address matches. Shared, recycled, family, and business contact details are possible; treat matches as candidates for human review.
+- Preserve provenance for imported, user-entered, institution-reported, calculated, inferred, and AI-suggested values. A normalized value must remain traceable to its source and as-of date.
+- Keep receivable, payable, cash/bank, revenue, expense, and wallet concepts distinct. Do not infer that a customer credit and supplier payable can be offset without an approved accounting rule and traceable allocation.
+- Make correction and export permissions explicit and enforce them server-side. Record who requested, approved, and performed sensitive changes or exports, and why.
+- Keep AI access read-only and least-privileged by default. AI-generated matches, classifications, summaries, and proposed corrections must remain suggestions until validated by an authorized person and rechecked by the server.
+- Test shared contact details, duplicate imports, conflicting source values, stale records, incorrect merges, unauthorized exports, and audit-history completeness with synthetic data.
 
 ## Output
 
