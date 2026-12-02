@@ -21,7 +21,7 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.0.0
+AI Repository Context Version: 1.1.0
 Catalogue version: 4.0.0
 Latest commit: record the exact SHA actually inspected; never copy a stale example SHA.
 ```
