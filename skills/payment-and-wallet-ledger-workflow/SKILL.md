@@ -3,7 +3,7 @@ name: payment-and-wallet-ledger-workflow
 description: Design and review payment, wallet, refund, cashback, settlement, and ledger workflows with reliable evidence and reconciliation.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -49,6 +49,17 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Separate customer funds, platform revenue, fees, commissions, cashback, and accounting balances.
 - Make refund eligibility, funding source, approval roles, timing, and disclosures explicit. Do not assume all top-ups or transfers are refundable/non-refundable.
 - Obtain qualified legal/compliance review for regulated payment, lending, deposit-taking, stored value, or custody activities.
+
+## Business-system ledger integrity
+
+When a business application combines customers, sales, invoices, payments, supplier purchases, and account statements:
+
+- Define one canonical financial event for each real-world movement or obligation. A payment allocated to an invoice must not also be posted as a second standalone customer receipt unless the accounting model explicitly requires a separate, linked posting.
+- Keep customer receivables and supplier payables as distinct subledgers. Do not net them together merely because the same person or business appears on both sides.
+- Model partial and multiple allocations explicitly: one payment may settle several invoices, and one invoice may be settled by several payments. Preserve unallocated amounts as unapplied credits only when the approved accounting rules allow it.
+- Record opening balances, adjustments, write-offs, and corrections with source, actor, timestamp, reason, approval where required, and linked compensating entries. Do not silently edit historical totals.
+- Reconcile source events, invoice allocations, customer/supplier subledgers, cash/bank or payment-provider evidence, and reports. A dashboard total is a derived view, not an independent source of truth.
+- Define whether each event affects cash/bank, receivable/payable, revenue/expense, tax, inventory, and wallet balances; document the posting matrix before implementation.
 
 ## Output
 
