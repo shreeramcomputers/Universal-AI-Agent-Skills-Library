@@ -3,7 +3,7 @@ name: php-shared-hosting-engineering
 description: Build, audit, secure, and optimize PHP applications on shared or restricted hosting without assuming root access or a specific hosting provider.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -68,6 +68,21 @@ Verify these facts from the real target account before implementation or deploym
 Do not use remembered numbers as production values. Include the exact observed setting and where it was observed. If a setting cannot be verified, mark it UNVERIFIED.
 
 For restricted hosting, do not assume root access, Redis, Docker, daemons, shell access, or extensions beyond those proven available. Use cron only for short, idempotent jobs if the provider supports it.
+
+## Public entry points and private application structure
+
+- Prefer the existing framework's supported router and bootstrap. Do not impose a custom front controller on an established framework.
+- For a small custom PHP application, consider a single public front controller with an explicit route allowlist.
+- Keep controllers, services, templates, configuration, and reusable backend modules outside the actual document root wherever the host permits.
+- Expose only intentional public entry points and static assets.
+- Resolve private include paths from trusted server configuration, never directly from request parameters.
+- Reject path traversal and verify canonical resolved paths before reading or serving files.
+- Do not expose internal PHP files merely because they lack sensitive-looking filenames.
+- Test direct HTTP access to private files, configuration, logs, backups, and uploaded content.
+- Preserve existing API routes and public response contracts during architectural restructuring.
+- Record any hosting limitation that prevents the intended private/public separation.
+
+Do not claim private-file protection without direct-access tests.
 
 ## Output
 
