@@ -26,7 +26,7 @@ Applies to websites, web apps, admin panels, customer portals, browser tools, an
 
 ### 1.2 Directory and common-file architecture
 - Identify the actual document root and application entry points; do not assume its name.
-- Keep secrets, private configuration, application internals, logs, backups, SQL dumps, private uploads, and sensitive data outside the public document root wherever supported.
+- Keep `.env` files, secrets, private configuration, application internals, logs, backups, SQL dumps, private uploads, and sensitive data outside the public document root wherever supported.
 - Treat HTML, CSS, JavaScript, source maps, public JSON, and downloadable assets as public. Never place credentials or internal secrets there.
 - Load private configuration server-side through trusted paths. Never build include paths from untrusted request data.
 - Use least-privilege filesystem permissions. Hidden names and obscure directories are not security controls.
@@ -132,6 +132,9 @@ Verify product-wide UI consistency, responsive behavior, accessibility basics, s
 - Prefer deterministic workflows for payments, identity, permissions, deletion, and other high-impact operations; use AI for assistance, not as the sole authority.
 - Validate model output before using it in commands, SQL, code, URLs, API calls, or user-visible factual claims.
 - Apply budget, token, rate, timeout, retry, and output limits. Do not trade away security or correctness merely to reduce cost.
+- Route tasks by required quality and data sensitivity. Verify current model availability, pricing, free-tier limits, and terms from provider documentation, and confirm quality on a representative sample before switching to a cheaper model.
+- Do not send personal, identity, financial, or customer data to external AI/API services unless the owner approved it and the provider's current data-use, retention, and training terms were verified. Minimize or redact first, and keep API keys server-side.
+- Use AI only where it solves a verified problem; prefer simpler deterministic logic when it is cheaper, faster, and more private.
 - Log operational metadata safely without storing prompts, secrets, or personal data unnecessarily.
 
 ## 12. GitHub, CI/CD, and release engineering
