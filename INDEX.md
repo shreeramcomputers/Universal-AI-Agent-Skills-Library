@@ -6,8 +6,26 @@
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
 
-**Repository purpose:** Public, reusable AI agent skills and shared operating rules.  
-**Catalogue version:** 4.0.0 | **Skills listed:** 45
+**Repository purpose:** Public, reusable AI agent skills and shared operating rules.
+
+## AI knowledge freshness check
+
+Before using saved repository knowledge:
+1. Read this `INDEX.md` first and record **AI Repository Context Version**.
+2. Check the repository's latest `main` commit SHA and read the current `CATALOG.json` version and Skill count.
+3. Compare both the context version and commit SHA with the values saved in the AI's persistent memory.
+4. If the context version changed, re-read this index and all sections it routes to; refresh the saved summary and Skill index.
+5. If the commit SHA changed but the context version did not, inspect the commits/diff since the saved SHA. Refresh any affected Skill entries or rules; do not assume nothing changed.
+6. If only the catalogue version changed, refresh the Skills inventory and relevant routing.
+7. Save the new version, catalogue version, inspected commit SHA, and inspection date only after the source was successfully read. If the platform cannot save persistent memory, say so.
+8. Do not claim background synchronization. Re-check on initialization, when asked, or when freshness matters.
+
+```text
+Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
+AI Repository Context Version: 1.0.0
+Catalogue version: 4.0.0
+Latest commit: record the exact SHA actually inspected; never copy a stale example SHA.
+```
 
 ## 1. Repository purpose and boundaries
 
