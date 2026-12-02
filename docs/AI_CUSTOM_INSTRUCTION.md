@@ -1,11 +1,14 @@
 # AI Repository Connection — Custom Instruction
 
+**Initialization Prompt Version:** 1.1.0 | **Aligned AI Repository Context Version:** 1.1.0 | **Updated:** 2026-12-02
+
+
 ## Short custom instruction
 
 Paste this single line into your AI client's Custom Instructions:
 
 ```text
-Use https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library as my AI Skills source; read CATALOG.json, then load the relevant SKILL.md and shared rules before acting.
+Use https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library as my AI Skills source; read INDEX.md first, compare its Context Version, Catalogue Version and latest commit SHA with persistent memory, refresh changed knowledge, then load the task-relevant SKILL.md and shared rules.
 ```
 
 ## What the line does
