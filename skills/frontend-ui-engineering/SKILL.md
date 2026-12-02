@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Design and implement coherent, production-ready web interfaces and design systems. Use for pages, dashboards, forms, navigation, responsive layouts, and UI refactoring.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -36,6 +36,17 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 10. Test with real content and interaction, not only static screenshots.
 ## Mandatory architecture
 Apply SKILL_RULES.md section 1 to every website or browser-based product. Sensitive files, credentials, environment configuration, logs, backups, and private data must stay outside the real document root wherever the host supports it. Verify direct URL access before claiming protection.
+## Design-to-preview gate
+
+For substantial web products, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Inspect the existing design system, routes, page shell, shared header/footer/navigation, components, and assets before adding new patterns.
+- Prepare a short design brief: user/role map, page map, design references, typography/color/spacing tokens, reusable components, and responsive behavior.
+- Prototype with synthetic data and label simulated authentication, persistence, and integrations clearly.
+- Run the supported build first. Preview only the successfully built revision; verify that the preview is not showing an older or different version.
+- Test real interactions at supported phone, tablet, and desktop widths, including long content, tables, forms, dialogs, keyboard-only use, focus, loading, empty, and error states.
+- A screenshot or successful build alone does not establish functional, responsive, or accessibility correctness.
+
 ## Rules
 - Do not invent brand guidelines or duplicate existing design tokens.
 - Do not put secrets or private business logic in client bundles or source maps.
