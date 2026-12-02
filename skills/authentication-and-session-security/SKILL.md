@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -62,6 +62,14 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 - Require re-authentication or step-up MFA for high-risk actions when justified.
 - Account recovery must not be weaker than normal authentication. Revoke lost devices/sessions and notify the account owner.
 - Never log passwords, OTPs, access tokens, MFA secrets, recovery codes, or full session identifiers.
+
+## MFA/TOTP provisioning transport
+
+- Treat a TOTP provisioning secret as an authentication credential. Never place it in a URL path or query string, redirect target, browser history, referrer, analytics event, support log, or ordinary application log.
+- Prefer generating the provisioning QR locally or returning it through a narrowly scoped, authenticated enrollment response with no-store caching and appropriate response/referrer protections. Do not send the secret to an unapproved third-party QR service.
+- Show the secret only during the controlled enrollment window. Do not expose it again in routine account views or logs.
+- Do not replace or invalidate an existing MFA factor until the new factor has been successfully verified, unless the approved recovery procedure explicitly requires otherwise.
+- Test enrollment, confirmation, cancellation, expiry, replay, session loss, and recovery. Inspect browser history, network requests, referrer behavior, proxy/application logs, and analytics payloads for secret leakage.
 
 ## Output
 
