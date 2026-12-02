@@ -3,7 +3,7 @@ name: github-delivery
 description: Prepare safe Git commits, pull requests, repository documentation, CI, releases, and deployment workflows.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -37,6 +37,18 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 9. Do not automate production deployment before access, target paths, secrets, compatibility, backup, approval, and rollback are verified.
 10. Do not add or change a license without the rights holder's explicit choice. Public visibility alone does not grant reuse rights.
 11. Protect against force pushes, stale branch updates, concurrent writes, and accidental commits to the default branch.
+
+## Read-before-write and read-back
+
+For multi-file or application changes, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Resolve the live repository, base branch/commit, target branch, current file revision, open PRs, and required checks before editing.
+- Fetch the complete relevant file and inspect its dependencies before patching. Do not construct a replacement from a partial excerpt.
+- Prefer narrow patches. Use whole-file replacement only when the complete intended file is available and replacement is explicitly within scope.
+- Check the target revision again before writing; refresh and re-evaluate if the branch or file changed since inspection.
+- Avoid concurrent writes to the same path and verify each sequential write result.
+- Read every changed file back from the target branch, inspect the full diff for accidental changes/private data, and confirm the resulting commit and PR state.
+- Keep build, preview, approval, merge, publish, and deployment as separate lifecycle states. Never infer one from another.
 
 ## Verify delivery
 12. After writes, verify repository, branch, commit SHA, changed file paths, visibility, and pull-request state.
