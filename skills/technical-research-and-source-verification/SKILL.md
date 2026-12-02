@@ -3,7 +3,7 @@ name: technical-research-and-source-verification
 description: Research technical, legal, product, and operational questions using current primary sources and traceable evidence. Use when facts may change or consequential decisions require verification.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -40,5 +40,21 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not invent citations, version numbers, legal interpretations, or test results.
 - Label every important claim VERIFIED, UNVERIFIED, ASSUMPTION, or ESTIMATE.
 - State when authoritative evidence could not be accessed.
+## Legal and policy research boundary
+
+When researching website, software, or application legal pages:
+
+1. Read the shared [Website Project Page Standard](../../docs/WEBSITE_PROJECT_PAGE_STANDARD.md).
+2. Establish the actual legal operator, jurisdiction, product, audience, business model, and service role.
+3. Identify actual data collection, processing, storage, analytics, cookies, payment flows, third-party processors, retention, and support channels.
+4. Research applicable official laws, regulations, regulator guidance, and effective dates.
+5. Map each legal statement to an authoritative source and distinguish binding requirements from guidance.
+6. Separate legal requirements, engineering recommendations, business choices, and unknowns.
+7. Do not invent registrations, licences, certifications, intermediary status, refund rights, or compliance claims.
+8. Do not copy generic legal boilerplate as proof of compliance.
+9. Recommend qualified local counsel review for consequential legal documents.
+
+This workflow supports evidence-based research and technical documentation; it does not replace legal advice.
+
 ## Output
 Provide research question, as-of timestamp/timezone, findings, source URLs with claim mapping, disagreements, confidence, implications, and open questions.
