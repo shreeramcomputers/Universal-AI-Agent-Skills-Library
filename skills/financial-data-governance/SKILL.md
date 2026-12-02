@@ -3,7 +3,7 @@ name: financial-data-governance
 description: Govern financial records, credit data, statements, calculations, account matching, AI access, and consent across personal or business finance systems.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -39,9 +39,87 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 7. Keep AI access read-only and scoped by default. Require explicit approval and server-side revalidation before actions or record changes.
 8. Test data leakage, wrong-currency/timezone handling, statement duplication, rounding, stale data, and calculation edge cases.
 
+
+## Loan, debt, and borrowed-fund utilisation governance
+
+Use this workflow when reviewing personal or business loans, multiple liabilities, debt consolidation, third-party loan payments, private borrowing, or tracking the use of newly disbursed loan proceeds.
+
+### 1. Build a liability register
+
+For each liability, maintain a separate record with:
+- Unique internal reference; lender/creditor; product/type; currency; and source document.
+- Legal borrower/account holder, actual beneficiary, person making repayments, and any guarantor/co-borrower as separate roles. Never collapse these roles into one person.
+- Original principal, current principal outstanding, accrued interest, fees/charges, interest method/rate, APR where available, EMI/installment, frequency, due date, remaining term, and as-of date.
+- Whether interest-bearing, interest-free, revolving, secured, disputed, overdue, or subject to a flexible repayment arrangement.
+- Evidence status for every material field: verified from current statement/agreement, user-confirmed, calculated, estimated, or unknown.
+
+Do not infer a repayment date from an EMI amount, infer an interest rate from a payment amount, or treat a bureau-reported balance as a current foreclosure quote.
+
+### 2. Track disbursed loan proceeds separately
+
+Treat borrowed funds as a liability and not as income, revenue, profit, or available surplus. Create a loan-utilisation register for each disbursement with:
+- Net amount actually credited, credit date, bank/source evidence, loan reference, and the stated contractual purpose.
+- Opening unspent balance; each proposed, pending, completed, reversed, or failed use; amount; date; payee; purpose; payment reference; and supporting receipt/closure evidence.
+- Running available balance, reconciled to the source bank account. Never count a proposed or failed payment as completed expenditure.
+
+Keep the loan-utilisation register distinct from the general cashbook, business sales, monthly EMI register, and liability register. Record transfers between own accounts as transfers, not expenses. Record loan principal and interest separately when the accounting system supports it.
+
+### 3. Check purpose, authority, and third-party payments before use
+
+Before allocating proceeds, inspect the signed agreement, Key Fact Statement, application declarations, sanction conditions, and lender instructions. Identify restrictions on end-use, refinancing, related-party payments, and third-party loan closures.
+
+- Do not assume that a new loan may be used to repay a different lender, a family member's loan, or a private creditor.
+- Do not assume that a payment from borrowed proceeds qualifies as "own funds" for foreclosure pricing or eligibility.
+- Obtain written lender clarification/approval where the purpose or third-party payment is unclear or restricted. A verbal assurance, AI interpretation, or payment-app success screen is not written approval.
+- Confirm the receiving lender accepts payment from the proposed payer/account and identify whose name/account will receive the closure letter, NOC, or lien release.
+- Pause only the disputed allocation; continue safe, independent reconciliation and do not represent the payment as authorised.
+
+### 4. Compare debt consolidation on both cost and cash flow
+
+Use current, date-stamped statements and written foreclosure quotes. Compare:
+- Existing scheduled future payments and their principal/interest components.
+- Exact foreclosure amounts, accrued interest through the proposed payment date, fees, taxes, and any overdue amounts.
+- New loan net disbursement, processing/other deductions, nominal rate, APR, tenure, EMI schedule, total scheduled repayment, prepayment/foreclosure terms, and first due date.
+- Monthly cash-flow change, total cost difference, term extension, and remaining liquidity.
+
+Show total-cost impact separately from EMI relief. Lower EMI does not prove lower total interest or a cheaper loan. Do not compare a principal balance with a foreclosure quote or compare APR with a flat-rate figure as if they were the same measure. State assumptions and calculation dates, and recompute if the payoff date or quote changes.
+
+### 5. Reconcile payments and balances
+
+For every payment, preserve the initiating account, beneficiary/payee, amount, timestamp/date, bank/provider reference, status, and receipt. Use explicit states such as proposed, initiated, pending, settled, failed, reversed, and disputed. A screenshot, payment intent, SMS, or user-entered claim alone does not prove settlement.
+
+After a debt payment, obtain the creditor's updated ledger/statement. For a claimed full closure, verify zero balance and the applicable closure/NOC/release document. Continue scheduled payments until the lender confirms closure and the mandate/auto-debit status is safely resolved. Avoid duplicate payments during pending settlement.
+
+Use a running-balance equation for each ledger and reconcile it to source statements. Never deduct the same payment twice, silently rewrite historical entries, or mix principal, interest, penalty, and fees into one unexplained amount.
+
+### 6. Prioritise without inventing certainty
+
+Compare effective borrowing cost, contractual due dates, penalties, security/collateral risk, legal obligations, creditor flexibility, and household/business cash-flow capacity. Zero-interest or flexible debts should not automatically outrank interest-bearing debts, but do not recommend a repayment order from rate alone when a due date, default risk, legal obligation, or lender restriction changes the decision. Keep emergency liquidity and essential operating cash visible; do not assume all unspent proceeds are free to use.
+
+### 7. Required output
+
+Provide a dated liability table, source/evidence status, utilisation ledger with opening and closing balance, consolidation comparison, unresolved permissions/quotes, payment reconciliation status, affordability/cash-flow risks, and a clear next action. Clearly label verified facts, user-confirmed facts, calculations, estimates, assumptions, and unknowns.
+
+### 8. Minimum calculation and regression checks
+
+- Disbursement reconciliation: net credit = sum of completed allocations + remaining unspent balance, adjusted only for documented reversals/credits.
+- Liability roll-forward: opening balance + additions + accrued charges - verified payments/credits = closing balance, using the lender's stated accounting method.
+- EMI schedule: independently sum all scheduled instalments; account for a different final instalment and rounding.
+- Consolidation: compare same-date payoff amounts and future payment horizons; disclose any mismatched dates or missing quotes.
+- Duplicate detection: one payment reference cannot reduce the same liability more than once.
+- Role separation: legal borrower, beneficiary, payer, and guarantor remain distinct in reports and exports.
+- State handling: pending, failed, reversed, or unverified transactions do not reduce confirmed outstanding balances.
+- Privacy: redact account identifiers and personal/financial data from public examples, prompts, logs, and test fixtures; use synthetic data.
+
 ## Rules
 
 - Do not infer a fact as verified merely because it appears in a model-generated summary.
+- Do not treat borrowed proceeds as income or available surplus; track contractual purpose, disbursement, each allocation, and unspent balance separately.
+- Keep legal borrower, beneficiary, payer, guarantor, and account holder as distinct roles.
+- Do not recommend or record a third-party/related-party loan payoff as authorised without checking the contract and obtaining written lender clarification where needed.
+- Do not assume borrowed funds count as own funds for foreclosure fees or eligibility.
+- Distinguish EMI relief from total-cost savings; show both and state the comparison date and assumptions.
+- Do not mark a liability closed until the creditor's records and required closure evidence confirm it.
 - Display the source and date for balances, limits, liabilities, and transaction values.
 - Protect credit reports and financial statements as sensitive data. Do not send them to unverified AI providers.
 - Do not expose credentials, account numbers, full identity numbers, or unnecessary transaction descriptions in prompts and logs.
