@@ -3,7 +3,7 @@ name: spec-driven-development
 description: Turn ambiguous requests into an approved, testable specification before implementation. Use for new products, major features, migrations, integrations, and high-risk changes.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -35,6 +35,16 @@ A request is ambiguous, spans multiple components, changes public behavior, touc
 7. Write observable acceptance criteria. Include positive, negative, boundary, concurrency, authorization, accessibility, and recovery cases.
 8. Obtain explicit owner approval for the specification before implementation when the change is material.
 9. Keep the approved spec versioned. Record scope changes and re-approve changes that affect risk, cost, schedule, security, or externally visible behavior.
+## Application delivery gates
+
+For substantial website, app, API, or integration work, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Confirm whether an existing project/app must be upgraded or a genuinely new one is required before specifying a greenfield solution.
+- Include actors, routes/screens, data ownership, permission boundaries, integration contracts, failure states, and observable acceptance tests in the specification.
+- Separate prototype/mock-data acceptance from real-data, production, and publication acceptance.
+- Make build, preview, data-promotion, release, and deployment gates explicit; approval for one gate does not approve later gates.
+- Revisit and re-approve the specification when scope, data movement, permissions, cost, or externally visible behavior materially changes.
+
 ## Rules
 - A spec describes desired behavior; it is not proof that behavior exists.
 - Do not turn examples or inferred preferences into approved requirements.
