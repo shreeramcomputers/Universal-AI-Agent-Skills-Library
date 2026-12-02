@@ -19,6 +19,7 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [English guide for all 45 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
 - [Hinglish guide for all 45 Skills](docs/ALL_SKILLS_GUIDE_HINGLISH.md)
 - [Connect an AI agent directly to this GitHub repository](docs/AI_REPOSITORY_CONNECTION.md)
+- [One-time persistent-memory setup prompt](docs/AI_CUSTOM_INSTRUCTION.md)
 - [Personal Assistant context export, review and import](docs/PERSONAL_ASSISTANT_DATA_WORKFLOW.md)
 - [Website/software legal and project page standard](docs/WEBSITE_PROJECT_PAGE_STANDARD.md)
 
