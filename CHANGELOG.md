@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a shared, vendor-neutral application delivery lifecycle for project discovery, specification, design, synthetic-data prototyping, read-before-write changes, build/preview testing, real-data promotion gates, and versioned release verification.
+- Upgraded ten existing Skills to reference the lifecycle and add task-specific discovery, UI, database, API/MCP, security, browser QA, and release gates; no new Skill IDs were added.
+- Updated the installer and release archive to include the shared lifecycle guide, with tests for installed guide availability and conflict preservation.
 - Corrected the v4.0.0 roadmap and catalogue so the published documentation consistently describes all 45 skills and the canonical `AI_CONTEXT.md` template.
 - Updated the Personal Assistant Context Steward with an explicit, privacy-safe end-of-task context gap check.
 
