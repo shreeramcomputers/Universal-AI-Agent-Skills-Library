@@ -3,7 +3,7 @@ name: observability-and-incident-response
 description: Design actionable logs, metrics, traces, alerts, and incident workflows. Use when operating production services, investigating outages, or improving reliability.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -45,5 +45,18 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not erase or rewrite incident evidence.
 - Distinguish mitigation from permanent resolution.
 - Never claim service recovery without verification.
+## Business-integrity signals
+
+For systems that manage operational workflows and financial records, consider actionable, privacy-safe indicators such as:
+
+- Age and count of pending or stuck workflow items, grouped by bounded status/reason labels.
+- Duplicate payment or duplicate business-reference attempts and idempotency conflicts.
+- Payment-to-invoice allocation failures and reconciliation mismatches between source events, subledgers, statements, and reports.
+- Correction requests awaiting review, rejected corrections, and privileged manual overrides.
+- Upload/download failures, notification delivery failures, and external-provider callback delays.
+- Failed or delayed scheduled jobs that affect balances, invoices, statements, or customer-visible status.
+
+Define thresholds from observed baseline and business impact; do not invent universal alert limits. Logs and metrics must not include TOTP secrets, session tokens, full identity/account numbers, payment credentials, or unnecessary customer details. Use opaque correlation IDs and bounded-cardinality labels. Test alert routing and runbooks with synthetic events.
+
 ## Output
 Provide SLO/SLA assumptions, telemetry plan, alert/runbook map, incident timeline, verified impact, remediation, and follow-up actions.
