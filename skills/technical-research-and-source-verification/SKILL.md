@@ -3,7 +3,7 @@ name: technical-research-and-source-verification
 description: Research technical, legal, product, and operational questions using current primary sources and traceable evidence. Use when facts may change or consequential decisions require verification.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -42,3 +42,21 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - State when authoritative evidence could not be accessed.
 ## Output
 Provide research question, as-of timestamp/timezone, findings, source URLs with claim mapping, disagreements, confidence, implications, and open questions.
+
+## AI provider and model verification record
+
+When comparing hosted AI providers, models, gateways, or free tiers, record each provider/model separately:
+
+- Provider and exact model identifier/version.
+- Free consumer web access versus API free tier; never treat them as equivalent.
+- Authentication and API-key requirements.
+- Pricing, quotas, rate limits, overage behavior, and billing triggers.
+- Commercial-use terms and model/provider licence.
+- Data retention, training use, privacy terms, and available data controls.
+- Supported regions, account eligibility, and availability restrictions.
+- Deprecation/support status and relevant version dates.
+- Official source URL, source publication/update date, date checked, and unresolved conflicts.
+
+Use current official pricing, API, terms, privacy, and model documentation. Mark unsupported fields `UNVERIFIED`; do not infer them from a marketing page or a free consumer plan.
+
+Never describe a service as `free`, `unlimited`, `keyless`, or commercially permitted unless the exact API/model and current official terms support that claim. Recheck immediately before implementation or customer-facing claims.
