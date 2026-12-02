@@ -3,7 +3,7 @@ name: ci-cd-and-release-engineering
 description: Design, review, and maintain reliable CI/CD pipelines, build automation, artifact provenance, release controls, and rollback. Use for repository workflows and software delivery.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -33,6 +33,15 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 7. Use reproducible builds when practical. Avoid untrusted scripts, pull-request code with privileged tokens, and unsafe cache poisoning.
 8. Stage releases, run smoke/health checks, monitor, and define automatic or manual rollback.
 9. Document recovery from partial deployment, migration failure, bad artifacts, and revoked credentials.
+## Version promotion and release states
+
+For hosted builders and generated applications, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Track the exact source revision, build identifier, preview version, artifact checksum, target environment, and published version where the platform exposes them.
+- Keep saving/editing, building, previewing, approving, publishing, and deploying as distinct states.
+- Confirm which version is selected for publication; never assume the latest edit or successful build automatically changes the live product.
+- Require release approval for the exact version and target. Keep rollback or forward-recovery available and verify the live version after release.
+
 ## Rules
 - Do not publish artifacts from untrusted pull requests using production secrets.
 - Do not store secrets in YAML, repository text, logs, or artifacts.
