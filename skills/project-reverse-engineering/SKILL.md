@@ -3,7 +3,7 @@ name: project-reverse-engineering
 description: Understand and safely improve an existing software system before changing or replacing it.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -53,3 +53,17 @@ For app builders, hosted workspaces, and repository-backed products, follow the 
 12. Separate confirmed defects, security findings, design risks, technical debt, and optional improvements.
 13. List inspected, changed, tested, untested, and blocked areas explicitly.
 14. Do not claim the system is fully audited if parts were inaccessible or not tested.
+
+## Archive comparison and dependency-removal evidence
+
+When comparing ZIPs, backups, releases, or supplied source snapshots:
+
+1. Treat each archive as an independent snapshot. Record its supplied name, size, source, and inspection date; do not infer that the newest filename is the production version.
+2. Normalize relative paths and compare file content using SHA-256. Report added, removed, modified, unchanged, and duplicate-content files separately. Timestamps and filenames are supporting metadata, not content identity.
+3. Inspect archive metadata before extraction. Enforce limits for compressed size, expanded size, entry count, path depth, nested archives, and individual file size. Reject path traversal entries and handle symlinks explicitly. Do not execute unknown archive contents merely to inspect them.
+4. Identify executable, configuration, credential-like, database, backup, and user-upload files for extra review. Never publish secrets or private/customer data in the report.
+5. Before recommending removal of an endpoint, file, table, or feature, inspect static references, dynamic includes/autoloading, route registries, reflection, JS fetch/AJAX, cURL/API clients, mobile applications, scheduled jobs, webhooks, rewrite rules, deployment scripts, and authorized access logs where available.
+6. Distinguish `NOT FOUND`, `NOT ACCESSIBLE`, `NOT INDEXED`, and `NOT SEARCHED`. A missing reference in one archive or text search is not proof that a resource is unused.
+7. Prefer a reversible disable/quarantine period with monitoring and rollback over immediate deletion. Require owner approval for destructive removal and verify post-change behavior.
+
+For each removal candidate, provide a dependency-evidence table, observed traffic/use window, affected callers, rollback procedure, and checks still not run.
