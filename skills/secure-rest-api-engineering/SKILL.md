@@ -3,7 +3,7 @@ name: secure-rest-api-engineering
 description: Design, implement, test, and review secure REST/JSON APIs with clear contracts, authentication, authorization, abuse controls, and reliable error handling.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -75,6 +75,22 @@ For APIs backing a hosted or generated app, follow the shared [Application Deliv
 - For user-controlled outbound URLs, defend against SSRF, private/link-local/loopback addresses, unsafe schemes, redirects, DNS rebinding, and IPv4/IPv6 bypasses.
 - For webhooks, verify signatures and timestamps, enforce replay windows, and process event IDs idempotently.
 - Test missing, expired, revoked, and wrong-scope credentials; cross-tenant IDs; privilege escalation; malformed/oversized requests; replay; duplicate/concurrent writes; rate-limit behavior; and degraded dependencies.
+
+## Existing-client compatibility audit
+
+Before restructuring or replacing an existing API:
+
+1. Inventory every public route, HTTP method, action, parameter, authentication mechanism, response field, and error code.
+2. Identify known web, Android, mobile, and third-party clients.
+3. Record existing request and response examples using synthetic or safely redacted data.
+4. Separate internal implementation changes from externally observable contract changes.
+5. Preserve existing contracts unless a breaking change is explicitly approved.
+6. Introduce versioned endpoints or a documented migration path when compatibility cannot safely be preserved.
+7. Test old and new clients against the intended API version.
+8. Test missing fields, unexpected fields, expired credentials, malformed responses, retries, duplicate requests, and failures.
+9. Never silently change authentication, authorization, ownership, or payment semantics during refactoring.
+
+Report each compatibility contract as PRESERVED, CHANGED, DEPRECATED, or UNVERIFIED.
 
 ## Output
 
