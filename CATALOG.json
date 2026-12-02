@@ -1,6 +1,6 @@
 {
   "library": "Universal AI Agent Skills Library",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "created": "2026-11-25",
   "format": "Agent Skills specification; portable instruction folders",
   "audience": "individuals, developers, teams, agencies, and organizations",
@@ -129,7 +129,7 @@
       "name": "financial-data-governance",
       "title": "Financial Data Governance",
       "category": "finance-and-data-governance",
-      "description": "Govern financial records, credit data, statements, calculations, account matching, consent, and AI access.",
+      "description": "Govern financial records, credit data, liabilities, loan utilisation, debt consolidation, statements, calculations, account matching, AI access, and consent.",
       "path": "skills/financial-data-governance/SKILL.md"
     },
     {
