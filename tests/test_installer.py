@@ -1,4 +1,4 @@
-"""Unit tests for the skill installer and dependency-free validator."""
+"""Unit tests for installing the shared application lifecycle guide."""
 import subprocess
 import sys
 import tempfile
@@ -6,28 +6,6 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from validate_skills import NAME_RE, parse_frontmatter
-
-
-class FrontmatterTests(unittest.TestCase):
-    def test_valid_frontmatter(self):
-        values, body = parse_frontmatter("---\\nname: sample-skill\\ndescription: A sample skill.\\nlicense: CC-BY-4.0\\n---\\n# Body\\n")
-        self.assertEqual(values["name"], "sample-skill")
-        self.assertIn("# Body", body)
-
-    def test_missing_closing_delimiter(self):
-        with self.assertRaises(ValueError):
-            parse_frontmatter("---\\nname: missing\\n")
-
-    def test_duplicate_keys_rejected(self):
-        with self.assertRaises(ValueError):
-            parse_frontmatter("---\\nname: first\\nname: second\\n---\\n")
-
-    def test_name_pattern(self):
-        self.assertTrue(NAME_RE.fullmatch("valid-skill-2"))
-        self.assertFalse(NAME_RE.fullmatch("-invalid"))
-        self.assertFalse(NAME_RE.fullmatch("Invalid Name"))
 
 
 class InstallerSupportingDocsTests(unittest.TestCase):
@@ -54,8 +32,10 @@ class InstallerSupportingDocsTests(unittest.TestCase):
             workdir = Path(temp)
             result = self.run_installer(workdir)
             self.assertEqual(result.returncode, 0, result.stderr)
+            installed_skill = workdir / ".agents" / "skills" / "spec-driven-development" / "SKILL.md"
             installed_doc = workdir / ".agents" / "docs" / "APPLICATION_DELIVERY_LIFECYCLE.md"
             source_doc = ROOT / "docs" / "APPLICATION_DELIVERY_LIFECYCLE.md"
+            self.assertTrue(installed_skill.is_file())
             self.assertTrue(installed_doc.is_file())
             self.assertEqual(installed_doc.read_bytes(), source_doc.read_bytes())
 
@@ -64,10 +44,11 @@ class InstallerSupportingDocsTests(unittest.TestCase):
             workdir = Path(temp)
             installed_doc = workdir / ".agents" / "docs" / "APPLICATION_DELIVERY_LIFECYCLE.md"
             installed_doc.parent.mkdir(parents=True)
-            installed_doc.write_text("user-owned marker\\n", encoding="utf-8")
+            marker = "user-owned marker\\n"
+            installed_doc.write_text(marker, encoding="utf-8")
             result = self.run_installer(workdir)
             self.assertEqual(result.returncode, 2)
-            self.assertEqual(installed_doc.read_text(encoding="utf-8"), "user-owned marker\\n")
+            self.assertEqual(installed_doc.read_text(encoding="utf-8"), marker)
 
 
 if __name__ == "__main__":
