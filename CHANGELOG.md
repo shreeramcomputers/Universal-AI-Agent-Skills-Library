@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `image-document-photo-preparation` for identity-preserving photo restoration and document-specific photo preparation, with explicit privacy, authenticity, and official-requirement checks.
+- Updated the catalogue to 4.1.0, registered the 46th Skill, and added image-processing routing and shared domain safeguards.
+
 - Added a shared, vendor-neutral application delivery lifecycle for project discovery, specification, design, synthetic-data prototyping, read-before-write changes, build/preview testing, real-data promotion gates, and versioned release verification.
 - Upgraded ten existing Skills to reference the lifecycle and add task-specific discovery, UI, database, API/MCP, security, browser QA, and release gates; no new Skill IDs were added.
 - Updated the installer and release archive to include the shared lifecycle guide, with tests for installed guide availability and conflict preservation.
