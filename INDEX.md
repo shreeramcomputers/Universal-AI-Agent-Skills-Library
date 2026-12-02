@@ -1,7 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.1.0 | **Context updated:** 2026-12-02  
-**Catalogue version:** 4.0.0 | **Skills listed:** 45
+**AI Repository Context Version:** 1.2.0 | **Context updated:** 2026-12-02  
+**Catalogue version:** 4.0.0 | **Skills listed:** 45  
+**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.0.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -10,21 +11,28 @@
 ## AI knowledge freshness check
 
 Before using saved repository knowledge:
-1. Read this `INDEX.md` first and record **AI Repository Context Version**.
-2. Check the repository's latest `main` commit SHA and read the current `CATALOG.json` version and Skill count.
-3. Compare both the context version and commit SHA with the values saved in the AI's persistent memory.
-4. If the context version changed, re-read this index and all sections it routes to; refresh the saved summary and Skill index.
-5. If the commit SHA changed but the context version did not, inspect the commits/diff since the saved SHA. Refresh any affected Skill entries or rules; do not assume nothing changed.
-6. If only the catalogue version changed, refresh the Skills inventory and relevant routing.
-7. Save the new version, catalogue version, inspected commit SHA, and inspection date only after the source was successfully read. If the platform cannot save persistent memory, say so.
-8. Do not claim background synchronization. Re-check on initialization, when asked, or when freshness matters.
+1. Read this `INDEX.md` first. Record **AI Repository Context Version**, **Catalogue version**, **GLOBAL_RULES version**, and **SKILL_RULES version** from the top of this file and the linked source files.
+2. Resolve the live `main` HEAD commit SHA from GitHub. Record the exact SHA actually inspected and the inspection date; never copy a stale example SHA or infer the SHA from this file.
+3. Compare all version markers and the inspected commit SHA with the AI's saved repository snapshot, if one exists. A missing snapshot means first-time initialization, not proof that the repository is unchanged.
+4. If the AI Repository Context Version changes, re-read this entire index and the sections it routes to. If either shared-rule version changes, re-read that shared file and its affected routing. If the Catalogue version or Skill count changes, rebuild the Skill inventory from the complete current `CATALOG.json`.
+5. If the live commit SHA changes while version markers stay the same, inspect commits and the diff since the saved SHA; refresh affected rules, catalogue entries, Skills, and supporting documents. An unchanged version marker does not prove that content is unchanged.
+6. For each active task, select the smallest relevant Skill set, read each selected `SKILL.md` completely, and read only the references it requires. A catalogue description is a discovery hint, not a replacement for the full Skill.
+7. Persist only a concise, non-sensitive index and source provenance. Claim platform-native persistent-memory changes only when the platform exposes an authorized write capability and confirms the write. Otherwise use an explicitly authorized private user-controlled memory store or report that native memory is unavailable.
+8. Never put personal, customer, financial, identity, credential, or confidential project data in this public repository. Do not assume access to any private repository.
+9. Do not claim automatic or background synchronization. Re-check on initialization, when requested, or whenever freshness materially affects the task.
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.1.0
+AI Repository Context Version: 1.2.0
 Catalogue version: 4.0.0
-Latest commit: record the exact SHA actually inspected; never copy a stale example SHA.
+GLOBAL_RULES version: 5.0.0
+SKILL_RULES version: 5.0.0
+Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
+
+## AI initialization guide
+
+For the one-time initialization prompt, memory capability boundary, connector setup and future synchronization procedure, read [Connect an AI Agent to This Repository](docs/AI_REPOSITORY_CONNECTION.md). This public guide is generic and must never contain completed personal context.
 
 ## 1. Repository purpose and boundaries
 
@@ -107,7 +115,7 @@ General permission to suggest improvements is not blanket permission to commit f
 | `AI_CONTEXT.md` | Blank private-context template |
 | `docs/USER_GUIDE_EN.md` | English user guide |
 | `docs/USER_GUIDE_HINGLISH.md` | Hinglish user guide |
-| `docs/AI_REPOSITORY_CONNECTION.md` | AI repository connection guidance |
+| `docs/AI_REPOSITORY_CONNECTION.md` | AI initialization prompt, connector guidance and version-aware synchronization |
 | `VALIDATION_REPORT.md` | Recorded report; verify against current CI |
 
 ## 8. Core principle
