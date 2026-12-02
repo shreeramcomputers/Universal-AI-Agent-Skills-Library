@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Expanded `financial-data-governance` to version 3.1.0 with liability-role separation, borrowed-fund utilisation registers, lender-purpose/third-party payoff checks, consolidation cost-versus-cash-flow analysis, payment reconciliation, and financial regression checks.
+- Bumped the Skills catalogue to 4.1.0; the Skill inventory remains at 45 with no new Skill ID.
+
 - Added a shared, vendor-neutral application delivery lifecycle for project discovery, specification, design, synthetic-data prototyping, read-before-write changes, build/preview testing, real-data promotion gates, and versioned release verification.
 - Upgraded ten existing Skills to reference the lifecycle and add task-specific discovery, UI, database, API/MCP, security, browser QA, and release gates; no new Skill IDs were added.
 - Updated the installer and release archive to include the shared lifecycle guide, with tests for installed guide availability and conflict preservation.
