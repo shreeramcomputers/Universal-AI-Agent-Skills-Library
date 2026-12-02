@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -27,6 +27,16 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 1. Confirm ownership or explicit written authorization, target assets, time window, permitted methods, accounts, and prohibited actions.
 2. Keep tests non-destructive. Use synthetic/disposable accounts and test data whenever possible.
 3. Do not attack unrelated systems, use stolen credentials, impersonate real users, access unrelated private data, destroy data, deploy malware/persistence/backdoors, or perform destructive denial of service.
+
+## Builder and managed-platform boundaries
+
+For application-builder or hosted workspace audits, use the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Confirm account/workspace ownership, exact app identity, environment, roles, and explicitly authorized test scope before testing.
+- Distinguish controls visible in the UI from server-side/API/database enforcement; verify object-level and tenant-level access separately.
+- Test mock-data preview, connected staging data, and production as different environments. Do not infer production security from a prototype.
+- Do not connect, alter, delete, or export real data as part of an audit unless that exact action is authorized.
+- Treat platform feature claims, roadmap items, and account/plan-dependent controls as UNVERIFIED until checked in the authorized environment and current official documentation.
 
 ## Discovery and analysis
 4. Inventory files, versions, stack, dependencies, routes, APIs, database objects, authentication/authorization, external services, and deployment boundaries.

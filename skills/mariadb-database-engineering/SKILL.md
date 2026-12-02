@@ -3,7 +3,7 @@ name: mariadb-database-engineering
 description: Design, inspect, migrate, optimize, and validate MariaDB/MySQL schemas, queries, transactions, and data workflows.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -37,6 +37,18 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 5. Test on a disposable or staging copy using realistic data volume and edge cases.
 6. Measure query plans, lock behavior, migration duration, and application impact.
 7. Deploy in a controlled window with backup verification and post-migration checks.
+
+## Mock-to-real database promotion gate
+
+For projects that begin with mock/sample data or change database providers, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Treat a real database connection, mock-data replacement, production import, table deletion, or schema switch as a migration with explicit scope.
+- Inspect the actual target schema, relations, constraints, indexes, storage engine, charset/collation, transaction semantics, data ownership, and tenant isolation.
+- Define field mapping, validation, duplicate handling, migration ordering, idempotency, compatibility, and failure recovery before moving data.
+- Require a verified backup and a successful restore rehearsal, plus rollback or forward-recovery steps.
+- Test against a disposable/staging database with synthetic data and the same relevant schema/permissions before production.
+- Verify row/object-level access for each role after connection; UI hiding is not database authorization.
+- Obtain specific owner approval before connecting, replacing, importing, overwriting, or deleting real data. Verify whether the vendor operation is reversible rather than assuming it is.
 
 ## Rules
 

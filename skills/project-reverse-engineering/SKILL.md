@@ -3,7 +3,7 @@ name: project-reverse-engineering
 description: Understand and safely improve an existing software system before changing or replacing it.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -29,6 +29,17 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 3. Trace representative flows end-to-end: request/event → validation → authorization → service/business logic → data access/external system → response/UI.
 4. Build a dependency map and identify shared modules, duplicated logic, dead code candidates, and critical data paths.
 5. Never infer that a file is unused from its name or lack of obvious references alone. Search dynamic includes, routing, reflection, scheduled jobs, and external callers before removal.
+
+## Existing-project-first safeguards
+
+For app builders, hosted workspaces, and repository-backed products, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Search the authorized workspace for the existing project/app before creating a replacement. Use the exact project identity where available.
+- Inspect the project tree and relevant routes, files, components, schema, roles, integrations, and deployment state before proposing changes.
+- Read the exact target file or object before editing. Prefer the smallest supported patch and preserve unrelated content.
+- Distinguish “not found” from “not accessible,” “not indexed,” and “search unavailable.” Do not create a duplicate to work around an access error.
+- Treat project creation, whole-file replacement, data-source changes, deletion, permission changes, and publication as distinct actions with their own scope and approval.
+- Read back the changed resource and verify the actual revision after every write.
 
 ## Preservation and change
 6. Record current behavior and business rules before modifying them. Separate verified behavior from assumptions and defects.

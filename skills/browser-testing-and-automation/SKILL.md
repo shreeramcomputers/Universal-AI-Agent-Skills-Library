@@ -3,7 +3,7 @@ name: browser-testing-and-automation
 description: Plan and execute reliable browser tests and UI automation for web applications. Use for end-to-end flows, regression testing, cross-browser checks, and browser-visible debugging.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -23,6 +23,15 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Use the smallest safe change, test failure paths, and report evidence; never claim checks that did not run.
 
 # Browser Testing and Automation
+## Build and preview verification
+
+For builder-hosted or generated web applications, use the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Confirm the preview corresponds to the exact successfully built revision/version before testing.
+- Do not treat a build request as a completed build or a stale preview as evidence for current source.
+- Test with synthetic accounts/data until real-data access has separately passed its migration and authorization gates.
+- Report build, preview, browser, API, and production checks as separate outcomes.
+
 ## Workflow
 1. Identify target routes, user roles, browsers, viewport sizes, test accounts, data fixtures, and expected outcomes.
 2. Inspect existing test tooling and use the supported browser automation framework already present where practical.

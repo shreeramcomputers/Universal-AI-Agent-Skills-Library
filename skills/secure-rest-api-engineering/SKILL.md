@@ -3,7 +3,7 @@ name: secure-rest-api-engineering
 description: Design, implement, test, and review secure REST/JSON APIs with clear contracts, authentication, authorization, abuse controls, and reliable error handling.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -31,6 +31,16 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 
 - Creating, upgrading, documenting, integrating, or auditing HTTP APIs.
 - Reviewing API authentication, object-level access, rate limits, webhooks, schemas, or versioning.
+
+## Application-builder API boundaries
+
+For APIs backing a hosted or generated app, follow the shared [Application Delivery Lifecycle](../../docs/APPLICATION_DELIVERY_LIFECYCLE.md).
+
+- Map each screen/action to its server endpoint, data resource, caller identity, and required permission.
+- Enforce authentication, object/row ownership, role, and tenant/project scope at the server or data layer for every operation; UI visibility is not authorization.
+- Define separate read, create, update, delete, approval, export, and administration capabilities. Do not expose broad write/delete tools where narrower actions suffice.
+- Test every role against allowed, denied, cross-user, cross-tenant, stale-session, and malformed requests using synthetic records.
+- Verify actual persistence and authorization against the connected staging database; a mock preview proves neither.
 
 ## Workflow
 
