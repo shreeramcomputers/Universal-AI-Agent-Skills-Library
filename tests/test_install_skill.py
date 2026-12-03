@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -64,6 +65,53 @@ class InstallerSafetyTests(unittest.TestCase):
         self.assertEqual((backup_root / "GLOBAL_RULES.md").read_text(encoding="utf-8"), "owner custom rule")
         self.assertEqual((backup_root / "skills" / "project-reverse-engineering" / "user-note.txt").read_text(encoding="utf-8"), "owner data")
         self.assertTrue((backup_root / "BACKUP_MANIFEST.json").is_file())
+
+    def test_force_replaces_symlink_without_touching_its_external_target(self):
+        self.destination.mkdir(parents=True)
+        external = Path(self.temp.name) / "external-owned-directory"
+        external.mkdir()
+        marker = external / "keep.txt"
+        marker.write_text("external owner data", encoding="utf-8")
+        target = self.destination / "project-reverse-engineering"
+        target.symlink_to(external, target_is_directory=True)
+
+        code, output = self.run_installer("--skill", "project-reverse-engineering", "--force")
+        self.assertEqual(code, 0, output)
+        self.assertFalse(target.is_symlink())
+        self.assertTrue((target / "SKILL.md").is_file())
+        self.assertEqual(marker.read_text(encoding="utf-8"), "external owner data")
+        backup_line = next(line for line in output.splitlines() if line.startswith("Previous targets backed up at:"))
+        backup_target = Path(backup_line.split(": ", 1)[1]) / "skills" / "project-reverse-engineering"
+        self.assertTrue(backup_target.is_symlink())
+
+    def test_partial_install_failure_restores_existing_targets(self):
+        shared = self.destination.parent
+        shared.mkdir(parents=True)
+        old_rule = shared / "GLOBAL_RULES.md"
+        old_rule.write_text("original shared rule", encoding="utf-8")
+        self.destination.mkdir()
+        existing = self.destination / "project-reverse-engineering"
+        existing.mkdir()
+        marker = existing / "owner-file.txt"
+        marker.write_text("original skill data", encoding="utf-8")
+
+        original_replace = Path.replace
+        calls = {"count": 0}
+
+        def fail_second_replace(path, target):
+            calls["count"] += 1
+            if calls["count"] == 2:
+                raise OSError("simulated staging promotion failure")
+            return original_replace(path, target)
+
+        with patch.object(Path, "replace", fail_second_replace):
+            code, output = self.run_installer("--skill", "project-reverse-engineering", "--force")
+
+        self.assertEqual(code, 1)
+        self.assertIn("Installation failed", output)
+        self.assertEqual(old_rule.read_text(encoding="utf-8"), "original shared rule")
+        self.assertEqual(marker.read_text(encoding="utf-8"), "original skill data")
+        self.assertTrue((existing / "SKILL.md").is_file() is False)
 
 
 if __name__ == "__main__":
