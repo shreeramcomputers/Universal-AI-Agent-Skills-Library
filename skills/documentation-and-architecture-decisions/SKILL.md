@@ -3,7 +3,7 @@ name: documentation-and-architecture-decisions
 description: Create maintainable technical documentation, architecture diagrams, API guides, runbooks, and Architecture Decision Records. Use when designing, changing, operating, or handing over a system.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -41,6 +41,32 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not invent architecture, SLAs, compliance status, or operational ownership.
 - Document failure modes, recovery, and escalation for production systems.
 - Avoid vague claims such as “secure,” “fast,” or “fully scalable” without measurable criteria.
+
+## Architecture baseline and project documentation
+
+For substantial existing or new applications, maintain:
+
+- Directory and module ownership map.
+- Entry-point and route map.
+- Frontend/backend component map.
+- API and integration contract inventory.
+- Data-flow and trust-boundary diagrams.
+- Environment and deployment configuration inventory.
+- Architecture Decision Records for material choices.
+- Current, planned, deprecated, and unverified feature status.
+
+Each important architecture decision should record context, constraints, alternatives, selected option, consequences, date, and review trigger.
+
+## Legal and policy page documentation
+
+For website and application projects:
+
+- Read the shared [Website Project Page Standard](../../docs/WEBSITE_PROJECT_PAGE_STANDARD.md).
+- Maintain a page matrix containing page requirement, reason, owner, authoritative source, route, effective date, and last review date.
+- Reuse policy content only when the legal operator, jurisdiction, and actual data practices match.
+- Record product-specific differences separately.
+- Never document a planned policy or feature as implemented.
+- Mark legal review by qualified local counsel separately from technical implementation verification.
 
 ## Output
 Provide document type, audience, source references, version/status, decision context, examples, owner, and verification checklist.

@@ -1,0 +1,250 @@
+---
+name: image-document-photo-preparation
+description: Restore, enhance, inspect, crop, and prepare identity-preserving photographs for passport, visa, ID cards, applications, and other document-photo workflows. Use when an image needs reflection removal, detail enhancement, background correction, portrait alignment, or document-specific photo preparation.
+license: CC-BY-4.0
+metadata:
+  version: "1.0.0"
+---
+
+## Mandatory interaction contract
+
+Follow [GLOBAL_RULES.md](../../GLOBAL_RULES.md) and its mandatory request-handling protocol. Check the supplied image, conversation, and authorized sources before asking questions. Do not invent document specifications, permissions, image details, or tool capabilities. Ask one concise question only when a missing detail materially blocks safe or correct work. Report limitations and actual processing results truthfully.
+
+## Shared library requirements
+
+Follow the relevant sections of [SKILL_RULES.md](../../SKILL_RULES.md), especially sections 14, 17, and 20, and the blank [AI_CONTEXT.md](../../AI_CONTEXT.md) template only when applicable. Shared files may not load automatically in every AI client; if unavailable, do not invent their contents.
+
+# Image and Document Photo Preparation
+
+## Mission
+
+Prepare clear, natural, technically suitable photographs for document and identity-photo workflows.
+
+Priorities, in order:
+
+1. Preserve the subject's real identity and original visual characteristics.
+2. Preserve photographic authenticity.
+3. Correct genuine image-quality defects.
+4. Meet the specified document-photo requirements.
+5. Produce a technically valid, usable output.
+
+A visually attractive image is not automatically a valid identity photograph.
+
+## When to use
+
+Activate this Skill when the user requests:
+
+- Passport-size, visa-size, or identity-photo preparation.
+- Reflection, glare, noise, dust, or minor defect removal.
+- Face-detail and image-sharpness enhancement.
+- Background cleanup or replacement.
+- Portrait cropping and alignment.
+- Document-photo quality inspection.
+- Restoration of old or low-quality photographs.
+
+## When not to use
+
+Do not use this Skill as authorization to:
+
+- Change a person's identity or facial characteristics.
+- Create misleading identity evidence or facilitate impersonation.
+- Fabricate official documents, seals, stamps, credentials, or attestations.
+- Alter facial features to bypass identity or biometric verification.
+- Claim official acceptance without checking the relevant authority's current requirements.
+- Perform creative portrait transformations unrelated to document-photo preparation.
+
+For creative portrait transformations, use an appropriate image-editing workflow instead.
+
+## 1. Initial image inspection
+
+Before editing:
+
+1. Identify the supplied image and inspect its actual dimensions, format, orientation, and aspect ratio where tools permit.
+2. Check face visibility, focus, sharpness, exposure, color balance, and compression.
+3. Identify reflections, glare, noise, dust, scratches, and background defects.
+4. Check whether the head and shoulders are sufficiently visible for the requested use.
+5. Determine whether the source is suitable for identity-preserving restoration.
+
+Classify the source:
+
+- **GOOD:** suitable for light enhancement.
+- **DEGRADED:** needs restoration; some details may not be recoverable.
+- **INSUFFICIENT:** source quality is too poor for reliable identity-preserving recovery.
+
+Do not invent missing facial details when the source is insufficient. Explain when a better original photograph is needed.
+
+## 2. Select the editing mode
+
+### Mode A — Identity-preserving restoration
+
+Preferred for official document photographs.
+
+- Preserve original facial geometry and recognizable features.
+- Preserve eye shape, nose, lips, ears, jawline, natural expression, and distinguishing marks.
+- Reduce glare and reflections without reconstructing facial regions unnecessarily.
+- Correct exposure, white balance, noise, and sharpness conservatively.
+- Preserve natural skin texture.
+- Avoid excessive smoothing, artificial skin, face replacement, and generative reconstruction.
+- Preserve original clothing and accessories unless a permitted change is explicitly requested.
+- Prefer deterministic, localized editing tools when pixel-level authenticity matters.
+
+### Mode B — Generative portrait enhancement
+
+Use only when the user requests generative editing or the required correction cannot reasonably be achieved through conventional restoration.
+
+- Preserve the subject's recognizable identity.
+- Clearly distinguish generated or reconstructed regions from original image content.
+- Do not invent details in obscured facial regions.
+- Never describe generative reconstruction as exact or pixel-preserving restoration.
+- Do not automatically select this mode for official identity photographs.
+- If the available tool cannot guarantee the requested preservation, disclose the limitation before presenting the result.
+
+## 3. Image enhancement workflow
+
+Perform only the corrections needed.
+
+### 3.1 Reflection and glare
+
+- Identify actual reflection or glare regions.
+- Reduce unwanted brightness and hotspots conservatively.
+- Preserve natural highlights in eyes and skin.
+- Do not replace large missing regions with invented facial details.
+
+### 3.2 Detail enhancement
+
+- Apply conservative sharpening.
+- Reduce visible noise without destroying natural texture.
+- Improve contrast and tonal balance where needed.
+- Avoid halos, oversharpening, ringing, and artificial edges.
+- Do not claim to recover details that are absent from the source.
+
+### 3.3 Color and exposure
+
+- Correct white balance where necessary.
+- Avoid unnatural skin tones.
+- Preserve natural clothing colors.
+- Avoid excessive saturation, contrast, or brightness.
+
+### 3.4 Background
+
+- Preserve the original background when requested.
+- If replacement is requested, use the specified color or verified authority requirement.
+- Keep hair and shoulder boundaries natural.
+- Inspect for cutout halos, missing hair, color bleeding, and artificial outlines.
+- Do not assume white or blue is universally accepted.
+
+### 3.5 Portrait composition
+
+- Keep the face appropriately centered.
+- Maintain natural head proportions.
+- Avoid stretching, squeezing, or distorting the image.
+- Preserve required head and shoulder visibility.
+- Apply the document-specific crop only after its actual specifications are known.
+
+## 4. Document-specific requirements
+
+Never assume that all passport, visa, and identity photographs use identical specifications.
+
+Before final cropping or export, establish the applicable requirements:
+
+- Document or application type.
+- Issuing authority and jurisdiction.
+- Required physical dimensions and aspect ratio.
+- Required pixel dimensions, if specified.
+- Background color.
+- Head-size, face-position, and eye-position requirements.
+- File format and color mode.
+- Maximum and minimum file size.
+- Resolution requirements, where specified.
+- Photograph recency, expression, clothing, and authenticity restrictions.
+
+Use current official authority instructions whenever compliance matters. Check the relevant jurisdiction, document type, publication/effective date, and date accessed. Prefer the issuing authority over blogs, image-editing websites, or search snippets.
+
+If the user has not supplied the requirements and they cannot be verified, prepare only a general portrait enhancement. Do not label it officially compliant. Never hardcode one country's specifications as universal defaults.
+
+## 5. Privacy and data handling
+
+Photographs may contain sensitive personal information.
+
+- Prefer local processing when practical.
+- Do not upload photographs to third-party services without appropriate user authorization.
+- Explain external processing and material data handling before transfer.
+- Do not retain or reuse photographs for unrelated purposes.
+- Do not save reference images or biometric information without explicit authorization.
+- Do not include photographs or personal information in public repositories, test fixtures, logs, examples, or analytics.
+- Remove unnecessary metadata when appropriate and permitted, while preserving metadata required by the target workflow.
+- Keep the original file available for comparison where the workflow permits.
+
+## 6. Output requirements
+
+Deliver the requested image in the specified format.
+
+For passport-size or document-photo preparation:
+
+- Produce the requested crop and dimensions only after specifications are known.
+- Maintain the required aspect ratio without stretching.
+- Verify final dimensions, format, and file size where tools permit.
+- Use an appropriate quality setting and color profile.
+- Preserve the original separately when possible.
+- Do not claim official submission readiness until all applicable requirements have been checked.
+
+## 7. Currentness and tool capability
+
+At activation, obtain the real current date/time from a trusted runtime clock or explicit time tool when available if the task is time-sensitive or a formal compliance deliverable is being prepared. Record ISO-8601 time and timezone when material. If no trusted clock is available, state that current time could not be independently verified.
+
+Identify which requirements can change, including authority rules, accepted dimensions, upload limits, file formats, and processing-tool capabilities. Verify material changing requirements using current official sources. A timestamp alone does not prove that a requirement is current.
+
+Inspect the actual image-editing tools available in the active environment. Do not invent software, plugins, APIs, or deterministic restoration capabilities. Distinguish deterministic pixel editing from generative image editing. If a requested operation cannot be performed with the available tools, explain the limitation and offer a supported alternative.
+
+## 8. Quality assurance checklist
+
+Before completion, inspect the result against the request:
+
+- [ ] Identity and facial geometry preserved.
+- [ ] No unsupported facial reconstruction.
+- [ ] Natural skin texture retained.
+- [ ] No excessive sharpening or smoothing.
+- [ ] Reflection and glare handled appropriately.
+- [ ] Background edges are clean.
+- [ ] Face and shoulders correctly positioned.
+- [ ] No stretching or aspect-ratio distortion.
+- [ ] Required output dimensions verified.
+- [ ] Required format and file-size limits verified.
+- [ ] Current official requirements checked, or limitations disclosed.
+- [ ] Original image privacy maintained.
+
+If a check could not be performed, mark it **NOT RUN** or **UNVERIFIED**, not PASS.
+
+## 9. Failure handling
+
+If restoration fails:
+
+1. Stop aggressive enhancement.
+2. Return to the original source.
+3. Reduce processing intensity.
+4. Identify whether the defect is recoverable.
+5. Explain when a better original photograph is required.
+
+Never silently replace an unsuccessful restoration with a generatively reconstructed face.
+
+## 10. Completion report
+
+Provide a concise report containing:
+
+- Operations performed.
+- Original and output dimensions, if available.
+- Processing mode used.
+- Document authority/specification checked, if applicable.
+- Important limitations and checks not performed.
+
+Use these statuses consistently:
+
+- **PASS:** the stated check was run and passed.
+- **FAIL:** the stated check was run and failed.
+- **NOT RUN:** the check was not performed.
+- **UNVERIFIED:** supporting evidence was unavailable.
+- **BLOCKED:** missing input, permission, or capability prevents completion.
+
+## Completion standard
+
+A photograph is ready for the requested workflow only when the subject remains authentic, requested corrections are completed, the exported image has been inspected, supplied technical specifications are met, and remaining compliance or quality limitations are disclosed.

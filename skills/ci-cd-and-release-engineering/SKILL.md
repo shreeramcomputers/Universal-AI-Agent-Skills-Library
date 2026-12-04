@@ -3,7 +3,7 @@ name: ci-cd-and-release-engineering
 description: Design, review, and maintain reliable CI/CD pipelines, build automation, artifact provenance, release controls, and rollback. Use for repository workflows and software delivery.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -48,5 +48,21 @@ For hosted builders and generated applications, follow the shared [Application D
 - A green CI pipeline does not prove production deployment or runtime correctness.
 - Do not use unpinned third-party actions in critical production workflows without justification.
 - Require a rollback or forward-recovery plan for stateful deployments.
+## Release archive and artifact verification
+
+For ZIP, TAR, or other distributable packages:
+
+1. Build from the selected, verified source revision.
+2. Generate a SHA-256 checksum for each final artifact.
+3. Inspect archive paths, duplicate entries, file counts, sizes, and unexpected nested archives.
+4. Reject absolute paths, traversal entries, and unsafe symlinks.
+5. Check for .env, credentials, private keys, customer data, logs, backups, database dumps, and development-only files.
+6. Verify the expected directory structure and required files.
+7. Extract into an isolated test directory and validate the extracted package.
+8. Run applicable validation against the final artifact, not only the source working tree.
+9. Record artifact name, source commit, checksum, validation result, and remaining limitations.
+
+A successful archive creation command is not proof of a complete, safe, installable release package.
+
 ## Output
 Provide pipeline graph, permission model, secrets inventory (names only), artifact/release process, approvals, tests, deployment gates, rollback, and limitations.

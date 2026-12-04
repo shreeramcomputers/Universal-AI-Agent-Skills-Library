@@ -4,6 +4,14 @@
 
 - Expanded `financial-data-governance` to version 3.1.0 with liability-role separation, borrowed-fund utilisation registers, lender-purpose/third-party payoff checks, consolidation cost-versus-cash-flow analysis, payment reconciliation, and financial regression checks.
 - Bumped the Skills catalogue to 4.1.0; the Skill inventory remains at 45 with no new Skill ID.
+- Strengthened eight existing engineering Skills with archive forensics, responsive verification, PHP public/private architecture, legacy API compatibility, browser test matrices, release archive verification, architecture documentation, and jurisdiction-aware legal research. No new Skill IDs or catalogue entries were added.
+- Integrated the open engineering, installer-safety, CRM business-integrity, and workflow-governance updates across existing Skills, retaining the independent regression tests and consolidating overlapping Skill version increments.
+
+- Expanded `financial-data-governance` with loan/debt liability and proceeds-utilisation controls plus customer-record provenance and matching safeguards; combined changes are versioned once at 3.1.0.
+
+- Added `image-document-photo-preparation` for identity-preserving restoration and authority-specific document-photo preparation; updated the catalogue to 4.1.0 with 46 Skills and shared image-processing rules to 5.1.0.
+
+- Extended existing authentication, secure API, MariaDB, testing, reverse-engineering, security-audit, shared-hosting, observability, and SEO Skills with multi-application identity handoff, resource-grant lifecycle, archive-boundary verification, auth evidence correlation, database-backed rate limiting, web access-log/IP attribution, crawler validation, and packaged-artifact checks. No new Skill IDs or private SRC details were added.
 
 - Added a shared, vendor-neutral application delivery lifecycle for project discovery, specification, design, synthetic-data prototyping, read-before-write changes, build/preview testing, real-data promotion gates, and versioned release verification.
 - Upgraded ten existing Skills to reference the lifecycle and add task-specific discovery, UI, database, API/MCP, security, browser QA, and release gates; no new Skill IDs were added.
