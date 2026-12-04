@@ -3,7 +3,7 @@ name: technical-research-and-source-verification
 description: Research technical, legal, product, and operational questions using current primary sources and traceable evidence. Use when facts may change or consequential decisions require verification.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0""
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
