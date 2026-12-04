@@ -3,7 +3,7 @@ name: website-seo-and-local-search
 description: Improve websites, technical SEO, local search presence, structured data, accessibility, and business listings using accurate evidence.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.1.0""
 ---
 ## Mandatory interaction contract
 
@@ -52,10 +52,6 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 - A schema validator pass does not guarantee a search feature or ranking.
 - Keep client/business identities separate when names are similar.
 
-## Output
-
-Provide technical findings, local visibility opportunities, verified factual corrections, structured-data checks, impact/priority, evidence, and change status.
-
 ## Canonical host, route registry, and sitemap source of truth
 
 - Establish one verified canonical host and a single route registry for public indexable pages. Treat auth, account, admin, and private application routes separately with appropriate noindex/no-store behavior.
@@ -66,3 +62,14 @@ Provide technical findings, local visibility opportunities, verified factual cor
 - Separate source-level validation from live deployment verification. A passing local test does not prove that redirects, canonical tags, sitemap responses, or structured data are correct in production.
 
 Include the exact acceptance-test results and identify inaccessible hosts/routes rather than treating them as passed.
+
+## Output
+
+Provide technical findings, local visibility opportunities, verified factual corrections, structured-data checks, impact/priority, evidence, and change status.
+
+## Crawler identity versus indexability
+
+- robots.txt and indexability directives express crawl preferences; they do not authenticate a crawler.
+- Never trust a crawler User-Agent alone. Verify current search/AI provider crawler identity using official provider IP ranges or its documented verification method before allowlisting or blocking.
+- Do not store old IP-range snapshots as permanent allowlists; record source and check date and refresh according to provider guidance.
+- Keep crawler access decisions separate from user authentication and application authorization.
