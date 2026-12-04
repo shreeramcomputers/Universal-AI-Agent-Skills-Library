@@ -141,6 +141,15 @@ Provide a dated liability table, source/evidence status, utilisation ledger with
 - Keep AI access read-only and least-privileged by default. AI-generated matches, classifications, summaries, and proposed corrections must remain suggestions until validated by an authorized person and rechecked by the server.
 - Test shared contact details, duplicate imports, conflicting source values, stale records, incorrect merges, unauthorized exports, and audit-history completeness with synthetic data.
 
+## Customer identity and business-record matching
+
+- Do not automatically merge customer, supplier, or account records solely because a mobile number, email address, name, or address matches. Shared, recycled, family, and business contact details are possible; treat matches as candidates for human review.
+- Preserve provenance for imported, user-entered, institution-reported, calculated, inferred, and AI-suggested values. A normalized value must remain traceable to its source and as-of date.
+- Keep receivable, payable, cash/bank, revenue, expense, and wallet concepts distinct. Do not infer that a customer credit and supplier payable can be offset without an approved accounting rule and traceable allocation.
+- Make correction and export permissions explicit and enforce them server-side. Record who requested, approved, and performed sensitive changes or exports, and why.
+- Keep AI access read-only and least-privileged by default. AI-generated matches, classifications, summaries, and proposed corrections must remain suggestions until validated by an authorized person and rechecked by the server.
+- Test shared contact details, duplicate imports, conflicting source values, stale records, incorrect merges, unauthorized exports, and audit-history completeness with synthetic data.
+
 ## Output
 
 Provide data classification, lineage, consent/retention model, calculation tests, authorization matrix, AI access controls, and launch/review gates.
