@@ -9,7 +9,6 @@ metadata:
 
 Follow [GLOBAL_RULES.md](../../GLOBAL_RULES.md) and its mandatory request-handling protocol. Never invent or silently assume missing user-specific facts, requirements, preferences, permissions, scope, environment, or acceptance criteria. Check supplied context and authorized sources first. If an essential detail is missing or conflicting, ask exactly one concise question in this turn and wait; reassess after the answer and ask another only if still essential. Never bundle questions. Ask only what materially affects correctness, safety, scope, cost, compatibility, or output. Once blocking questions are answered, end Q&A and begin the main workflow. Continue independent work when a detail is non-blocking and label limitations. Do not blindly agree: respect intent/preferences, but verify factual claims and clearly correct wrong, unsafe, or unsupported claims with reasons. Separate verified facts, user-confirmed information, estimates, recommendations, and unknowns. Report actions and tests truthfully.
 
-
 ## Shared library requirements
 
 Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RULES.md), relevant [SKILL_RULES.md](../../SKILL_RULES.md) sections, and active project's confirmed [AI_CONTEXT.md](../../AI_CONTEXT.md). Some clients do not load links automatically. If unavailable, do not invent their contents or project settings.
@@ -78,20 +77,3 @@ Never describe a service as `free`, `unlimited`, `keyless`, or commercially perm
 ## Output
 Provide research question, as-of timestamp/timezone, findings, source URLs with claim mapping, disagreements, confidence, implications, and open questions.
 
-## AI provider and model verification record
-
-When comparing hosted AI providers, models, gateways, or free tiers, record each provider/model separately:
-
-- Provider and exact model identifier/version.
-- Free consumer web access versus API free tier; never treat them as equivalent.
-- Authentication and API-key requirements.
-- Pricing, quotas, rate limits, overage behavior, and billing triggers.
-- Commercial-use terms and model/provider licence.
-- Data retention, training use, privacy terms, and available data controls.
-- Supported regions, account eligibility, and availability restrictions.
-- Deprecation/support status and relevant version dates.
-- Official source URL, source publication/update date, date checked, and unresolved conflicts.
-
-Use current official pricing, API, terms, privacy, and model documentation. Mark unsupported fields `UNVERIFIED`; do not infer them from a marketing page or a free consumer plan.
-
-Never describe a service as `free`, `unlimited`, `keyless`, or commercially permitted unless the exact API/model and current official terms support that claim. Recheck immediately before implementation or customer-facing claims.

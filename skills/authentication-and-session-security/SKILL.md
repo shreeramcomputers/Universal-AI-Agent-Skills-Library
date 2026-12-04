@@ -3,7 +3,6 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
   version: "3.2.0"
   collection: "universal-ai-agent-skills-library"
 ---
@@ -16,7 +15,6 @@ Follow [GLOBAL_RULES.md](../../GLOBAL_RULES.md) and its mandatory request-handli
 - When all blocking questions are answered, end Q&A and start the main workflow. If a detail is non-blocking, continue the supported work and label the limitation.
 - Do not blindly agree. Respect user intent/preferences, but verify factual claims; clearly correct wrong, unsafe, or unsupported claims and explain why.
 - Separate verified facts, user-confirmed information, estimates, recommendations, and unknowns. Report actions and tests truthfully.
-
 
 ## Mandatory unified website architecture (when this skill touches a web product)
 
