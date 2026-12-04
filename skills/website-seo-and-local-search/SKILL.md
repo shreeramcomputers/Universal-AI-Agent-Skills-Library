@@ -3,7 +3,7 @@ name: website-seo-and-local-search
 description: Improve websites, technical SEO, local search presence, structured data, accessibility, and business listings using accurate evidence.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0""
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
