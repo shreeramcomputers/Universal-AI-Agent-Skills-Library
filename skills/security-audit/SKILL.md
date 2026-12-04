@@ -4,6 +4,7 @@ description: Audit explicitly authorized source code, APIs, databases, mobile ap
 license: CC-BY-4.0
 metadata:
   version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 

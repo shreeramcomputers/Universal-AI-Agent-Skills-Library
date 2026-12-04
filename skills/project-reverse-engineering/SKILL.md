@@ -3,7 +3,7 @@ name: project-reverse-engineering
 description: Understand and safely improve an existing software system before changing or replacing it.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -49,6 +49,31 @@ For app builders, hosted workspaces, and repository-backed products, follow the 
 10. Include migration and rollback/forward-recovery for schema or data changes.
 11. Test adjacent flows and security boundaries, not only the exact failing line.
 
+## Archive and source-package intake
+
+When a source archive or project package is supplied:
+
+1. Preserve the original archive and calculate its SHA-256 checksum.
+2. Inventory file paths, sizes, file types, duplicates, and nested archives.
+3. Check for path traversal, absolute paths, unsafe symlinks, archive bombs, and suspicious executable content before extraction.
+4. Never execute untrusted source files, installers, scripts, or binaries merely to inspect them.
+5. Extract only into an isolated, non-public working directory with bounded file count and size.
+6. Map entry points, routes, dynamic includes, dependencies, schemas, APIs, configuration, and external services.
+7. Classify components as KEEP, MODIFY, REPLACE, DEPRECATE, or UNKNOWN, with evidence.
+8. Preserve verified business rules and public contracts unless an approved requirement changes them.
+9. Record missing source files, inaccessible dependencies, and inspection limitations.
+
+## Architecture reconstruction output
+
+Provide:
+- Source archive checksum and inventory.
+- Directory and entry-point map.
+- Route, dependency, API, and data-flow maps.
+- Existing behavior and compatibility contracts.
+- Security and technical-debt findings.
+- Keep/replace/deprecate recommendations.
+- Evidence and unverified areas.
+
 ## Reporting
 12. Separate confirmed defects, security findings, design risks, technical debt, and optional improvements.
 13. List inspected, changed, tested, untested, and blocked areas explicitly.
@@ -70,3 +95,42 @@ For supplied archives, establish exact artifact identity and account for the com
 10. Mark opaque/inaccessible items NOT INSPECTED or BLOCKED; do not count them as fully audited.
 11. Separate package completeness from live deployment completeness. Missing from an archive does not mean missing from the host, and archive presence does not prove deployment.
 12. Report coverage counts for inventory, hashing, parsing, parser errors, nested archives, manual review, runtime verification, and blocked items.
+
+## Archive and source-package intake
+
+When a source archive or project package is supplied:
+
+1. Preserve the original archive and calculate its SHA-256 checksum.
+2. Inventory file paths, sizes, file types, duplicates, and nested archives.
+3. Check for path traversal, absolute paths, unsafe symlinks, archive bombs, and suspicious executable content before extraction.
+4. Never execute untrusted source files, installers, scripts, or binaries merely to inspect them.
+5. Extract only into an isolated, non-public working directory with bounded file count and size.
+6. Map entry points, routes, dynamic includes, dependencies, schemas, APIs, configuration, and external services.
+7. Classify components as KEEP, MODIFY, REPLACE, DEPRECATE, or UNKNOWN, with evidence.
+8. Preserve verified business rules and public contracts unless an approved requirement changes them.
+9. Record missing source files, inaccessible dependencies, and inspection limitations.
+
+## Architecture reconstruction output
+
+Provide:
+- Source archive checksum and inventory.
+- Directory and entry-point map.
+- Route, dependency, API, and data-flow maps.
+- Existing behavior and compatibility contracts.
+- Security and technical-debt findings.
+- Keep/replace/deprecate recommendations.
+- Evidence and unverified areas.
+
+## Archive comparison and dependency-removal evidence
+
+When comparing ZIPs, backups, releases, or supplied source snapshots:
+
+1. Treat each archive as an independent snapshot. Record its supplied name, size, source, and inspection date; do not infer that the newest filename is the production version.
+2. Normalize relative paths and compare file content using SHA-256. Report added, removed, modified, unchanged, and duplicate-content files separately. Timestamps and filenames are supporting metadata, not content identity.
+3. Inspect archive metadata before extraction. Enforce limits for compressed size, expanded size, entry count, path depth, nested archives, and individual file size. Reject path traversal entries and handle symlinks explicitly. Do not execute unknown archive contents merely to inspect them.
+4. Identify executable, configuration, credential-like, database, backup, and user-upload files for extra review. Never publish secrets or private/customer data in the report.
+5. Before recommending removal of an endpoint, file, table, or feature, inspect static references, dynamic includes/autoloading, route registries, reflection, JS fetch/AJAX, cURL/API clients, mobile applications, scheduled jobs, webhooks, rewrite rules, deployment scripts, and authorized access logs where available.
+6. Distinguish `NOT FOUND`, `NOT ACCESSIBLE`, `NOT INDEXED`, and `NOT SEARCHED`. A missing reference in one archive or text search is not proof that a resource is unused.
+7. Prefer a reversible disable/quarantine period with monitoring and rollback over immediate deletion. Require owner approval for destructive removal and verify post-change behavior.
+
+For each removal candidate, provide a dependency-evidence table, observed traffic/use window, affected callers, rollback procedure, and checks still not run.

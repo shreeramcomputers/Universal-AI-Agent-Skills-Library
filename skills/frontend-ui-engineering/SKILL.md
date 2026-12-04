@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Design and implement coherent, production-ready web interfaces and design systems. Use for pages, dashboards, forms, navigation, responsive layouts, and UI refactoring.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -53,5 +53,18 @@ For substantial web products, follow the shared [Application Delivery Lifecycle]
 - Do not create a separate visual system for each page.
 - Do not use inaccessible color-only status, hover-only actions, or fixed widths that break smaller screens.
 - Verify the framework and browser capabilities before selecting APIs.
+## Responsive and browser-surface verification
+
+- Build a viewport matrix using the project's supported phone, tablet, laptop, and desktop sizes.
+- Test portrait and landscape orientations where applicable.
+- Test browser zoom at 200% and 400%, including navigation, forms, tables, dialogs, and long content.
+- Verify horizontal overflow, clipped controls, sticky elements, touch targets, keyboard navigation, and visible focus.
+- Verify Light, Dark, and System themes, including contrast and readable disabled, hover, focus, and error states.
+- Test theme persistence across reloads only when persistence is part of the approved product requirements.
+- Treat device emulation as preliminary evidence, not proof of behavior on every physical device.
+- Confirm the preview corresponds to the exact tested source revision.
+
+A static screenshot is not proof of responsive or interactive correctness.
+
 ## Output
 Provide component map, design tokens, responsive behavior, accessibility notes, changed files, and browser/test evidence.

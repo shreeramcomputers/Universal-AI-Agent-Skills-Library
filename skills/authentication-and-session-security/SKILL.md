@@ -4,6 +4,7 @@ description: Design, implement, and audit account authentication, MFA, OTP, reco
 license: CC-BY-4.0
 metadata:
   version: "3.1.0"
+  version: "3.2.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
