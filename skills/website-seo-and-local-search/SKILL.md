@@ -55,3 +55,10 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 ## Output
 
 Provide technical findings, local visibility opportunities, verified factual corrections, structured-data checks, impact/priority, evidence, and change status.
+
+## Crawler identity versus indexability
+
+- robots.txt and indexability directives express crawl preferences; they do not authenticate a crawler.
+- Never trust a crawler User-Agent alone. Verify current search/AI provider crawler identity using official provider IP ranges or its documented verification method before allowlisting or blocking.
+- Do not store old IP-range snapshots as permanent allowlists; record source and check date and refresh according to provider guidance.
+- Keep crawler access decisions separate from user authentication and application authorization.
