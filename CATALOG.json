@@ -129,7 +129,7 @@
       "name": "financial-data-governance",
       "title": "Financial Data Governance",
       "category": "finance-and-data-governance",
-      "description": "Govern financial records, credit data, statements, calculations, account matching, consent, and AI access.",
+      "description": "Govern financial records, credit data, liabilities, loan utilisation, debt consolidation, statements, calculations, account matching, AI access, and consent.",
       "path": "skills/financial-data-governance/SKILL.md"
     },
     {
@@ -359,5 +359,6 @@
   },
   "compatibility_note": "Agent Skills hosts vary in discovery, references handling, tool access, and execution. Static conformance does not prove identical runtime behavior across clients.",
   "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "description": "Portable AI agent skills with a strict evidence-first, no-assumption, one-question-at-a-time interaction contract."
 }

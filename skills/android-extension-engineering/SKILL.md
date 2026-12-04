@@ -3,7 +3,7 @@ name: android-extension-engineering
 description: Build, audit, upgrade, and maintain Android extensions/components for supported builders such as Niotron or App Inventor.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -61,3 +61,15 @@ Before using this skill, load the package-root `GLOBAL_RULES.md`, the relevant s
 ## Output
 
 Provide compatibility matrix, exact patch summary, full source, actual build/test status, regression cases, permission impact, and release notes.
+
+## Builder/compiler compatibility and asynchronous lifecycle
+
+- Verify package/class identity, public block names, property/event annotations, metadata, and compiler constraints against the exact current builder/extension processor and a real compile. Treat compiler workarounds from one project or old release as scoped evidence, not universal rules.
+- Preserve registered package identity and existing public APIs unless an approved migration explicitly changes them. Record the compatibility impact before editing.
+- Use a bounded executor or the builder's supported managed asynchronous mechanism for network and background work. Avoid creating an unbounded raw thread for every request.
+- Deliver UI-facing callbacks on the main/UI thread using the supported builder API. Handle timeout, cancellation, duplicate requests, and callbacks arriving after the owning screen or component is gone.
+- Close cursors, streams, response bodies, and database resources deterministically. Use try-with-resources when supported by the actual source/compiler level.
+- Test repeated rapid calls, concurrent calls, slow or failed network responses, cancellation, screen rotation/navigation/destruction, and UI-thread callback behavior.
+- Report source inspection, successful compilation, device/runtime testing, API-level coverage, and store-policy review as separate evidence states.
+
+Never assume Java 11 or a particular Android API is supported until the actual builder toolchain and target configuration have been checked.
