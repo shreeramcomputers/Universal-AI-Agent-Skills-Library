@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Strengthened eight existing engineering Skills with archive forensics, responsive verification, PHP public/private architecture, legacy API compatibility, browser test matrices, release archive verification, architecture documentation, and jurisdiction-aware legal research. No new Skill IDs or catalogue entries were added.
 - Integrated the open engineering, installer-safety, CRM business-integrity, and workflow-governance updates across existing Skills, retaining the independent regression tests and consolidating overlapping Skill version increments.
 
 - Expanded `financial-data-governance` with loan/debt liability and proceeds-utilisation controls plus customer-record provenance and matching safeguards; combined changes are versioned once at 3.1.0.

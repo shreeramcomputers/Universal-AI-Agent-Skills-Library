@@ -49,6 +49,31 @@ For app builders, hosted workspaces, and repository-backed products, follow the 
 10. Include migration and rollback/forward-recovery for schema or data changes.
 11. Test adjacent flows and security boundaries, not only the exact failing line.
 
+## Archive and source-package intake
+
+When a source archive or project package is supplied:
+
+1. Preserve the original archive and calculate its SHA-256 checksum.
+2. Inventory file paths, sizes, file types, duplicates, and nested archives.
+3. Check for path traversal, absolute paths, unsafe symlinks, archive bombs, and suspicious executable content before extraction.
+4. Never execute untrusted source files, installers, scripts, or binaries merely to inspect them.
+5. Extract only into an isolated, non-public working directory with bounded file count and size.
+6. Map entry points, routes, dynamic includes, dependencies, schemas, APIs, configuration, and external services.
+7. Classify components as KEEP, MODIFY, REPLACE, DEPRECATE, or UNKNOWN, with evidence.
+8. Preserve verified business rules and public contracts unless an approved requirement changes them.
+9. Record missing source files, inaccessible dependencies, and inspection limitations.
+
+## Architecture reconstruction output
+
+Provide:
+- Source archive checksum and inventory.
+- Directory and entry-point map.
+- Route, dependency, API, and data-flow maps.
+- Existing behavior and compatibility contracts.
+- Security and technical-debt findings.
+- Keep/replace/deprecate recommendations.
+- Evidence and unverified areas.
+
 ## Reporting
 12. Separate confirmed defects, security findings, design risks, technical debt, and optional improvements.
 13. List inspected, changed, tested, untested, and blocked areas explicitly.
