@@ -52,6 +52,17 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 - A schema validator pass does not guarantee a search feature or ranking.
 - Keep client/business identities separate when names are similar.
 
+## Canonical host, route registry, and sitemap source of truth
+
+- Establish one verified canonical host and a single route registry for public indexable pages. Treat auth, account, admin, and private application routes separately with appropriate noindex/no-store behavior.
+- Where practical, derive internal links, canonical tags, redirects, sitemap entries, and structured-data URLs from the same verified route/business data source. Avoid independently maintained URL lists that drift apart.
+- Maintain one authoritative sitemap index/generator. Detect and remove static/dynamic sitemap duplication only after confirming which source is authoritative.
+- After deployment, verify every sitemap URL, HTTP status, canonical destination, indexability, redirect target, and host consistency. Check that `lastmod` reflects the actual page modification date rather than a global build time.
+- Keep business name, address, phone, hours, service area, categories, and service claims in one verified source where feasible. Do not infer or generate business facts to fill missing fields.
+- Separate source-level validation from live deployment verification. A passing local test does not prove that redirects, canonical tags, sitemap responses, or structured data are correct in production.
+
+Include the exact acceptance-test results and identify inaccessible hosts/routes rather than treating them as passed.
+
 ## Output
 
 Provide technical findings, local visibility opportunities, verified factual corrections, structured-data checks, impact/priority, evidence, and change status.
@@ -66,3 +77,9 @@ Provide technical findings, local visibility opportunities, verified factual cor
 - Separate source-level validation from live deployment verification. A passing local test does not prove that redirects, canonical tags, sitemap responses, or structured data are correct in production.
 
 Include the exact acceptance-test results and identify inaccessible hosts/routes rather than treating them as passed.
+## Crawler identity versus indexability
+
+- robots.txt and indexability directives express crawl preferences; they do not authenticate a crawler.
+- Never trust a crawler User-Agent alone. Verify current search/AI provider crawler identity using official provider IP ranges or its documented verification method before allowlisting or blocking.
+- Do not store old IP-range snapshots as permanent allowlists; record source and check date and refresh according to provider guidance.
+- Keep crawler access decisions separate from user authentication and application authorization.

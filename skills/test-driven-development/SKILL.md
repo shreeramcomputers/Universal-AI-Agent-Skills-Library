@@ -45,3 +45,28 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not refactor unrelated modules during a narrow bug fix.
 ## Output
 Summarize the red/green/refactor evidence, changed files, regression coverage, remaining gaps, and final test status.
+
+## Cross-application authentication and access regression matrix
+
+For systems with a central identity provider and multiple relying applications, cover:
+
+- Central password success/failure and the configured central MFA path.
+- Relying-application MFA success/failure and preservation of its existing factor/session checks.
+- Handoff proof wrong audience/purpose/session/browser, expiry, replay, revocation, and malformed values.
+- Account disabled or role changed between central login and application entry.
+- Grant states: missing, pending, active, expired, revoked, suspended, disabled.
+- Temporary/permanent grant policy and maximum duration.
+- Explicit central-role bypass without target-application RBAC escalation.
+- Protected API denial even when the UI hides its controls.
+- Approval/rejection CSRF, IDOR/BOLA, privilege escalation, duplicate requests, and concurrent conflicting decisions.
+- Revocation while the user already has an application session.
+
+## Packaged-artifact verification
+
+When the deliverable is an archive or deployment package, test the exact artifact rather than only the source worktree:
+
+1. Build the final package and verify its file list, paths, checksums, and archive integrity.
+2. Extract it into a clean temporary directory.
+3. Run documented tests and syntax checks against the extracted files, from the package root.
+4. Verify helper/source discovery does not depend on the shell's current working directory.
+5. Report fake DB, real DB, CLI, web-SAPI, browser/E2E, and production checks separately. A fake database does not prove real locking or concurrency behavior.
