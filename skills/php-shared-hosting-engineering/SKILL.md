@@ -3,7 +3,7 @@ name: php-shared-hosting-engineering
 description: Build, audit, secure, and optimize PHP applications on shared or restricted hosting without assuming root access or a specific hosting provider.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0""
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
