@@ -47,6 +47,12 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not expose credentials, account numbers, full identity numbers, or unnecessary transaction descriptions in prompts and logs.
 - Do not present estimates, readiness indicators, or internal scores as official bureau scores or guaranteed outcomes.
 - Distinguish educational information from regulated financial, tax, investment, lending, or legal advice; escalate when professional review is required.
+- Do not treat borrowed proceeds as income or available surplus; track contractual purpose, disbursement, each allocation, and unspent balance separately.
+- Keep legal borrower, beneficiary, payer, guarantor, and account holder as distinct roles.
+- Do not recommend or record a third-party/related-party loan payoff as authorised without checking the contract and obtaining written lender clarification where needed.
+- Do not assume borrowed funds count as own funds for foreclosure fees or eligibility.
+- Distinguish EMI relief from total-cost savings; show both and state the comparison date and assumptions.
+- Do not mark a liability closed until the creditor's records and required closure evidence confirm it.
 
 ## Loan, debt, and borrowed-fund utilisation governance
 
