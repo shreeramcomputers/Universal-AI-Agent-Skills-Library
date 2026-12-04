@@ -179,4 +179,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Catalogue 4.1.0 is current on `main`. A version tag/GitHub release and cross-client runtime certification are separate steps and have not been claimed; a version tag/GitHub release and cross-client runtime certification are separate steps and have not been claimed. Static validation is automated. Cross-platform runtime activation is not claimed unless explicitly tested and documented.
+Catalogue 4.1.0 is current on `main`. A version tag/GitHub release and cross-client runtime certification are separate steps and have not been claimed. Static validation is automated. Cross-platform runtime activation is not claimed unless explicitly tested and documented.
