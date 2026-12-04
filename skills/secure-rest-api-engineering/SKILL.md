@@ -3,7 +3,7 @@ name: secure-rest-api-engineering
 description: Design, implement, test, and review secure REST/JSON APIs with clear contracts, authentication, authorization, abuse controls, and reliable error handling.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0""
 ---
 ## Mandatory interaction contract
 
@@ -75,6 +75,31 @@ For APIs backing a hosted or generated app, follow the shared [Application Deliv
 - For user-controlled outbound URLs, defend against SSRF, private/link-local/loopback addresses, unsafe schemes, redirects, DNS rebinding, and IPv4/IPv6 bypasses.
 - For webhooks, verify signatures and timestamps, enforce replay windows, and process event IDs idempotently.
 - Test missing, expired, revoked, and wrong-scope credentials; cross-tenant IDs; privilege escalation; malformed/oversized requests; replay; duplicate/concurrent writes; rate-limit behavior; and degraded dependencies.
+
+## Existing-client compatibility audit
+
+Before restructuring or replacing an existing API:
+
+1. Inventory every public route, HTTP method, action, parameter, authentication mechanism, response field, and error code.
+2. Identify known web, Android, mobile, and third-party clients.
+3. Record existing request and response examples using synthetic or safely redacted data.
+4. Separate internal implementation changes from externally observable contract changes.
+5. Preserve existing contracts unless a breaking change is explicitly approved.
+6. Introduce versioned endpoints or a documented migration path when compatibility cannot safely be preserved.
+7. Test old and new clients against the intended API version.
+8. Test missing fields, unexpected fields, expired credentials, malformed responses, retries, duplicate requests, and failures.
+9. Never silently change authentication, authorization, ownership, or payment semantics during refactoring.
+
+Report each compatibility contract as PRESERVED, CHANGED, DEPRECATED, or UNVERIFIED.
+
+## Business-action and method safety
+
+- Define an explicit HTTP method allowlist for every route. Reject unsupported methods with an appropriate 4xx response; do not let a GET request create, update, approve, delete, or otherwise mutate business state.
+- Enforce object ownership, tenant scope, record state, and action-specific permission on the server for every correction, attachment, export, approval, and download. Re-check at execution time; hiding a control in the UI is not authorization.
+- Separate ordinary edits from corrections to financial, identity, or finalized business records. Require a reason and the configured approval authority, and preserve the original event plus the correction history.
+- For every role, test allowed and denied operations using synthetic records, including direct API calls that bypass the UI, cross-customer identifiers, stale sessions, and changed record ownership.
+- Make retries safe for non-idempotent business operations. Require a scoped idempotency key or equivalent uniqueness rule and return the original outcome for a valid duplicate request.
+- Do not expose sequential identifiers or broad record data through public status endpoints. Use high-entropy, scoped, revocable references and return only the minimum fields required by the intended recipient.
 
 ## Output
 
