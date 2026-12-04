@@ -3,7 +3,7 @@ name: project-reverse-engineering
 description: Understand and safely improve an existing software system before changing or replacing it.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0""
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
