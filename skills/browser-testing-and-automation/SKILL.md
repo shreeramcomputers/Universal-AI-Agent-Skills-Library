@@ -3,7 +3,7 @@ name: browser-testing-and-automation
 description: Plan and execute reliable browser tests and UI automation for web applications. Use for end-to-end flows, regression testing, cross-browser checks, and browser-visible debugging.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0""
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
