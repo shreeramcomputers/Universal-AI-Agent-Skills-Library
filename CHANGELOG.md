@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `image-document-photo-preparation` for identity-preserving photo restoration and document-specific photo preparation, with explicit privacy, authenticity, and official-requirement checks.
+- Updated the catalogue to 4.1.0, registered the 46th Skill, and added image-processing routing and shared domain safeguards.
 - Expanded `financial-data-governance` to version 3.1.0 with liability-role separation, borrowed-fund utilisation registers, lender-purpose/third-party payoff checks, consolidation cost-versus-cash-flow analysis, payment reconciliation, and financial regression checks.
 - Bumped the Skills catalogue to 4.1.0; the Skill inventory remains at 45 with no new Skill ID.
 - Strengthened eight existing engineering Skills with archive forensics, responsive verification, PHP public/private architecture, legacy API compatibility, browser test matrices, release archive verification, architecture documentation, and jurisdiction-aware legal research. No new Skill IDs or catalogue entries were added.

@@ -358,6 +358,7 @@
     "details": "See LICENSE and LICENSE-CONTENT.md"
   },
   "compatibility_note": "Agent Skills hosts vary in discovery, references handling, tool access, and execution. Static conformance does not prove identical runtime behavior across clients.",
+  "updated": "2026-12-02",
   "updated": "2026-12-04",
   "description": "Portable AI agent skills with a strict evidence-first, no-assumption, one-question-at-a-time interaction contract."
 }
