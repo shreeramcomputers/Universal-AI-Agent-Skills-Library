@@ -1,11 +1,5 @@
-# Universal AI Agent Skills Library — Index
-
-**AI Repository Context Version:** 1.3.0 | **Context updated:** 2026-12-02  
-**AI Repository Context Version:** 1.2.0 | **Context updated:** 2026-12-02  
+**AI Repository Context Version:** 1.4.0 | **Context updated:** 2026-12-04  
 **Catalogue version:** 4.1.0 | **Skills listed:** 45  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.0.0
-**AI Repository Context Version:** 1.3.0 | **Context updated:** 2026-12-04
-**Catalogue version:** 4.1.0 | **Skills listed:** 46  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.1.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
@@ -27,9 +21,9 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.2.0
-AI Repository Context Version: 1.3.0
+AI Repository Context Version: 1.4.0
 Catalogue version: 4.1.0
+Skill count: 45
 GLOBAL_RULES version: 5.0.0
 SKILL_RULES version: 5.1.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.

@@ -226,7 +226,6 @@ All Skills apply `GLOBAL_RULES.md`. The following sections are additional domain
 | project-reverse-engineering | 1, 3, 8, 10, 12, 17 |
 | qr-code-api-engineering | 3, 4, 6, 7 |
 | repository-first-memory | 5, 12, 16, 17 |
-| scoped-memory-governance | 5, 16 |
 | secure-rest-api-engineering | 3, 4, 5, 6, 10 |
 | security-audit | 3, 4, 6, 9, 10, 11, 12 |
 | universal-skill-creator | 10, 11, 14, 17 |
