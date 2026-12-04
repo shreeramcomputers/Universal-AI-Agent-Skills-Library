@@ -3,7 +3,7 @@ name: financial-data-governance
 description: Govern financial records, credit data, statements, calculations, account matching, AI access, and consent across personal or business finance systems.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0""
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
