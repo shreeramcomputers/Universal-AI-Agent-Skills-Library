@@ -73,3 +73,14 @@ For projects that begin with mock/sample data or change database providers, foll
 ## Output
 
 Provide schema map/ERD, data dictionary, migration SQL, preconditions, backup/rollback plan, query-performance findings, test evidence, and whether tests ran on local, staging, or production.
+
+## Concurrent approval and access-grant integrity
+
+For request approval/rejection and grant lifecycle operations:
+
+- Lock or serialize the request row and validate its current state inside the transaction; do not rely on a prior UI/API read.
+- Commit request transition, grant creation/update, and audit event atomically where the schema permits.
+- Enforce one open request per user/resource/policy with a suitable unique constraint or a concurrency-safe equivalent; verify actual engine semantics first.
+- Make retries idempotent and prevent duplicate grants or duplicate decision events.
+- Keep audit history append-only from the application's perspective. Store minimum metadata; never store passwords, OTPs, TOTP seeds, raw session IDs, or secrets.
+- Test simultaneous approve/reject, duplicate submissions, expiry, grant/revoke-versus-login races, transaction rollback, and failed audit writes.

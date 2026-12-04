@@ -72,3 +72,13 @@ For restricted hosting, do not assume root access, Redis, Docker, daemons, shell
 ## Output
 
 State tested runtime facts, assumptions, compatibility limits, files changed, security findings, deployment/rollback steps, and test status (`PASS`, `FAIL`, `NOT RUN`, or `UNVERIFIED`).
+
+## Database-backed authentication rate limiting on restricted hosting
+
+- Do not assume Redis, daemons, root access, shared local disk, or a multi-host-safe filesystem lock.
+- Evaluate a persistent DB-backed store or supported database locking primitive; verify engine, permissions, atomicity, timeout, failure behavior, and cleanup.
+- If advisory locks are used, test the actual target database's lock acquisition/release semantics and concurrent PHP-FPM requests. Fake-database tests do not prove this behavior.
+- Reserve/count attempts atomically before expensive password hashing or OTP verification. Use independent dimensions/factors when justified (account, source IP, factor); keep human login separate from API/service/device authentication.
+- Trust forwarded client-IP headers only from configured proxies that overwrite them. Direct-origin traffic must not be able to spoof the client address. If address is unknown, avoid one global shared UNKNOWN bucket.
+- Bound event growth and dashboard queries; confirm indexes and retention against actual volume. Test DB/key/lock failure paths and document fail-open/fail-closed recovery.
+- Verify all behavior through the real Web-SAPI; CLI settings and fake services are not production evidence.

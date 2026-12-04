@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extended existing authentication, secure API, MariaDB, testing, reverse-engineering, security-audit, shared-hosting, observability, and SEO Skills with multi-application identity handoff, resource-grant lifecycle, archive-boundary verification, auth evidence correlation, database-backed rate limiting, web access-log/IP attribution, crawler validation, and packaged-artifact checks. No new Skill IDs or private SRC details were added.
+
 - Added a shared, vendor-neutral application delivery lifecycle for project discovery, specification, design, synthetic-data prototyping, read-before-write changes, build/preview testing, real-data promotion gates, and versioned release verification.
 - Upgraded ten existing Skills to reference the lifecycle and add task-specific discovery, UI, database, API/MCP, security, browser QA, and release gates; no new Skill IDs were added.
 - Updated the installer and release archive to include the shared lifecycle guide, with tests for installed guide availability and conflict preservation.

@@ -88,3 +88,18 @@ For APIs backing a hosted or generated app, follow the shared [Application Deliv
 ## Output
 
 Provide API contract, threat model, authz matrix, request/response examples, error model, migration/versioning plan, tests, evidence, and unresolved risks.
+
+## Central resource access requests and grant lifecycle
+
+Model resource access as a server-side policy and state machine. Keep central identity roles, resource grants, and target-application RBAC independent.
+
+- Maintain a resource registry with stable keys, enabled/disabled status, request policy, and maximum grant duration.
+- Model requests separately from grants. Example request states: `pending → approved | rejected | cancelled`; grant states: `active → expired | revoked | suspended`.
+- Permit temporary or permanent grants only when resource policy allows them; validate duration server-side.
+- Deny access when a required grant is missing, pending, expired, revoked, suspended, disabled, or otherwise invalid.
+- Re-check authorization on every protected API/resource request, not only at login. Define how grant revocation affects existing sessions and in-flight operations.
+- Any privileged-role bypass must be explicit, narrowly scoped to the named resource check, and must not confer roles inside the relying application's own RBAC.
+- Separate request, approve, reject, grant, revoke, suspend, restore, and audit permissions. Hiding a UI control is not authorization.
+- Protect cookie-authenticated approval endpoints with server-side role checks, CSRF controls, rate limits, object ownership checks, and audit events.
+- Make transitions idempotent and concurrency-safe. Repeated approval/rejection must not silently overwrite a prior decision or create duplicate grants.
+- Return stable, non-sensitive denial reasons to clients; retain detailed audit context server-side.

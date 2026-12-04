@@ -60,3 +60,27 @@ Define thresholds from observed baseline and business impact; do not invent univ
 
 ## Output
 Provide SLO/SLA assumptions, telemetry plan, alert/runbook map, incident timeline, verified impact, remediation, and follow-up actions.
+
+## Web access-log and IP investigation
+
+1. Preserve the original logs read-only. Record source, host/vhost, format, date range, timezone, integrity, completeness, and retention gaps; analyze a working copy.
+2. Parse timestamp, host, client address, method, path, safely handled query fields, status, bytes, referrer, User-Agent, request ID, and proxy/CDN metadata. Normalize to UTC for correlation while retaining original timestamp/timezone.
+3. Trust Forwarded/X-Forwarded-For only when the immediate peer is a configured trusted proxy. Parse the chain from the trusted side; never trust arbitrary client-supplied forwarding headers.
+4. Separate external clients, loopback/internal fetches, monitoring, CDN/proxy, crawler-labelled traffic, and unknown automation. Do not count 127.0.0.1 or ::1 as external visitors.
+5. Treat crawler User-Agent as a claim. Verify using current official provider IP feeds or documented checks; when specified, use forward-confirmed reverse DNS. Record source URL, check date, matched range, and result; do not keep stale ranges as permanent allowlists.
+6. Keep RDAP/RIR, ASN/BGP, reverse DNS, geolocation, and abuse reputation as separate, timestamped observations. These are network clues, not proof of a person's identity, exact location, or intent.
+7. A 200/302/303/403/404/500 is an HTTP observation, not a complete business/authentication outcome. Correlate login attempts with application auth result, server-side session creation/rotation, and authorization events. A single 403 or script-like request does not prove an attack.
+8. Group activity by pseudonymous account, session, endpoint, method, rate, time window, and response pattern. Distinguish isolated requests from repeated enumeration, credential stuffing, brute force, path probing, or successful access after failures.
+9. Keep severity and confidence separate. Label findings CONFIRMED, LIKELY, POSSIBLE, INFORMATIONAL, FALSE POSITIVE, or NOT VERIFIED; each IP/activity row must include evidence, source, confidence, impact, and proportionate action.
+10. Prefer endpoint/account/session throttles and targeted controls over broad ISP/ASN blocks. Consider NAT, dynamic IPs, VPNs, IPv6, legitimate crawlers, rollback, and false positives.
+11. Redact credentials, OTPs, cookies, authorization headers, session IDs, recovery tokens, identity numbers, sensitive query parameters, and customer data. Apply least privilege and retention limits.
+12. State line/record counts, internal/external split, distinct addresses, time window, sources, timezone assumptions, missing logs, tests, and limits. Never claim forensic attribution from partial logs.
+
+## Authentication abuse monitoring semantics
+
+- Define event taxonomy for attempts, successes, failures, throttles, lockouts, factor failures, recovery, and config/DB/lock errors.
+- Use purpose-separated keyed fingerprints and bounded-cardinality dimensions; never expose raw identities or IP addresses in dashboard labels.
+- If blocked signals are deduplicated, label them as signals/events, not exact blocked-request totals.
+- Document retention and access control for shared event tables; do not purge a table without reviewing every writer.
+- A dashboard is not alert delivery. Define alert thresholds, routing, suppression, escalation, and false-positive handling separately.
+- Provide runbooks for DB/key/lock failures and false-positive lockouts.
