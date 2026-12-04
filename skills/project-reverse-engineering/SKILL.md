@@ -53,3 +53,20 @@ For app builders, hosted workspaces, and repository-backed products, follow the 
 12. Separate confirmed defects, security findings, design risks, technical debt, and optional improvements.
 13. List inspected, changed, tested, untested, and blocked areas explicitly.
 14. Do not claim the system is fully audited if parts were inaccessible or not tested.
+
+## Whole-archive and cross-boundary dependency audit
+
+For supplied archives, establish exact artifact identity and account for the complete archive boundary before declaring completeness.
+
+1. Record filename, byte size, and SHA-256 before extraction. Names alone do not identify an artifact.
+2. Inventory every archive member: directories, hidden/extensionless/zero-byte files, duplicate paths, symlinks, encrypted members, and nested archives.
+3. Hash regular files and maintain a manifest with path, size, detected type, hash, and inspection state.
+4. Identify the actual document root and project/account root. Classify public files, private backend, secrets/config, runtime state, generated assets, vendor dependencies, native/mobile source, database dumps, and unknown binaries.
+5. Trace include/require, autoloaders, `__DIR__`, document-root variables, canonical paths, environment lookups, relative paths, rewrites, aliases, subdomains, scheduled jobs, reflection/dynamic loading, and external callers.
+6. Resolve candidate paths canonically. Distinguish exact archive match, case mismatch, wrong depth, intentionally excluded secret, runtime-created path, external dependency, and not found.
+7. Map dependencies in both directions (caller → dependency and dependency → callers). A simple text search or filename is not proof that a file is unused.
+8. Treat path strings as candidates; inspect code context and reachability.
+9. Inspect nested APK/AIX/JAR/ZIP artifacts only within explicit depth, file-count, and decompressed-size limits. Record whether an artifact was inventoried/CRC-tested, decoded, decompiled, compiled, or executed. Never execute unknown binaries merely to inspect them.
+10. Mark opaque/inaccessible items NOT INSPECTED or BLOCKED; do not count them as fully audited.
+11. Separate package completeness from live deployment completeness. Missing from an archive does not mean missing from the host, and archive presence does not prove deployment.
+12. Report coverage counts for inventory, hashing, parsing, parser errors, nested archives, manual review, runtime verification, and blocked items.

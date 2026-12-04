@@ -66,3 +66,17 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 ## Output
 
 Provide threat model, factor matrix, enrollment/recovery flows, session lifecycle, authorization map, rate-limit rules, migration plan, test results, and residual risks.
+
+## Multi-application identity handoff and MFA orchestration
+
+When one identity system serves multiple relying applications, document the complete authentication chain and keep identity proof, application authorization, and each application's local roles distinct.
+
+- Name the identity provider, each relying party, required factors, proof audience/purpose, session boundary, and exact authorization point.
+- Define MFA ownership per route. Avoid an unintended duplicate central challenge, but never skip a relying application's required step-up MFA.
+- Prefer standards-based OIDC/OAuth flows where appropriate. For a justified custom server-side handoff, use an opaque, short-lived, one-use proof bound to the authenticated server-side session, exact audience/application, purpose, and browser/session context; consume it atomically.
+- Treat password verification and MFA completion as different assurance levels. A password-only proof must never imply that MFA passed.
+- Allowlist exact local return routes; reject arbitrary return URLs and open redirects.
+- Re-query active account and required roles on the server at the relying application. Never trust a client-supplied user ID, role, or admin flag.
+- Preserve relying-party OTP/TOTP, device, idle-timeout, re-verification, session rotation, and revocation controls. Define revocation behavior for already-open application sessions.
+- Fail closed for expired, reused, malformed, wrong-audience, wrong-purpose, wrong-session, or revoked proofs; do not create an application session.
+- Test unaffected normal login, recovery, and MFA routes so a special handoff cannot silently weaken them.

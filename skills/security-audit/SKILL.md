@@ -55,3 +55,13 @@ For application-builder or hosted workspace audits, use the shared [Application 
 
 ## Output
 Executive summary, authorized scope, inventory, attack surface, findings, tested scope, untested/blocked scope, remediation plan, regression tests, priorities, and final evidence-based verdict.
+
+## Archive, server-log, and authentication evidence
+
+- Account for every archive member; bound nested archive recursion, file count, decompressed size, and processing time. Distinguish inventory/CRC, metadata inspection, decompilation, static analysis, malware scan, and execution; they are not interchangeable.
+- Classify path findings precisely: MISSING FROM ARCHIVE, MISSING ON VERIFIED HOST, INTENTIONALLY EXCLUDED SECRET, RUNTIME-CREATED, EXTERNAL DEPENDENCY, or PATH RESOLUTION DEFECT.
+- Treat database dumps as migration/code inputs until proven restorable. Inspect destructive statements and classify schema-only, data-only, or mixed; never import into production as an audit step.
+- When logs are supplied, route detailed access-log analysis through observability-and-incident-response and correlate web-server records with application authentication, session, and authorization events.
+- An IP address, ASN, geolocation, reputation score, User-Agent, isolated failed request, or HTTP status alone does not identify an attacker or prove an authentication outcome.
+- An HTTP 200/302/303 sequence is not proof of login success or protected-data authorization. Require application-level authentication result, session creation/rotation, and authorization evidence.
+- State evidence source and environment (archive, repository, staging, production); mark unavailable log sources NOT PROVIDED / NOT VERIFIED.
