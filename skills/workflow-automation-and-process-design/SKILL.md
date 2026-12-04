@@ -3,7 +3,7 @@ name: workflow-automation-and-process-design
 description: Design safe, reliable, maintainable business and personal workflow automation. Use for repetitive tasks, event-driven processes, integrations, approvals, and operational handoffs.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -42,6 +42,15 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not retry non-idempotent actions blindly.
 - Do not hide automation from affected users when disclosure is required.
 - Keep a manual path for critical operations.
+
+## Governed business-record workflows
+
+- Define an explicit state machine for each important business process. List allowed transitions, forbidden transitions, required actor/role, preconditions, side effects, and terminal states.
+- Store status changes as append-only history with the prior state, new state, actor, timestamp, reason, and source event. The current status is a projection of that history, not a substitute for it.
+- Lock or snapshot authoritative references (such as a finalized invoice number, receipt reference, or approved document reference) according to the business rules. Do not silently rewrite finalized references.
+- Model correction as a separate request → review/approval → apply or reject lifecycle. Record the reason, requester, reviewer, decision, and linked original record; preserve the original history.
+- Restrict manual overrides to named roles and explicit reasons. Log overrides and alert on high-risk or repeated overrides where appropriate.
+- Test invalid transitions, duplicate events, out-of-order events, retries, concurrent updates, approval rejection, and recovery after partial failure. Keep manual recovery available for critical processes.
 
 ## Output
 Provide current/future process map, system boundaries, trigger/action catalog, permissions, approval gates, failure handling, test matrix, monitoring, and rollback/disable plan.
