@@ -3,7 +3,7 @@ name: observability-and-incident-response
 description: Design actionable logs, metrics, traces, alerts, and incident workflows. Use when operating production services, investigating outages, or improving reliability.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
