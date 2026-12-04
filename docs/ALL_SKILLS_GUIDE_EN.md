@@ -122,6 +122,12 @@ Open: [frontend-ui-engineering/SKILL.md](../skills/frontend-ui-engineering/SKILL
 
 Open: [github-delivery/SKILL.md](../skills/github-delivery/SKILL.md)
 
+## `image-document-photo-preparation`
+
+**Image and Document Photo Preparation.** Restore and enhance photographs while preserving identity, and prepare document photos against verified authority-specific requirements.
+
+Open: [image-document-photo-preparation/SKILL.md](../skills/image-document-photo-preparation/SKILL.md)
+
 ## `mariadb-database-engineering`
 
 **MariaDB and MySQL Database Engineering.** Design, inspect, migrate, optimize, and validate relational schemas, queries, transactions, and data integrity.

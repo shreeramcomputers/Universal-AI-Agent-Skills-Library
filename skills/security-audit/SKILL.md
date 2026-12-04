@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -53,5 +53,29 @@ For application-builder or hosted workspace audits, use the shared [Application 
 13. For fixes, compare before/after versions, verify root-cause removal, test bypasses and adjacent paths, and report `FIXED`, `PARTIALLY FIXED`, `REGRESSED`, or `NOT VERIFIED`.
 14. Never claim a scan, test, exploit, or full audit that did not occur.
 
+## Business-application security regression scenarios
+
+For CRM, billing, inventory, and other role-based business systems, include these checks when the features exist:
+
+- **Secret transport:** MFA/TOTP provisioning secrets must not appear in URL paths or query strings, browser history, referrers, analytics, proxy logs, or application logs. Verify the complete enrollment flow, not only QR rendering.
+- **Public lookup tokens:** status, receipt, tracking, and share links must use cryptographically secure, sufficiently unpredictable tokens; apply expiry, revocation, rate limits, and minimal data disclosure appropriate to the use case.
+- **Server-side financial authority:** recalculate or verify product cost, sale price, discounts, tax, fees, balances, and payment state on the server. Treat browser-supplied totals as untrusted input.
+- **Record-level correction access:** test authorization for each target record and action. A role-level permission or hidden UI button is not proof that a user may correct that specific record.
+- **Duplicate and retry behavior:** submit the same sale/payment request repeatedly and concurrently; verify idempotency, unique business references, and exactly-once financial effects.
+- **Role separation:** test each role (for example owner, operator, and accountant) against both allowed and denied read, create, update, correction, approval, export, and delete actions. Use synthetic records and an explicit permission matrix.
+- **Audit integrity:** verify that sensitive corrections and overrides preserve before/after values, actor, time, reason, approval, and a tamper-evident or append-only history appropriate to the threat model.
+
+Report each scenario as PASS, FAIL, NOT TESTED, BLOCKED, or UNVERIFIED. Do not infer a vulnerability from a source-code hint alone; state the evidence and reproduction conditions.
+
 ## Output
 Executive summary, authorized scope, inventory, attack surface, findings, tested scope, untested/blocked scope, remediation plan, regression tests, priorities, and final evidence-based verdict.
+
+## Archive, server-log, and authentication evidence
+
+- Account for every archive member; bound nested archive recursion, file count, decompressed size, and processing time. Distinguish inventory/CRC, metadata inspection, decompilation, static analysis, malware scan, and execution; they are not interchangeable.
+- Classify path findings precisely: MISSING FROM ARCHIVE, MISSING ON VERIFIED HOST, INTENTIONALLY EXCLUDED SECRET, RUNTIME-CREATED, EXTERNAL DEPENDENCY, or PATH RESOLUTION DEFECT.
+- Treat database dumps as migration/code inputs until proven restorable. Inspect destructive statements and classify schema-only, data-only, or mixed; never import into production as an audit step.
+- When logs are supplied, route detailed access-log analysis through observability-and-incident-response and correlate web-server records with application authentication, session, and authorization events.
+- An IP address, ASN, geolocation, reputation score, User-Agent, isolated failed request, or HTTP status alone does not identify an attacker or prove an authentication outcome.
+- An HTTP 200/302/303 sequence is not proof of login success or protected-data authorization. Require application-level authentication result, session creation/rotation, and authorization evidence.
+- State evidence source and environment (archive, repository, staging, production); mark unavailable log sources NOT PROVIDED / NOT VERIFIED.

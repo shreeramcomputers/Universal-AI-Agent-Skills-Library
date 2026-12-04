@@ -49,6 +49,7 @@ For builder-hosted or generated web applications, use the shared [Application De
 - Keep secrets out of screenshots, traces, logs, and test reports.
 - Avoid arbitrary sleeps; wait on observable conditions.
 - Do not claim a browser flow passed unless it was actually run.
+
 ## Responsive and interaction test matrix
 
 For relevant routes, include:
@@ -67,6 +68,20 @@ For relevant routes, include:
 Use the actual supported browser automation tools. Device emulation does not replace physical-device testing where hardware or browser differences materially affect behavior.
 
 Record route, viewport, browser, expected result, actual result, evidence, and coverage gaps.
+
+## Business-system end-to-end regression flows
+
+For CRM, sales, billing, and accounting features, build a role-aware test journey that follows the actual product workflow, for example:
+
+Customer → Sale/Order → Invoice → Payment → Allocation → Ledger/Statement → Reversal or Correction → Reports
+
+- Use synthetic customers, products, invoices, and payment fixtures. Never automate real payment execution or use live customer data without explicit authorization and a safe environment.
+- Cover full and partial payment, multiple payments per invoice, one payment allocated across invoices, duplicate submission, refresh/retry, concurrent submission, failed payment, reversal, and correction approval where supported.
+- Execute the same journey as each relevant role (for example owner, operator, and accountant); verify both visible controls and direct API authorization outcomes.
+- Assert that invoice balances, customer receivables, supplier payables, ledger entries, statements, and dashboard/report totals agree with the expected fixture calculations.
+- Test status transitions, finalized reference locking, correction history, and rejection of invalid or unauthorized transitions.
+- Test protected upload/download and public status/receipt links for ownership, token expiry/revocation, minimal disclosure, and safe error behavior.
+- Capture reproducible evidence for failures while redacting secrets, tokens, and personal data.
 
 ## Output
 Provide route/role/browser matrix, test steps, assertions, evidence, failures, coverage gaps, and execution environment.

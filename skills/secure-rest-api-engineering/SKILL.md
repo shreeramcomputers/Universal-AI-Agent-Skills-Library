@@ -92,6 +92,30 @@ Before restructuring or replacing an existing API:
 
 Report each compatibility contract as PRESERVED, CHANGED, DEPRECATED, or UNVERIFIED.
 
+## Business-action and method safety
+
+- Define an explicit HTTP method allowlist for every route. Reject unsupported methods with an appropriate 4xx response; do not let a GET request create, update, approve, delete, or otherwise mutate business state.
+- Enforce object ownership, tenant scope, record state, and action-specific permission on the server for every correction, attachment, export, approval, and download. Re-check at execution time; hiding a control in the UI is not authorization.
+- Separate ordinary edits from corrections to financial, identity, or finalized business records. Require a reason and the configured approval authority, and preserve the original event plus the correction history.
+- For every role, test allowed and denied operations using synthetic records, including direct API calls that bypass the UI, cross-customer identifiers, stale sessions, and changed record ownership.
+- Make retries safe for non-idempotent business operations. Require a scoped idempotency key or equivalent uniqueness rule and return the original outcome for a valid duplicate request.
+- Do not expose sequential identifiers or broad record data through public status endpoints. Use high-entropy, scoped, revocable references and return only the minimum fields required by the intended recipient.
+
 ## Output
 
 Provide API contract, threat model, authz matrix, request/response examples, error model, migration/versioning plan, tests, evidence, and unresolved risks.
+
+## Central resource access requests and grant lifecycle
+
+Model resource access as a server-side policy and state machine. Keep central identity roles, resource grants, and target-application RBAC independent.
+
+- Maintain a resource registry with stable keys, enabled/disabled status, request policy, and maximum grant duration.
+- Model requests separately from grants. Example request states: `pending → approved | rejected | cancelled`; grant states: `active → expired | revoked | suspended`.
+- Permit temporary or permanent grants only when resource policy allows them; validate duration server-side.
+- Deny access when a required grant is missing, pending, expired, revoked, suspended, disabled, or otherwise invalid.
+- Re-check authorization on every protected API/resource request, not only at login. Define how grant revocation affects existing sessions and in-flight operations.
+- Any privileged-role bypass must be explicit, narrowly scoped to the named resource check, and must not confer roles inside the relying application's own RBAC.
+- Separate request, approve, reject, grant, revoke, suspend, restore, and audit permissions. Hiding a UI control is not authorization.
+- Protect cookie-authenticated approval endpoints with server-side role checks, CSRF controls, rate limits, object ownership checks, and audit events.
+- Make transitions idempotent and concurrency-safe. Repeated approval/rejection must not silently overwrite a prior decision or create duplicate grants.
+- Return stable, non-sensitive denial reasons to clients; retain detailed audit context server-side.

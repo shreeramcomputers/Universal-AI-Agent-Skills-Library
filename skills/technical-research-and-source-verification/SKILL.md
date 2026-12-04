@@ -40,6 +40,7 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 - Do not invent citations, version numbers, legal interpretations, or test results.
 - Label every important claim VERIFIED, UNVERIFIED, ASSUMPTION, or ESTIMATE.
 - State when authoritative evidence could not be accessed.
+
 ## Legal and policy research boundary
 
 When researching website, software, or application legal pages:
@@ -55,6 +56,24 @@ When researching website, software, or application legal pages:
 9. Recommend qualified local counsel review for consequential legal documents.
 
 This workflow supports evidence-based research and technical documentation; it does not replace legal advice.
+
+## AI provider and model verification record
+
+When comparing hosted AI providers, models, gateways, or free tiers, record each provider/model separately:
+
+- Provider and exact model identifier/version.
+- Free consumer web access versus API free tier; never treat them as equivalent.
+- Authentication and API-key requirements.
+- Pricing, quotas, rate limits, overage behavior, and billing triggers.
+- Commercial-use terms and model/provider licence.
+- Data retention, training use, privacy terms, and available data controls.
+- Supported regions, account eligibility, and availability restrictions.
+- Deprecation/support status and relevant version dates.
+- Official source URL, source publication/update date, date checked, and unresolved conflicts.
+
+Use current official pricing, API, terms, privacy, and model documentation. Mark unsupported fields `UNVERIFIED`; do not infer them from a marketing page or a free consumer plan.
+
+Never describe a service as `free`, `unlimited`, `keyless`, or commercially permitted unless the exact API/model and current official terms support that claim. Recheck immediately before implementation or customer-facing claims.
 
 ## Output
 Provide research question, as-of timestamp/timezone, findings, source URLs with claim mapping, disagreements, confidence, implications, and open questions.

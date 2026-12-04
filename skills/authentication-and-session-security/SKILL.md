@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -63,6 +63,28 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 - Account recovery must not be weaker than normal authentication. Revoke lost devices/sessions and notify the account owner.
 - Never log passwords, OTPs, access tokens, MFA secrets, recovery codes, or full session identifiers.
 
+## MFA/TOTP provisioning transport
+
+- Treat a TOTP provisioning secret as an authentication credential. Never place it in a URL path or query string, redirect target, browser history, referrer, analytics event, support log, or ordinary application log.
+- Prefer generating the provisioning QR locally or returning it through a narrowly scoped, authenticated enrollment response with no-store caching and appropriate response/referrer protections. Do not send the secret to an unapproved third-party QR service.
+- Show the secret only during the controlled enrollment window. Do not expose it again in routine account views or logs.
+- Do not replace or invalidate an existing MFA factor until the new factor has been successfully verified, unless the approved recovery procedure explicitly requires otherwise.
+- Test enrollment, confirmation, cancellation, expiry, replay, session loss, and recovery. Inspect browser history, network requests, referrer behavior, proxy/application logs, and analytics payloads for secret leakage.
+
 ## Output
 
 Provide threat model, factor matrix, enrollment/recovery flows, session lifecycle, authorization map, rate-limit rules, migration plan, test results, and residual risks.
+
+## Multi-application identity handoff and MFA orchestration
+
+When one identity system serves multiple relying applications, document the complete authentication chain and keep identity proof, application authorization, and each application's local roles distinct.
+
+- Name the identity provider, each relying party, required factors, proof audience/purpose, session boundary, and exact authorization point.
+- Define MFA ownership per route. Avoid an unintended duplicate central challenge, but never skip a relying application's required step-up MFA.
+- Prefer standards-based OIDC/OAuth flows where appropriate. For a justified custom server-side handoff, use an opaque, short-lived, one-use proof bound to the authenticated server-side session, exact audience/application, purpose, and browser/session context; consume it atomically.
+- Treat password verification and MFA completion as different assurance levels. A password-only proof must never imply that MFA passed.
+- Allowlist exact local return routes; reject arbitrary return URLs and open redirects.
+- Re-query active account and required roles on the server at the relying application. Never trust a client-supplied user ID, role, or admin flag.
+- Preserve relying-party OTP/TOTP, device, idle-timeout, re-verification, session rotation, and revocation controls. Define revocation behavior for already-open application sessions.
+- Fail closed for expired, reused, malformed, wrong-audience, wrong-purpose, wrong-session, or revoked proofs; do not create an application session.
+- Test unaffected normal login, recovery, and MFA routes so a special handoff cannot silently weaken them.
