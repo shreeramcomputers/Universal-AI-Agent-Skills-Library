@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
