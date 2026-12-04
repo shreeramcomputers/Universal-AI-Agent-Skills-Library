@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.0.0  
+**Version:** 5.1.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -233,6 +233,7 @@ All Skills apply `GLOBAL_RULES.md`. The following sections are additional domain
 | upi-payment-integrity | 4, 5, 6, 7 |
 | website-seo-and-local-search | 1, 2, 15 |
 | youtube-content-and-trust-safety | 11, 14, 15 |
+| image-document-photo-preparation | 5, 14, 17, 20 |
 | accessibility-engineering | 1, 2, 14 |
 | browser-testing-and-automation | 1, 2, 4, 10, 11 |
 | ci-cd-and-release-engineering | 4, 10, 12, 13 |
@@ -258,3 +259,16 @@ All Skills apply `GLOBAL_RULES.md`. The following sections are additional domain
 - Project configuration describes settings; it does not grant permission to act.
 - If a domain rule and Global Rule appear to conflict, follow the Global Rule and report the conflict.
 - If project instructions conflict with current verified implementation, distinguish intended behavior from actual behavior and ask for clarification only when needed to proceed safely.
+
+## 20. Image processing and document-photo preparation
+
+Applies to image restoration, portrait enhancement, and photographs prepared for passports, visas, identity cards, and other official or application workflows.
+
+- Preserve the subject's identity, natural facial geometry, distinguishing features, and original visual characteristics. Do not invent missing facial details or alter biometric characteristics.
+- Distinguish deterministic/localized restoration from generative reconstruction. Never describe generative reconstruction as pixel-preserving restoration.
+- Prefer minimally destructive, localized edits for identity and official-document photographs. Keep an original copy where practical.
+- Do not use face replacement, identity alteration, or edits intended to bypass identity verification.
+- Treat uploaded photographs as sensitive personal data. Minimize collection, external transfer, retention, logging, and reuse; obtain appropriate authorization before third-party processing.
+- Verify the actual issuing authority, jurisdiction, document type, dimensions, crop, background, file format, file-size limit, and other applicable requirements from current official sources. Do not assume passport, visa, and ID-photo specifications are universal.
+- Inspect the exported image and report which requirements were actually checked. A visually improved photograph is not automatically officially compliant.
+- Verify the available image-processing tool and its actual behavior. Do not claim deterministic editing, metadata removal, or successful export unless the operation was supported and verified.

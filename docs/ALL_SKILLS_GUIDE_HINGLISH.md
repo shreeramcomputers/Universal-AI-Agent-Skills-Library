@@ -162,6 +162,14 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/github-delivery/SKILL.md)
 
+## `image-document-photo-preparation`
+
+**Image and Document Photo Preparation:** Photo ko natural identity preserve karte hue restore/enhance karna aur passport, visa ya ID photo ko authority ke verified rules ke hisaab se taiyar karna.
+
+**Kab use karein:** Jab reflection, glare, blur, background, crop, alignment ya document-photo preparation ka kaam ho. Official photo ke liye pehle issuing authority ke current rules verify karein.
+
+[Skill file kholein](../skills/image-document-photo-preparation/SKILL.md)
+
 ## `mariadb-database-engineering`
 
 **MariaDB and MySQL Database Engineering:** Design, inspect, migrate, optimize, and validate relational schemas, queries, transactions, and data integrity.
