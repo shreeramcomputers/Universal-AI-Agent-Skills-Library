@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expanded `financial-data-governance` to version 3.1.0 with liability-role separation, borrowed-fund utilisation registers, lender-purpose/third-party payoff checks, consolidation cost-versus-cash-flow analysis, payment reconciliation, and financial regression checks.
+- Bumped the Skills catalogue to 4.1.0; the Skill inventory remains at 45 with no new Skill ID.
 - Strengthened eight existing engineering Skills with archive forensics, responsive verification, PHP public/private architecture, legacy API compatibility, browser test matrices, release archive verification, architecture documentation, and jurisdiction-aware legal research. No new Skill IDs or catalogue entries were added.
 - Integrated the open engineering, installer-safety, CRM business-integrity, and workflow-governance updates across existing Skills, retaining the independent regression tests and consolidating overlapping Skill version increments.
 

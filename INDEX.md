@@ -1,5 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
+**AI Repository Context Version:** 1.2.0 | **Context updated:** 2026-12-02  
+**Catalogue version:** 4.1.0 | **Skills listed:** 45  
+**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.0.0
 **AI Repository Context Version:** 1.3.0 | **Context updated:** 2026-12-04
 **Catalogue version:** 4.1.0 | **Skills listed:** 46  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.1.0
@@ -23,6 +26,7 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
+AI Repository Context Version: 1.2.0
 AI Repository Context Version: 1.3.0
 Catalogue version: 4.1.0
 GLOBAL_RULES version: 5.0.0
