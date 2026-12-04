@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
