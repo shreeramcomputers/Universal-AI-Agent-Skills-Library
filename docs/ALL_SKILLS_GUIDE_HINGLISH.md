@@ -274,14 +274,6 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/repository-first-memory/SKILL.md)
 
-## `scoped-memory-governance`
-
-**Scoped Memory Governance:** Curate durable project memory with explicit scope, provenance, owner approval, versions, expiry, and privacy boundaries.
-
-**Kab use karein:** Jab aapko scoped memory governance se juda kaam karna ho. AI ko pehle upar di hui English `SKILL.md` aur shared rules padhne ko kahein. Phir apna goal, project, zaroori files aur expected result dein. AI se kahe ki assumptions alag rakhe, current facts verify kare aur test evidence bataye.
-
-[Skill file kholein](../skills/scoped-memory-governance/SKILL.md)
-
 ## `secure-rest-api-engineering`
 
 **Secure REST API Engineering:** Design, implement, test, and review REST/JSON APIs with contracts, authentication, authorization, abuse controls, and error handling.

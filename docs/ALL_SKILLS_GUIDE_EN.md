@@ -206,12 +206,6 @@ Open: [qr-code-api-engineering/SKILL.md](../skills/qr-code-api-engineering/SKILL
 
 Open: [repository-first-memory/SKILL.md](../skills/repository-first-memory/SKILL.md)
 
-## `scoped-memory-governance`
-
-**Scoped Memory Governance.** Curate durable project memory with explicit scope, provenance, owner approval, versions, expiry, and privacy boundaries.
-
-Open: [scoped-memory-governance/SKILL.md](../skills/scoped-memory-governance/SKILL.md)
-
 ## `secure-rest-api-engineering`
 
 **Secure REST API Engineering.** Design, implement, test, and review REST/JSON APIs with contracts, authentication, authorization, abuse controls, and error handling.
