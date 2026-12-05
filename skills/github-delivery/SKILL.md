@@ -3,7 +3,7 @@ name: github-delivery
 description: Prepare safe Git commits, pull requests, repository documentation, CI, releases, and deployment workflows.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -49,6 +49,16 @@ For multi-file or application changes, follow the shared [Application Delivery L
 - Avoid concurrent writes to the same path and verify each sequential write result.
 - Read every changed file back from the target branch, inspect the full diff for accidental changes/private data, and confirm the resulting commit and PR state.
 - Keep build, preview, approval, merge, publish, and deployment as separate lifecycle states. Never infer one from another.
+
+## Isolated parallel work and bidirectional repository sync
+
+- For parallel implementation tasks, prefer a separate Git worktree or isolated branch per workstream. Give each workstream an explicit file ownership boundary; shared-file edits require coordination before integration.
+- Record the base commit, branch/worktree, owned paths, and expected integration point. Do not let parallel work silently overwrite another worktree's changes.
+- Before connecting a builder/workspace to two-way Git synchronization, declare the canonical source of truth, direction of each flow, branch mapping, generated-file policy, conflict owner, and recovery method.
+- Fetch both sides and compare commit ancestry plus changed-path/content manifests before syncing. Do not use last-write-wins for divergent edits or deletions.
+- Resolve conflicts with a reviewed three-way merge. Treat rename/delete, generated files, secrets/configuration, and migrations as high-risk conflicts; pause for owner input when intent cannot be established.
+- Verify the final synced tree, commit ancestry, checksums for generated deliverables, and a read-back from the destination. Test export/restore or self-host portability where the product claims to support it.
+- Git sync, build, publish, and deployment are separate actions. A successful sync does not authorize publication or deployment.
 
 ## Verify delivery
 12. After writes, verify repository, branch, commit SHA, changed file paths, visibility, and pull-request state.
