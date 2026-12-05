@@ -3,13 +3,16 @@ name: incremental-verification-and-evidence-ledger
 description: Preserve and safely reuse prior audit and test evidence across sessions; invalidate only checks affected by changed artifacts, dependencies, tools, or environments.
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   collection: "universal-ai-agent-skills-library"
 ---
 
 ## Mandatory interaction contract
 
 Follow [GLOBAL_RULES.md](../../GLOBAL_RULES.md) and its mandatory request-handling protocol. Do not invent source identity, test outcomes, environment details, approval, or deployment state. Separate verified facts, owner-approved decisions, assumptions, historical evidence, and unknowns. Ask one concise question only when a missing fact blocks safe work; otherwise continue independent checks and label the limitation.
+
+
+Never bundle questions. Do not blindly agree: verify factual claims, separate verified facts from assumptions and unknowns, and report actions and tests truthfully.
 
 ## Shared library requirements
 

@@ -32,6 +32,31 @@ def _copy(source: Path, target: Path) -> None:
         shutil.copy2(source, target, follow_symlinks=False)
 
 
+
+def _same_content(source: Path, target: Path) -> bool:
+    """Compare file, directory and symlink content without following symlinks."""
+    if source.is_symlink() or target.is_symlink():
+        return source.is_symlink() and target.is_symlink() and source.readlink() == target.readlink()
+    if source.is_dir() or target.is_dir():
+        if not (source.is_dir() and target.is_dir()):
+            return False
+        left = sorted(child.name for child in source.iterdir())
+        right = sorted(child.name for child in target.iterdir())
+        return left == right and all(_same_content(source / name, target / name) for name in left)
+    if not (source.is_file() and target.is_file()):
+        return False
+    if source.stat().st_size != target.stat().st_size:
+        return False
+    with source.open("rb") as left, target.open("rb") as right:
+        while True:
+            left_chunk = left.read(1024 * 1024)
+            right_chunk = right.read(1024 * 1024)
+            if left_chunk != right_chunk:
+                return False
+            if not left_chunk:
+                return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
@@ -41,7 +66,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="Show planned changes without writing")
     parser.add_argument(
         "--force", action="store_true",
-        help="Replace conflicting targets after creating a timestamped recoverable backup",
+        help="Replace conflicting targets after creating and verifying a recoverable backup",
+    )
+    parser.add_argument(
+        "--yes", action="store_true",
+        help="Confirm a forced replacement in non-interactive use; requires --force",
     )
     args = parser.parse_args(argv)
 
@@ -71,25 +100,34 @@ def main(argv: list[str] | None = None) -> int:
 
     targets: list[tuple[Path, Path, Path]] = []
     preserved: list[Path] = []
+    unchanged: list[tuple[Path, Path, Path]] = []
+
+    def queue_target(source: Path, target: Path, relative: Path) -> None:
+        if (target.exists() or target.is_symlink()) and _same_content(source, target):
+            unchanged.append((source, target, relative))
+        else:
+            targets.append((source, target, relative))
     for name in SHARED:
         source = root / name
         target = shared_destination / name
         if name in PRESERVE_IF_PRESENT and (target.exists() or target.is_symlink()):
             preserved.append(target)
             continue
-        targets.append((source, target, Path(name)))
+        queue_target(source, target, Path(name))
     for rel in SUPPORTING_DOCS:
         source = root / rel
-        targets.append((source, shared_destination / rel, Path(rel)))
+        queue_target(source, shared_destination / rel, Path(rel))
     for name in selected:
         source = skills_root / name
-        targets.append((source, destination / name, Path("skills") / name))
+        queue_target(source, destination / name, Path("skills") / name)
 
     missing_sources = [str(source) for source, _, _ in targets if not source.exists()]
     if missing_sources:
         parser.error("Missing required source(s): " + ", ".join(missing_sources))
 
     conflicts = [(target, relative) for _, target, relative in targets if target.exists() or target.is_symlink()]
+    if args.yes and not args.force:
+        parser.error("--yes requires --force")
     if conflicts and not args.force and not args.dry_run:
         print("Refusing to overwrite existing targets. Review them or rerun with --force:", file=sys.stderr)
         for path, _ in conflicts:
@@ -98,7 +136,26 @@ def main(argv: list[str] | None = None) -> int:
             print("- PRESERVE USER CONTEXT: " + str(path), file=sys.stderr)
         return 2
 
+    if not targets:
+        print("No changes required; all selected targets already match the source.")
+        for _, target, _ in unchanged:
+            print(f"- UNCHANGED: {target}")
+        for path in preserved:
+            print(f"- PRESERVE USER CONTEXT: {path}")
+        return 0
+
+    if conflicts and args.force and not args.dry_run and not args.yes:
+        if not sys.stdin.isatty():
+            print("Refusing non-interactive replacement without --yes. Review a dry-run first.", file=sys.stderr)
+            return 2
+        confirmation = input("Type 'replace' to continue with the verified-backup replacement: ")
+        if confirmation.strip().lower() != "replace":
+            print("Replacement cancelled; no files changed.")
+            return 2
+
     print("Planned installation:")
+    for _, target, _ in unchanged:
+        print(f"- UNCHANGED: {target}")
     for source, target, _ in targets:
         action = "REPLACE (backup required)" if target.exists() or target.is_symlink() else "CREATE"
         print(f"- {action}: {source} -> {target}")
@@ -129,19 +186,24 @@ def main(argv: list[str] | None = None) -> int:
             backup_base.mkdir(parents=True, exist_ok=True)
             stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
             backup_root = Path(tempfile.mkdtemp(prefix=stamp + "-", dir=backup_base))
+            backed_up: list[str] = []
             for _, target, relative in targets:
                 if target.exists() or target.is_symlink():
-                    _copy(target, backup_root / relative)
+                    backup_target = backup_root / relative
+                    _copy(target, backup_target)
+                    if not _same_content(target, backup_target):
+                        raise OSError("Backup verification failed for " + str(relative))
+                    backed_up.append(str(relative))
             manifest = {
                 "created_at": datetime.now(timezone.utc).isoformat(),
-                "targets": [
-                    str(relative) for _, _, relative in targets
-                    if (backup_root / relative).exists() or (backup_root / relative).is_symlink()
-                ],
+                "targets": backed_up,
+                "verified": True,
             }
-            (backup_root / "BACKUP_MANIFEST.json").write_text(
-                json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-            )
+            manifest_path = backup_root / "BACKUP_MANIFEST.json"
+            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            read_back = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if read_back.get("verified") is not True or read_back.get("targets") != backed_up:
+                raise OSError("Backup manifest read-back verification failed")
 
         apply_started = True
         for staged_target, target, _ in staged:

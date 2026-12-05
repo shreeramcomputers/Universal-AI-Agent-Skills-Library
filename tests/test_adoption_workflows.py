@@ -58,6 +58,19 @@ class AdoptionWorkflowTests(unittest.TestCase):
         standard = ROOT / "docs/WEBSITE_PROJECT_PAGE_STANDARD.md"
         self.assertTrue(standard.is_file())
 
+    def test_security_operations_docs_and_authentication_evidence_exist(self):
+        for relative in (
+            "SECURITY.md",
+            "docs/INCIDENT_RESPONSE.md",
+            "docs/SECURITY_SCANNING.md",
+            "docs/CLIENT_COMPATIBILITY.md",
+        ):
+            with self.subTest(relative=relative):
+                self.assertTrue((ROOT / relative).is_file())
+        auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("## Authentication event evidence", auth)
+        self.assertIn("A 302 redirect followed by a dashboard 200 is not proof", auth)
+
     def test_evidence_ledger_states_and_catalogue_route(self):
         skill = (ROOT / "skills/incremental-verification-and-evidence-ledger/SKILL.md").read_text(encoding="utf-8")
         for state in ("PASS", "FAIL", "BLOCKED", "UNVERIFIED", "NOT APPLICABLE", "STALE", "INVALIDATED"):

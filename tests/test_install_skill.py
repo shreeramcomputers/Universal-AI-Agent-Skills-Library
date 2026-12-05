@@ -55,7 +55,7 @@ class InstallerSafetyTests(unittest.TestCase):
         existing.mkdir()
         (existing / "user-note.txt").write_text("owner data", encoding="utf-8")
 
-        code, output = self.run_installer("--skill", "project-reverse-engineering", "--force")
+        code, output = self.run_installer("--skill", "project-reverse-engineering", "--force", "--yes")
         self.assertEqual(code, 0, output)
         self.assertTrue((self.destination / "project-reverse-engineering" / "SKILL.md").is_file())
         self.assertIn("Previous targets backed up at:", output)
@@ -75,7 +75,7 @@ class InstallerSafetyTests(unittest.TestCase):
         target = self.destination / "project-reverse-engineering"
         target.symlink_to(external, target_is_directory=True)
 
-        code, output = self.run_installer("--skill", "project-reverse-engineering", "--force")
+        code, output = self.run_installer("--skill", "project-reverse-engineering", "--force", "--yes")
         self.assertEqual(code, 0, output)
         self.assertFalse(target.is_symlink())
         self.assertTrue((target / "SKILL.md").is_file())
@@ -105,13 +105,56 @@ class InstallerSafetyTests(unittest.TestCase):
             return original_replace(path, target)
 
         with patch.object(Path, "replace", fail_second_replace):
-            code, output = self.run_installer("--skill", "project-reverse-engineering", "--force")
+            code, output = self.run_installer("--skill", "project-reverse-engineering", "--force", "--yes")
 
         self.assertEqual(code, 1)
         self.assertIn("Installation failed", output)
         self.assertEqual(old_rule.read_text(encoding="utf-8"), "original shared rule")
         self.assertEqual(marker.read_text(encoding="utf-8"), "original skill data")
         self.assertTrue((existing / "SKILL.md").is_file() is False)
+
+
+    def test_force_requires_confirmation_in_non_interactive_use(self):
+        self.destination.mkdir(parents=True)
+        target = self.destination / "project-reverse-engineering"
+        target.mkdir()
+        marker = target / "owner.txt"
+        marker.write_text("keep", encoding="utf-8")
+        code, output = self.run_installer("--skill", "project-reverse-engineering", "--force")
+        self.assertEqual(code, 2)
+        self.assertIn("without --yes", output)
+        self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
+
+    def test_backup_failure_blocks_replacement(self):
+        self.destination.mkdir(parents=True)
+        target = self.destination / "project-reverse-engineering"
+        target.mkdir()
+        marker = target / "owner.txt"
+        marker.write_text("keep", encoding="utf-8")
+        original_copy = install_skill._copy
+
+        def fail_backup(source, destination):
+            if ".skill-install-backups" in destination.parts:
+                raise OSError("simulated backup failure")
+            return original_copy(source, destination)
+
+        with patch.object(install_skill, "_copy", side_effect=fail_backup):
+            code, output = self.run_installer("--skill", "project-reverse-engineering", "--force", "--yes")
+        self.assertEqual(code, 1)
+        self.assertIn("simulated backup failure", output)
+        self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
+        self.assertFalse((target / "SKILL.md").exists())
+
+    def test_second_force_run_is_idempotent_and_creates_no_backup(self):
+        code, first_output = self.run_installer("--skill", "project-reverse-engineering")
+        self.assertEqual(code, 0, first_output)
+        backups = self.destination.parent / ".skill-install-backups"
+        before = sorted(backups.iterdir()) if backups.exists() else []
+        code, second_output = self.run_installer("--skill", "project-reverse-engineering", "--force", "--yes")
+        self.assertEqual(code, 0, second_output)
+        after = sorted(backups.iterdir()) if backups.exists() else []
+        self.assertIn("No changes required", second_output)
+        self.assertEqual(before, after)
 
 
 if __name__ == "__main__":

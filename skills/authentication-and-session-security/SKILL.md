@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -87,3 +87,15 @@ When one identity system serves multiple relying applications, document the comp
 - Preserve relying-party OTP/TOTP, device, idle-timeout, re-verification, session rotation, and revocation controls. Define revocation behavior for already-open application sessions.
 - Fail closed for expired, reused, malformed, wrong-audience, wrong-purpose, wrong-session, or revoked proofs; do not create an application session.
 - Test unaffected normal login, recovery, and MFA routes so a special handoff cannot silently weaken them.
+
+
+## Authentication event evidence
+
+- Emit distinct server-side events for request receipt, credential validation, MFA challenge and result, throttle/lockout, recovery, session creation/rotation/revocation, authorization decision, and logout. Do not collapse these into a single generic "login" event.
+- A form display or POST receipt is not a failed or successful login. A 302 redirect followed by a dashboard 200 is not proof that authentication succeeded, a session was created, or protected data was authorized.
+- Give each request a random correlation ID. Preserve the original event timestamp and timezone; normalize to UTC for cross-log correlation. Do not use IP address as the primary actor identity.
+- Use a purpose-specific pseudonymous account reference and bounded outcome/reason codes. Do not store submitted credentials, full email/phone, identity numbers, OTP values, MFA seeds, recovery codes, cookies, Authorization headers, or raw session IDs.
+- Where session correlation is required, use a short-lived, keyed, purpose-separated fingerprint. Keep the HMAC key outside logs and do not reuse the fingerprint as a general user identifier.
+- Record session creation/rotation and authorization decisions explicitly. A successful password check without successful required MFA must not be recorded as full authentication success.
+- Distinguish duplicate/retried requests from replay attacks. Identical timestamps, response codes, or request bodies alone do not establish user intent or an attack.
+- Test the event taxonomy with synthetic success, wrong-password, MFA-failure, throttled, expired-challenge, recovery, session-revocation, denied-authorization, and duplicate-request scenarios. Verify that logs remain useful without sensitive values.

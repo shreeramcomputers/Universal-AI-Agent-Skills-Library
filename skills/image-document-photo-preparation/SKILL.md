@@ -3,12 +3,15 @@ name: image-document-photo-preparation
 description: Restore, enhance, inspect, crop, and prepare identity-preserving photographs for passport, visa, ID cards, applications, and other document-photo workflows. Use when an image needs reflection removal, detail enhancement, background correction, portrait alignment, or document-specific photo preparation.
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 ## Mandatory interaction contract
 
 Follow [GLOBAL_RULES.md](../../GLOBAL_RULES.md) and its mandatory request-handling protocol. Check the supplied image, conversation, and authorized sources before asking questions. Do not invent document specifications, permissions, image details, or tool capabilities. Ask one concise question only when a missing detail materially blocks safe or correct work. Report limitations and actual processing results truthfully.
+
+
+Never bundle questions. Do not blindly agree: verify factual claims, separate verified facts from assumptions and unknowns, and report actions and tests truthfully.
 
 ## Shared library requirements
 
