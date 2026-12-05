@@ -3,7 +3,7 @@ name: project-reverse-engineering
 description: Understand and safely improve an existing software system before changing or replacing it.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 ## Mandatory interaction contract
 
@@ -71,6 +71,27 @@ Provide:
 - Security and technical-debt findings.
 - Keep/replace/deprecate recommendations.
 - Evidence and unverified areas.
+
+## File-usage evidence and quarantine lifecycle
+
+Classify every file or component by its observed role. Use these statuses consistently:
+
+- `ACTIVE` — direct current use is demonstrated by a verified caller or runtime flow.
+- `SHARED` — consumed by multiple current features or applications.
+- `EXTERNAL_DEPENDENCY` — consumed by a mobile client, another host, partner, webhook, scheduled job, bookmark, or other external system.
+- `LEGACY_IN_USE` — an older route or file still has callers or must remain for compatibility.
+- `GENERATED_OR_RUNTIME_DATA` — uploads, logs, databases, caches, sessions, generated artifacts, or other application state.
+- `VENDOR_OR_PLATFORM` — third-party, framework, package-manager, or platform-owned content.
+- `NEEDS_VERIFICATION` — evidence is incomplete or a relevant dependency source cannot be checked.
+- `POSSIBLY_UNUSED` — no caller was found in the inspected evidence, but external/dynamic use is not excluded.
+- `CONFIRMED_UNUSED` — all relevant source trees, dynamic loading, routes, configuration, mobile clients, scheduled jobs, webhooks, external consumers, and authorized runtime evidence were checked; no active dependency remains; and behavior is proven unnecessary or migrated.
+- `QUARANTINE_CANDIDATE` — a confirmed-unused item proposed for owner review; this is not permission to move or delete it.
+
+A zero-result text search, duplicate hash, old timestamp, missing archive member, or filename similarity is never enough to establish `CONFIRMED_UNUSED`. Distinguish missing from the archive, inaccessible, not indexed, not searched, intentionally excluded, runtime-created, external dependency, and a verified path-resolution defect.
+
+Before recommending quarantine, record the exact path, file type, size and SHA-256; classification and confidence; all caller sources checked; found or absent consumers; behavior/data ownership; migration evidence; impact if wrong; a verified private destination; and hash-based restore instructions. Keep customer/runtime data, secrets, logs, backups, databases, migrations, and vendor files out of cleanup candidates unless a separate, approved data-retention or migration plan explicitly covers them.
+
+Prefer reversible quarantine with monitoring and a tested restore path. Obtain approval for the exact paths and action before moving anything. Permanent deletion requires a separate explicit approval after the quarantine period and verification. Never invent an outside-document-root path; verify the actual storage boundary first.
 
 ## Reporting
 12. Separate confirmed defects, security findings, design risks, technical debt, and optional improvements.

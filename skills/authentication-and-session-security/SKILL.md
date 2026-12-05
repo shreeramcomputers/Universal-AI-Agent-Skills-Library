@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -88,6 +88,18 @@ When one identity system serves multiple relying applications, document the comp
 - Fail closed for expired, reused, malformed, wrong-audience, wrong-purpose, wrong-session, or revoked proofs; do not create an application session.
 - Test unaffected normal login, recovery, and MFA routes so a special handoff cannot silently weaken them.
 
+
+## Human and machine identity boundaries
+
+Treat each principal type as a separate trust boundary. A browser user's authenticated session, a mobile/device credential, a server-to-server service identity, and a third-party webhook signature are not interchangeable.
+
+- Identify every consumer and principal before changing authentication: human browser, native/mobile client, device or agent, internal service, scheduled job, or external webhook provider.
+- Give each machine client its own narrowly scoped identity and credentials. Bind credentials to an explicit audience, permitted operations, expiry/rotation policy, and revocation process.
+- Never substitute a human password, browser cookie, interactive OTP, or ordinary user session for a machine credential. Do not treat a device token or webhook signature as proof of a human account.
+- Verify webhooks using the provider's signature scheme, timestamp/replay window, event identity, and idempotent processing. A shared secret by itself is not proof that the correct event was processed once.
+- Keep machine credentials out of browser bundles, URLs, referrers, client-visible errors, and logs. Store verifiers or hashes where appropriate and protect signing material server-side.
+- During a migration, map each existing client to its real identity type and contract. Preserve compatibility only through an explicit, time-bounded transition; revoke the old credential after confirmed migration.
+- Test cross-type substitution attempts, wrong audience/scope, expired or revoked credentials, replay, and authorization boundaries.
 
 ## Authentication event evidence
 
