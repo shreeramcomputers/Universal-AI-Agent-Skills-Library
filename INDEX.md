@@ -1,7 +1,7 @@
 # Universal AI Agent Skills Library — Index
 
 **AI Repository Context Version:** 1.6.0 | **Context updated:** 2026-12-05  
-**Catalogue version:** 4.2.0 | **Skills listed:** 46  
+**Catalogue version:** 4.2.2 | **Skills listed:** 46  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.2.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
