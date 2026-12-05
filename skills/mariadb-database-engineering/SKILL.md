@@ -3,7 +3,7 @@ name: mariadb-database-engineering
 description: Design, inspect, migrate, optimize, and validate MariaDB/MySQL schemas, queries, transactions, and data workflows.
 license: CC-BY-4.0
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 ## Mandatory interaction contract
 
@@ -104,3 +104,16 @@ For request approval/rejection and grant lifecycle operations:
 - Make retries idempotent and prevent duplicate grants or duplicate decision events.
 - Keep audit history append-only from the application's perspective. Store minimum metadata; never store passwords, OTPs, TOTP seeds, raw session IDs, or secrets.
 - Test simultaneous approve/reject, duplicate submissions, expiry, grant/revoke-versus-login races, transaction rollback, and failed audit writes.
+
+
+## Database privilege, trigger, and DDL transaction limits
+
+Verify the actual database product/version, storage engine, active database user's grants, and supported operations before designing around triggers, events, routines, or other server-side objects.
+
+- Do not assume that a database account can create, alter, or execute triggers. Check the effective grants and target environment. A privilege error is a capability constraint to design around, not a reason to weaken authorization or data-integrity rules.
+- If triggers are unavailable or not granted, keep required invariants in explicit application-layer code and use transactions, row locks, unique constraints, foreign keys, and conditional updates where supported. Ensure every write path uses the same invariant and test concurrency.
+- Do not claim a trigger, event, or stored routine enforces an invariant unless its definition, privileges, deployment, and runtime execution have been verified on the target.
+- Treat MariaDB/MySQL DDL separately from ordinary transactional DML. Many DDL statements cause implicit commits; wrapping them in an application transaction does not make a multi-statement schema migration safely rollbackable.
+- For schema changes, define preconditions, lock/availability impact, backup and successful restore evidence, migration ordering, compatibility window, and forward-recovery/rollback strategy before applying them.
+- Test migration failure at intermediate steps on a disposable or staging copy. Verify the resulting schema after each step; do not promise rollback where the engine has already committed DDL.
+- Keep the original schema dump immutable and never use a destructive schema-only export as a routine production migration.
