@@ -3,7 +3,7 @@ name: secure-rest-api-engineering
 description: Design, implement, test, and review secure REST/JSON APIs with clear contracts, authentication, authorization, abuse controls, and reliable error handling.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -119,3 +119,16 @@ Model resource access as a server-side policy and state machine. Keep central id
 - Protect cookie-authenticated approval endpoints with server-side role checks, CSRF controls, rate limits, object ownership checks, and audit events.
 - Make transitions idempotent and concurrency-safe. Repeated approval/rejection must not silently overwrite a prior decision or create duplicate grants.
 - Return stable, non-sensitive denial reasons to clients; retain detailed audit context server-side.
+
+
+## Time-bounded resource grants and runtime expiry
+
+For every protected request to a time-limited resource, calculate validity using the trusted server clock in UTC:
+
+- A grant is time-valid only when `starts_at <= now_utc < expires_at`. The start boundary is inclusive; the expiry boundary is exclusive.
+- Deny before the start time and at or after expiry, even if a background job has not changed the stored status yet.
+- Check grant state, resource state, account state, session validity, action permission, and any policy constraints on every protected request. A past successful login or previously cached UI decision is not sufficient.
+- Do not trust client clocks, browser-local time, submitted timezone offsets, or caller-supplied expiry calculations.
+- A cron job, queue worker, or scheduled cleanup may mark grants expired for reporting and housekeeping, but it must never be the only expiry enforcement mechanism.
+- Define and test how revocation or expiry affects already-open sessions, long-running requests, downloads, and in-flight operations. Enforce the documented consistency boundary at the server.
+- Test immediately before start, exactly at start, immediately before expiry, exactly at expiry, after expiry, timezone/DST conversion, stale cached state, and delayed cleanup.
