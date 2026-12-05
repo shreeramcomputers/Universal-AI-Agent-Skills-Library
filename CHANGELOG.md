@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Upgraded image/document-photo preparation with explicit user-defined workflow-alias handling, conservative operation mapping, identity-preservation boundaries, and authority-specific passport/document-photo checks.
+- Expanded memory governance with file-, section-, and code-level cross-repository classification, privacy/licensing and destination review, history-exposure checks, PR/read-back gates, and approval-controlled private cleanup.
+
 - Added provider instruction preflight and filtered discovery, progressive memory retrieval, independent security finding verification, isolated worktree and bidirectional Git-sync safeguards, a deferred-shortcut ledger, layered multi-tenant API isolation, tenant-scoped audit retention, and an evidence-backed Skill quality scorecard.
 - Corrected the INDEX catalogue version to 4.2.2 and aligned it with CATALOG.json; no Skill count or routing identifiers changed.
 
