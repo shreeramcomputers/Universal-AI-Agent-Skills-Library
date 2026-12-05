@@ -34,7 +34,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library --list
 
 ### Install one skill with its shared rules (recommended)
 
-Clone the repository, then use the included dependency-free installer from your project directory:
+Clone the repository, then use the included installer from your project directory:
 
 ```bash
 git clone --depth 1 https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library.git
@@ -50,7 +50,7 @@ python3 Universal-AI-Agent-Skills-Library/scripts/install_skill.py \
   --all --destination .agents/skills
 ```
 
-The installer copies the selected skill folders and places `GLOBAL_RULES.md`, `SKILL_RULES.md`, and `AI_CONTEXT.md` at the correct shared location. It refuses to overwrite existing files unless `--force` is provided. Review existing files before using that option.
+The installer copies the selected skill folders and places `GLOBAL_RULES.md`, `SKILL_RULES.md`, and `AI_CONTEXT.md` at the correct shared location. It preserves an existing `AI_CONTEXT.md`, skips byte-identical targets, and refuses default overwrites. Forced replacement requires a verified backup; non-interactive replacement requires `--force --yes`.
 
 ### Install using a Skills-compatible CLI
 
@@ -67,9 +67,9 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
-- A zero-dependency Python validator and unit tests.
-- GitHub Actions validation on pull requests and pushes.
-- Contribution, security, support, code-of-conduct, changelog, and roadmap documents.
+- A pinned YAML-based Python validator and unit tests.
+- GitHub Actions validation plus separate instruction/credential and ClamAV security scans.
+- Security policy, incident response, scanning guidance, client compatibility matrix, support, code-of-conduct, changelog, and roadmap documents.
 
 ## Skill catalogue
 
@@ -149,14 +149,15 @@ See [SKILL_RULES.md §1](SKILL_RULES.md) for the full standard.
 
 ## Quality and validation
 
-Run the validator and tests before submitting a change:
+Install the pinned validator dependency and run the validator and tests before submitting a change:
 
 ```bash
+python3 -m pip install --requirement requirements-dev.txt
 python3 scripts/validate_skills.py
 python3 -m unittest discover -s tests -v
 ```
 
-The validator checks names, frontmatter limits, unique skill folders, shared-file links, local links, catalogue consistency, routing-matrix coverage, and known private-data/secret patterns. It is a static safety net, not a full YAML parser, security audit, or runtime test.
+The validator uses PyYAML SafeLoader with duplicate-key rejection, verifies Skill frontmatter, interaction-contract rules, names, references, catalogue and exact routing consistency, and scans text files for high-confidence credential patterns. Recommended structure gaps are reported separately from hard failures. Static validation is not a full security audit or runtime test.
 
 ## Portability and limitations
 
@@ -167,6 +168,13 @@ Skills are instruction packages, not executable programs or permission grants. T
 The collection's structure and quality practices were informed by public documentation and examples from the Agent Skills specification and well-known skill collections, including [agentskills/agentskills](https://github.com/agentskills/agentskills), [anthropics/skills](https://github.com/anthropics/skills), [obra/superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), and [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill).
 
 These are independent projects. This library does not claim affiliation or endorsement. Their skill files were not copied into this repository; the references were used to study public structure, workflow, testing, and quality practices.
+
+## Security operations
+
+- [Security policy](SECURITY.md)
+- [Incident response](docs/INCIDENT_RESPONSE.md)
+- [Security scanning](docs/SECURITY_SCANNING.md)
+- [AI client compatibility matrix](docs/CLIENT_COMPATIBILITY.md)
 
 ## Licensing
 
@@ -180,4 +188,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Catalogue 4.1.0 is current on `main`. A version tag/GitHub release and cross-client runtime certification are separate steps and have not been claimed. Static validation is automated. Cross-platform runtime activation is not claimed unless explicitly tested and documented.
+Catalogue 4.2.0 is current on `main`. A version tag/GitHub release and cross-client runtime certification are separate steps and have not been claimed. Static validation is automated. Cross-platform runtime activation is not claimed unless explicitly tested and documented.

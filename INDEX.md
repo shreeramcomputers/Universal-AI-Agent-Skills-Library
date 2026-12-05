@@ -1,6 +1,6 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.5.0 | **Context updated:** 2026-12-05  
+**AI Repository Context Version:** 1.6.0 | **Context updated:** 2026-12-05  
 **Catalogue version:** 4.2.0 | **Skills listed:** 46  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.2.0
 
@@ -23,7 +23,7 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.5.0
+AI Repository Context Version: 1.6.0
 Catalogue version: 4.2.0
 Skill count: 46
 GLOBAL_RULES version: 5.0.0
@@ -119,6 +119,10 @@ General permission to suggest improvements is not blanket permission to commit f
 | `docs/USER_GUIDE_HINGLISH.md` | Hinglish user guide |
 | `docs/AI_REPOSITORY_CONNECTION.md` | AI initialization prompt, connector guidance and version-aware synchronization |
 | `VALIDATION_REPORT.md` | Recorded report; verify against current CI |
+| `SECURITY.md` | Vulnerability reporting and safe-use policy |
+| `docs/INCIDENT_RESPONSE.md` | Incident containment, investigation, recovery and closure |
+| `docs/SECURITY_SCANNING.md` | CI scanner scope, fail-closed behaviour and limitations |
+| `docs/CLIENT_COMPATIBILITY.md` | Client-by-client activation, references, tools and memory test matrix |
 
 ## 8. Core principle
 

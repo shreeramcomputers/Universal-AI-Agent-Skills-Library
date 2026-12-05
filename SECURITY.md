@@ -25,3 +25,12 @@ This is a community-maintained repository with no guaranteed response time or se
 - Review skill content and scripts before use.
 - Run tools with least privilege and in a test environment first.
 - Never install unknown skills into a privileged production agent without review.
+
+
+## Operational guides
+
+- [Incident response](docs/INCIDENT_RESPONSE.md) covers containment, evidence, credential actions, recovery, and closure.
+- [Security scanning](docs/SECURITY_SCANNING.md) explains CI scan scope, fail-closed behaviour, test fixtures, and limitations.
+- [AI client compatibility](docs/CLIENT_COMPATIBILITY.md) records per-client tests; untested behaviour remains NOT-RUN.
+
+Repository CI scanning is not a live antivirus service for downstream users or hosting servers.

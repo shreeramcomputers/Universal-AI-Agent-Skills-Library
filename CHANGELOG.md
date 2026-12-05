@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Hardened the public installer with content-identical skips, verified backups, and explicit non-interactive replacement confirmation.
+- Replaced the hand-written frontmatter parser and SRC-specific privacy patterns with pinned safe YAML parsing, interaction-contract checks, exact catalogue/routing validation, and generic redacted credential detection.
+- Added instruction/credential scanning, bounded ClamAV scanning with an isolated EICAR self-test, incident response, security-scanning, and client-compatibility documentation.
+- Added authentication event evidence rules that separate request receipt, credential/MFA outcome, session lifecycle, and authorization decisions.
+
 - Added the focused Incremental Verification and Evidence Ledger Skill; strengthened MariaDB SQL-dump and required seed/reference-row checks; added Android extension artifact, endpoint, checksum, and documentation cross-consistency checks.
 
 - Added identity-preserving image restoration and document-photo preparation guidance with privacy, authenticity, and authority-specific requirement checks.

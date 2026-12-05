@@ -1,0 +1,2 @@
+# Validator dependency (MIT). Pinned to current stable PyPI release.
+PyYAML==6.0.4

@@ -1,160 +1,309 @@
 #!/usr/bin/env python3
-"""Dependency-free static validator for the Universal AI Agent Skills Library."""
+"""Validate Agent Skills YAML, content contracts, references, catalogue, routing, and generic credential patterns."""
 from __future__ import annotations
-import argparse, json, re
+import argparse
+import json
+import re
 from pathlib import Path
+from typing import Any
+import yaml
+from yaml.constructor import ConstructorError
+from yaml.resolver import BaseResolver
+from yaml.tokens import AliasToken, AnchorToken, TagToken
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-PRIVATE_PATTERNS = [
-    re.compile(r"(?i)\bgaurav(?:\s+jain)?\b"),
-    re.compile(r"(?i)\bshree\s*ram\s*computers\b"),
-    re.compile(r"(?i)\bshreeramcomputers\b"),
-    re.compile(r"(?i)\bdaurala\b|\bmeerut\b"),
-    re.compile(r"(?i)shreeramcomputers\.com"),
-    re.compile(r"(?i)-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b"),
-    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
-]
 REQUIRED_SHARED = ("GLOBAL_RULES.md", "SKILL_RULES.md", "AI_CONTEXT.md")
+SPEC_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+MAX_FRONTMATTER_BYTES = 16 * 1024
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".sh", ".bash", ".js", ".ts", ".tsx", ".jsx", ".php", ".html", ".xml", ".toml", ".ini", ".conf", ".sql"}
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
 
-def parse_frontmatter(text):
+SECRET_PATTERNS = {
+    "SECRET-PEM-PRIVATE-KEY": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
+    "SECRET-GITHUB-TOKEN": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
+    "SECRET-AWS-ACCESS-ID": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
+    "SECRET-GOOGLE-API-KEY": re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b"),
+    "SECRET-SLACK-TOKEN": re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{20,}\b"),
+    "SECRET-STRIPE-LIVE-KEY": re.compile(r"\b(?:sk|rk)_live_[0-9A-Za-z]{20,}\b"),
+    "SECRET-BEARER-CREDENTIAL": re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]{24,}={0,2}"),
+}
+INTERACTION_RULES = {
+    "CONTRACT-NO-ASSUMPTIONS": re.compile(r"\b(?:do not|never)\b.{0,100}\b(?:invent|assume)\b", re.I | re.S),
+    "CONTRACT-ONE-QUESTION": re.compile(r"\b(?:exactly one|one concise|one short)\b.{0,60}\bquestion\b", re.I | re.S),
+    "CONTRACT-NO-BUNDLED-QUESTIONS": re.compile(r"\b(?:never bundle|do not bundle)\b.{0,60}\bquestions?\b", re.I | re.S),
+    "CONTRACT-TRUTH-OVER-AGREEMENT": re.compile(r"\bdo not blindly agree\b|\bverify factual claims\b", re.I),
+    "CONTRACT-SEPARATE-FACTS": re.compile(r"\bseparate verified facts\b", re.I),
+    "CONTRACT-TRUTHFUL-REPORTING": re.compile(r"\breport actions and tests truthfully\b|\bnever claim (?:a )?(?:test|action)", re.I),
+}
+STRUCTURE_CHECKS = {
+    "TRIGGER-POSITIVE": re.compile(r"^#{2,4}\s+(?:Use when|Trigger|When to use)\s*$", re.I | re.M),
+    "TRIGGER-NEGATIVE": re.compile(r"^#{2,4}\s+(?:Do not use when|When not to use|Out of scope|Scope boundaries)\s*$", re.I | re.M),
+    "INPUTS": re.compile(r"^#{2,4}\s+(?:Inputs|Prerequisites|Required inputs)\s*$", re.I | re.M),
+    "WORKFLOW": re.compile(r"^#{2,4}\s+(?:Workflow|Procedure|Process|Execution steps|Implementation steps)\s*$", re.I | re.M),
+    "FAILURE-HANDLING": re.compile(r"^#{2,4}\s+(?:Failure handling|Errors and recovery|Failure modes|Recovery)\s*$", re.I | re.M),
+    "SAFETY": re.compile(r"^#{2,4}\s+(?:Safety|Safety boundaries|Security rules|Guardrails|Rules)\s*$", re.I | re.M),
+    "OUTPUT": re.compile(r"^#{2,4}\s+(?:Output|Deliverables|Expected output)\s*$", re.I | re.M),
+    "ACCEPTANCE": re.compile(r"^#{2,4}\s+(?:Acceptance criteria|Completion criteria|Validation|Tests)\s*$", re.I | re.M),
+}
+
+
+class UniqueKeySafeLoader(yaml.SafeLoader):
+    """Safe YAML loader that rejects duplicate keys."""
+
+
+def _construct_unique_mapping(loader: UniqueKeySafeLoader, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+    loader.flatten_mapping(node)
+    mapping: dict[Any, Any] = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        try:
+            duplicate = key in mapping
+        except TypeError as exc:
+            raise ConstructorError("while constructing a mapping", node.start_mark, "unhashable mapping key", key_node.start_mark) from exc
+        if duplicate:
+            raise ConstructorError("while constructing a mapping", node.start_mark, "duplicate mapping key", key_node.start_mark)
+        mapping[key] = loader.construct_object(value_node, deep=deep)
+    return mapping
+
+
+UniqueKeySafeLoader.add_constructor(BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping)
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         raise ValueError("SKILL.md must begin with YAML frontmatter")
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+    if end is None:
+        raise ValueError("YAML frontmatter closing delimiter is missing")
+    raw = "\n".join(lines[1:end])
+    if len(raw.encode("utf-8")) > MAX_FRONTMATTER_BYTES:
+        raise ValueError("YAML frontmatter exceeds the 16 KiB limit")
     try:
-        end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
-    except StopIteration as exc:
-        raise ValueError("YAML frontmatter closing delimiter is missing") from exc
-    values = {}
-    for line in lines[1:end]:
-        if not line.strip() or line.lstrip().startswith("#") or line[:1].isspace():
-            continue
-        if ":" not in line:
-            raise ValueError("Invalid frontmatter line: " + line)
-        key, value = line.split(":", 1)
-        key = key.strip()
-        value = value.strip().strip("\"'")
-        if key in values:
-            raise ValueError("Duplicate frontmatter key: " + key)
-        values[key] = value
+        for token in yaml.scan(raw):
+            if isinstance(token, (AliasToken, AnchorToken, TagToken)):
+                raise ValueError("YAML aliases, anchors, and explicit tags are not allowed")
+        values = yaml.load(raw, Loader=UniqueKeySafeLoader)
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        location = f" at line {mark.line + 1}" if mark else ""
+        raise ValueError("invalid YAML frontmatter" + location) from None
+    if not isinstance(values, dict):
+        raise ValueError("YAML frontmatter must be a mapping")
+    if not all(isinstance(key, str) for key in values):
+        raise ValueError("frontmatter keys must be strings")
+    metadata = values.get("metadata", {})
+    if metadata is not None:
+        if not isinstance(metadata, dict) or not all(isinstance(key, str) for key in metadata):
+            raise ValueError("metadata must be a string-keyed mapping")
+        if any(not isinstance(value, str) for value in metadata.values()):
+            raise ValueError("metadata values must be strings")
+    if values.get("allowed-tools") is not None and not isinstance(values["allowed-tools"], str):
+        raise ValueError("allowed-tools must be a space-separated string")
+    # Unknown fields are ignored for format forward compatibility.
     return values, "\n".join(lines[end + 1:])
 
-def validate_skill(skill_file, root):
-    errors = []
-    folder_name = skill_file.parent.name
+
+def scan_text_for_secrets(text: str) -> list[str]:
+    """Return rule IDs only; matched credential values are never returned."""
+    return [rule_id for rule_id, pattern in SECRET_PATTERNS.items() if pattern.search(text)]
+
+
+def _relative_file(path: Path, root: Path) -> str:
+    try:
+        return path.relative_to(root).as_posix()
+    except ValueError:
+        return path.name
+
+
+def validate_skill(skill_file: Path, root: Path) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    relative = _relative_file(skill_file, root)
     try:
         text = skill_file.read_text(encoding="utf-8")
         values, body = parse_frontmatter(text)
-    except Exception as exc:
-        return [str(skill_file.relative_to(root)) + ": " + str(exc)]
-    name = values.get("name", "")
-    description = values.get("description", "")
-    if not name:
-        errors.append("missing name")
+    except (OSError, UnicodeError, ValueError) as exc:
+        return [f"{relative} [FRONTMATTER]: {exc}"], warnings
+    unknown = set(values) - SPEC_FIELDS
+    for field in sorted(unknown):
+        warnings.append(f"{relative} [UNKNOWN-FRONTMATTER]: field {field!r} ignored for forward compatibility")
+    name = values.get("name")
+    description = values.get("description")
+    if not isinstance(name, str) or not name:
+        errors.append(f"{relative} [NAME]: missing or non-string name")
     elif not NAME_RE.fullmatch(name) or len(name) > 64:
-        errors.append("invalid name: " + repr(name))
-    if name != folder_name:
-        errors.append("name does not match its parent directory")
-    if not description:
-        errors.append("missing description")
+        errors.append(f"{relative} [NAME]: invalid name")
+    if isinstance(name, str) and name != skill_file.parent.name:
+        errors.append(f"{relative} [NAME-MATCH]: name must match its parent folder")
+    if not isinstance(description, str) or not description.strip():
+        errors.append(f"{relative} [DESCRIPTION]: missing or non-string description")
     elif len(description) > 1024:
-        errors.append("description exceeds 1024 characters")
+        errors.append(f"{relative} [DESCRIPTION-LENGTH]: description exceeds 1024 characters")
     if values.get("license") != "CC-BY-4.0":
-        errors.append("license must be CC-BY-4.0")
-    if "Mandatory interaction contract" not in body:
-        errors.append("missing mandatory interaction contract")
+        errors.append(f"{relative} [LICENSE]: library Skills must declare CC-BY-4.0")
+    compatibility = values.get("compatibility")
+    if compatibility is not None and (not isinstance(compatibility, str) or len(compatibility) > 500):
+        errors.append(f"{relative} [COMPATIBILITY]: compatibility must be a string of at most 500 characters")
     if not body.strip():
-        errors.append("instruction body is empty")
+        errors.append(f"{relative} [BODY]: instruction body is empty")
+    if "Mandatory interaction contract" not in body:
+        errors.append(f"{relative} [INTERACTION-CONTRACT]: missing mandatory interaction contract")
+    for rule_id, pattern in INTERACTION_RULES.items():
+        if not pattern.search(body):
+            errors.append(f"{relative} [{rule_id}]: required interaction behaviour is not evidenced in the Skill text")
+    for rule_id, pattern in STRUCTURE_CHECKS.items():
+        if not pattern.search(body):
+            warnings.append(f"{relative} [{rule_id}]: recommended structure not found")
     if len(text.splitlines()) > 500:
-        errors.append("SKILL.md exceeds 500 lines")
+        warnings.append(f"{relative} [SIZE]: SKILL.md exceeds 500 lines; move long detail to references where practical")
     for required in REQUIRED_SHARED:
-        if "../../" + required not in text:
-            errors.append("missing shared-file link to ../../" + required)
+        if f"../../{required}" not in text:
+            errors.append(f"{relative} [SHARED-LINK]: missing link to ../../{required}")
     for match in LINK_RE.finditer(text):
         target = match.group(1).strip()
         if target.startswith(("https://", "http://", "mailto:", "#")):
             continue
-        target = target.split("#", 1)[0]
-        if target and not (skill_file.parent / target).resolve().exists():
-            errors.append("broken relative link: " + match.group(1))
-    for pattern in PRIVATE_PATTERNS:
-        if pattern.search(text):
-            errors.append("possible private data/secret pattern: " + pattern.pattern)
-    return [str(skill_file.relative_to(root)) + ": " + item for item in errors]
-
-def validate_library(root):
-    errors = []
-    skills_dir = root / "skills"
-    skill_files = sorted(skills_dir.glob("*/SKILL.md")) if skills_dir.exists() else []
-    if not skill_files:
-        return ["no skill folders were found"]
-    names = set()
-    for file in skill_files:
-        errors.extend(validate_skill(file, root))
+        path_part = target.split("#", 1)[0]
+        if not path_part:
+            continue
+        resolved = (skill_file.parent / path_part).resolve()
         try:
-            name = parse_frontmatter(file.read_text(encoding="utf-8"))[0].get("name", "")
-            if name in names:
-                errors.append("duplicate skill name: " + name)
-            names.add(name)
-        except Exception:
+            resolved.relative_to(root.resolve())
+        except ValueError:
+            errors.append(f"{relative} [LINK-ESCAPE]: local reference escapes the repository")
+            continue
+        if not resolved.exists():
+            errors.append(f"{relative} [BROKEN-LINK]: relative reference does not exist")
+    for rule_id in scan_text_for_secrets(text):
+        errors.append(f"{relative} [{rule_id}]: possible credential material; matched value redacted")
+    return errors, warnings
+
+
+def _skill_routing_names(rules: str) -> list[str]:
+    lines = rules.splitlines()
+    start = next((i for i, line in enumerate(lines) if re.match(r"^##\s+\d+\.\s+Skill-to-rule routing matrix\s*$", line.strip())), None)
+    if start is None:
+        return []
+    names: list[str] = []
+    for line in lines[start + 1:]:
+        if line.startswith("## "):
+            break
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip().strip(chr(96)) for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and cells[0].lower() != "skill" and cells[0] and set(cells[0]) != {"-"}:
+            names.append(cells[0])
+    return names
+
+
+def _text_files(root: Path):
+    for path in root.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
+            continue
+        yield path
+
+
+def validate_library(root: Path) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    skills_dir = root / "skills"
+    skill_files = sorted(skills_dir.glob("*/SKILL.md")) if skills_dir.is_dir() else []
+    if not skill_files:
+        return ["[INVENTORY]: no skill folders were found"], warnings
+    names: list[str] = []
+    for file in skill_files:
+        skill_errors, skill_warnings = validate_skill(file, root)
+        errors.extend(skill_errors)
+        warnings.extend(skill_warnings)
+        try:
+            parsed_name = parse_frontmatter(file.read_text(encoding="utf-8"))[0].get("name")
+            if isinstance(parsed_name, str):
+                names.append(parsed_name)
+        except (OSError, UnicodeError, ValueError):
             pass
+    if len(names) != len(set(names)):
+        errors.append("[INVENTORY]: duplicate Skill names found")
     for shared in REQUIRED_SHARED:
         path = root / shared
         if not path.is_file():
-            errors.append("missing shared file: " + shared)
+            errors.append(f"[SHARED-FILE]: missing {shared}")
         elif path.stat().st_size == 0:
-            errors.append("empty shared file: " + shared)
+            errors.append(f"[SHARED-FILE]: empty {shared}")
     catalog_path = root / "CATALOG.json"
-    if catalog_path.exists():
+    catalog_names: list[str] = []
+    if not catalog_path.is_file():
+        errors.append("[CATALOG]: missing CATALOG.json")
+    else:
         try:
             catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-            entries = catalog.get("skills", [])
-            catalog_names = {item.get("name") for item in entries}
-            if catalog.get("skill_count") != len(skill_files):
-                errors.append("catalog skill_count does not match skill files")
-            if len(entries) != len(skill_files):
-                errors.append("catalog entry count does not match skill files")
-            if catalog_names != names:
-                errors.append("catalog names do not match skill folder names")
+            entries = catalog.get("skills")
+            if not isinstance(entries, list):
+                raise ValueError("skills must be an array")
+            catalog_names = [item.get("name") for item in entries if isinstance(item, dict)]
+            if catalog.get("skill_count") != len(skill_files) or len(entries) != len(skill_files):
+                errors.append("[CATALOG-COUNT]: skill_count and entry count must match Skill folders")
+            if len(catalog_names) != len(entries) or len(catalog_names) != len(set(catalog_names)):
+                errors.append("[CATALOG-DUPLICATE]: catalogue has duplicate or malformed entries")
+            if set(catalog_names) != set(names):
+                errors.append("[CATALOG-NAMES]: catalogue names do not exactly match Skill folders")
             for item in entries:
-                rel = item.get("path", "")
-                if not rel or not (root / rel).is_file():
-                    errors.append("catalog path missing: " + repr(rel))
-                if len(item.get("description", "")) > 1024:
-                    errors.append("catalog description too long: " + str(item.get("name")))
-        except Exception as exc:
-            errors.append("CATALOG.json invalid: " + str(exc))
-    else:
-        errors.append("missing CATALOG.json")
+                if not isinstance(item, dict):
+                    continue
+                item_name = item.get("name")
+                item_path = item.get("path")
+                expected = f"skills/{item_name}/SKILL.md" if isinstance(item_name, str) else None
+                if item_path != expected or not isinstance(item_path, str) or not (root / item_path).is_file():
+                    errors.append(f"[CATALOG-PATH]: invalid path for {item_name!r}")
+                description_value = item.get("description")
+                if not isinstance(description_value, str) or len(description_value) > 1024:
+                    errors.append(f"[CATALOG-DESCRIPTION]: invalid description for {item_name!r}")
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            errors.append("[CATALOG-JSON]: invalid catalogue JSON or structure")
     rules_path = root / "SKILL_RULES.md"
-    if rules_path.exists():
-        rules = rules_path.read_text(encoding="utf-8")
-        for name in sorted(names):
-            if name not in rules:
-                errors.append("SKILL_RULES.md routing matrix missing " + name)
-    scan_files = list(skill_files) + [root / name for name in REQUIRED_SHARED if (root / name).is_file()]
-    for file in scan_files:
-        text = file.read_text(encoding="utf-8")
-        for pattern in PRIVATE_PATTERNS:
-            if pattern.search(text):
-                errors.append(str(file.relative_to(root)) + ": possible private data/secret pattern " + pattern.pattern)
-    return errors
+    if not rules_path.is_file():
+        errors.append("[ROUTING]: missing SKILL_RULES.md")
+    else:
+        routed = _skill_routing_names(rules_path.read_text(encoding="utf-8"))
+        if len(routed) != len(set(routed)):
+            errors.append("[ROUTING-DUPLICATE]: duplicate Skill ID in routing matrix")
+        if set(routed) != set(names):
+            errors.append("[ROUTING-MISMATCH]: routing matrix must contain each Skill exactly once")
+    for path in _text_files(root):
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+        relative = _relative_file(path, root)
+        for rule_id in scan_text_for_secrets(content):
+            errors.append(f"{relative} [{rule_id}]: possible credential material; matched value redacted")
+    return errors, warnings
 
-def main():
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--strict-structure", action="store_true", help="Treat structural recommendations as failures")
     args = parser.parse_args()
-    root = args.root.resolve()
-    errors = validate_library(root)
+    errors, warnings = validate_library(args.root.resolve())
+    if args.strict_structure and warnings:
+        errors.extend(warnings)
+    if warnings:
+        print(f"WARN: {len(warnings)} structural recommendation(s)")
+        for warning in warnings:
+            print("- " + warning)
     if errors:
-        print("FAIL: " + str(len(errors)) + " validation issue(s)")
+        print(f"FAIL: {len(errors)} validation issue(s)")
         for error in errors:
             print("- " + error)
         return 1
-    count = len(list((root / "skills").glob("*/SKILL.md")))
-    print("PASS: " + str(count) + " skills, frontmatter, names, shared links, local links, catalog, routing, privacy patterns")
+    count = len(list((args.root.resolve() / "skills").glob("*/SKILL.md")))
+    print(f"PASS: {count} skills, YAML frontmatter, interaction contracts, shared/local links, catalogue, exact routing, generic credential scan")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
