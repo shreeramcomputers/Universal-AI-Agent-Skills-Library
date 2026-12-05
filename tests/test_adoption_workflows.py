@@ -32,9 +32,9 @@ REQUIRED_SECTIONS = {
         "Legal and policy research boundary",
     ],
     "skills/incremental-verification-and-evidence-ledger/SKILL.md": [
-        "Evidence identity",
-        "Reuse and invalidation workflow",
-        "Validation scenarios",
+        "1. Evidence identity",
+        "3. Reuse and invalidation workflow",
+        "6. Validation scenarios",
     ],
     "skills/mariadb-database-engineering/SKILL.md": [
         "SQL dump pre-import inspection",
