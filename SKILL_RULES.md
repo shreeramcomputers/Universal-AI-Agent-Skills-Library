@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.1.0  
+**Version:** 5.2.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -233,6 +233,7 @@ All Skills apply `GLOBAL_RULES.md`. The following sections are additional domain
 | website-seo-and-local-search | 1, 2, 15 |
 | youtube-content-and-trust-safety | 11, 14, 15 |
 | image-document-photo-preparation | 5, 14, 17, 20 |
+| incremental-verification-and-evidence-ledger | 3, 5, 8, 12, 14, 17 |
 | accessibility-engineering | 1, 2, 14 |
 | browser-testing-and-automation | 1, 2, 4, 10, 11 |
 | ci-cd-and-release-engineering | 4, 10, 12, 13 |

@@ -3,7 +3,7 @@ name: test-driven-development
 description: Implement or change software through a verified red-green-refactor loop. Use when adding features, fixing bugs, refactoring behavior, or improving regression coverage.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -70,3 +70,8 @@ When the deliverable is an archive or deployment package, test the exact artifac
 3. Run documented tests and syntax checks against the extracted files, from the package root.
 4. Verify helper/source discovery does not depend on the shell's current working directory.
 5. Report fake DB, real DB, CLI, web-SAPI, browser/E2E, and production checks separately. A fake database does not prove real locking or concurrency behavior.
+
+
+## Evidence reuse and retesting
+
+Use [Incremental Verification and Evidence Ledger](../incremental-verification-and-evidence-ledger/SKILL.md) to decide whether prior checks still apply after an artifact, dependency, toolchain, schema, or environment change. This Skill remains authoritative for its own domain-specific requirements.

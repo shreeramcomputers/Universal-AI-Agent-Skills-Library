@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the focused Incremental Verification and Evidence Ledger Skill; strengthened MariaDB SQL-dump and required seed/reference-row checks; added Android extension artifact, endpoint, checksum, and documentation cross-consistency checks.
+
 - Added identity-preserving image restoration and document-photo preparation guidance with privacy, authenticity, and authority-specific requirement checks.
 - Expanded `financial-data-governance` with liability-role separation, borrowed-fund utilisation registers, lender-purpose and third-party payoff checks, consolidation cost-versus-cash-flow analysis, payment reconciliation, provenance, and financial regression checks.
 - Consolidated engineering, installer-safety, CRM-integrity, and workflow-governance improvements across existing Skills, including archive forensics, responsive/browser verification, PHP public/private architecture, legacy API compatibility, authentication handoff, rate limiting, log attribution, and ledger controls. Kept regression tests and consolidated overlapping Skill version increments.

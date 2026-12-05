@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.4.0 | **Context updated:** 2026-12-04  
-**Catalogue version:** 4.1.0 | **Skills listed:** 45  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.1.0
+**AI Repository Context Version:** 1.5.0 | **Context updated:** 2026-12-05  
+**Catalogue version:** 4.2.0 | **Skills listed:** 46  
+**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.2.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -23,11 +23,11 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.4.0
-Catalogue version: 4.1.0
-Skill count: 45
+AI Repository Context Version: 1.5.0
+Catalogue version: 4.2.0
+Skill count: 46
 GLOBAL_RULES version: 5.0.0
-SKILL_RULES version: 5.1.0
+SKILL_RULES version: 5.2.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
 
@@ -80,6 +80,7 @@ Use `CATALOG.json` to discover skill names, descriptions, categories, and paths.
 - Prefer one primary skill; add supporting skills only when they materially help.
 - Do not activate a skill just because its name sounds similar.
 - Check for overlap before proposing a new skill.
+- For cross-session audit, test, database, or release work where prior results may be reusable, read `incremental-verification-and-evidence-ledger` and fingerprint the current inputs before reusing evidence.
 - If no skill fits, follow shared rules and explain the gap. Propose a new skill only for a distinct, reusable workflow.
 
 ## 5. Change governance and owner approval

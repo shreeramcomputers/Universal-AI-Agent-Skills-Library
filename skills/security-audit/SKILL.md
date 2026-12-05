@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 ## Mandatory interaction contract
 
@@ -77,3 +77,8 @@ Executive summary, authorized scope, inventory, attack surface, findings, tested
 - An IP address, ASN, geolocation, reputation score, User-Agent, isolated failed request, or HTTP status alone does not identify an attacker or prove an authentication outcome.
 - An HTTP 200/302/303 sequence is not proof of login success or protected-data authorization. Require application-level authentication result, session creation/rotation, and authorization evidence.
 - State evidence source and environment (archive, repository, staging, production); mark unavailable log sources NOT PROVIDED / NOT VERIFIED.
+
+
+## Evidence reuse and invalidation
+
+Use [Incremental Verification and Evidence Ledger](../incremental-verification-and-evidence-ledger/SKILL.md) to decide whether prior checks still apply after an artifact, dependency, toolchain, schema, or environment change. This Skill remains authoritative for its own domain-specific requirements.
