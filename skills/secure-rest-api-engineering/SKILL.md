@@ -3,7 +3,7 @@ name: secure-rest-api-engineering
 description: Design, implement, test, and review secure REST/JSON APIs with clear contracts, authentication, authorization, abuse controls, and reliable error handling.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 ## Mandatory interaction contract
 
@@ -41,6 +41,19 @@ For APIs backing a hosted or generated app, follow the shared [Application Deliv
 - Define separate read, create, update, delete, approval, export, and administration capabilities. Do not expose broad write/delete tools where narrower actions suffice.
 - Test every role against allowed, denied, cross-user, cross-tenant, stale-session, and malformed requests using synthetic records.
 - Verify actual persistence and authorization against the connected staging database; a mock preview proves neither.
+
+## Multi-tenant authorization and data isolation
+
+Treat tenant isolation as a layered invariant, not a single middleware check:
+
+- Resolve tenant/workspace identity from authenticated server-side context and an authorized membership or resource grant. Never trust a tenant ID, role, or profile supplied only by the client.
+- Enforce tenant scope in every API query and mutation, including nested resources, search, pagination, bulk operations, exports, downloads, webhooks, background jobs, scheduled tasks, caches, and administrative tools.
+- Where the database supports row-level security (RLS), verify the actual policy, execution role, connection/session tenant context, bypass privileges, and failure behavior on the target database. Never assume MariaDB/MySQL provides PostgreSQL-style RLS.
+- Where native RLS is absent, use explicit tenant-scoped queries, least-privilege database grants, carefully constrained views/procedures where supported, and shared server-side access helpers. Verify every data-access path uses them.
+- Apply table-level and field-level authorization independently. A user allowed to read a row may still be forbidden from seeing specific columns or performing particular actions.
+- Scope API keys and service identities to named tenant/project resources and permissions. Add per-tenant quotas/rate limits where the product contract requires them; do not let one tenant consume another tenant's allocation.
+- Test cross-tenant reads, guessed IDs, joins, aggregates, exports, cache collisions, background work, stale tenant context on pooled connections, privileged bypass, and missing/invalid tenant context with synthetic tenants.
+- Fail closed when tenant identity or scope cannot be established. Audit authorization denials without exposing tenant-private data.
 
 ## Workflow
 

@@ -3,7 +3,7 @@ name: observability-and-incident-response
 description: Design actionable logs, metrics, traces, alerts, and incident workflows. Use when operating production services, investigating outages, or improving reliability.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -56,6 +56,16 @@ For systems that manage operational workflows and financial records, consider ac
 - Failed or delayed scheduled jobs that affect balances, invoices, statements, or customer-visible status.
 
 Define thresholds from observed baseline and business impact; do not invent universal alert limits. Logs and metrics must not include TOTP secrets, session tokens, full identity/account numbers, payment credentials, or unnecessary customer details. Use opaque correlation IDs and bounded-cardinality labels. Test alert routing and runbooks with synthetic events.
+
+## Tenant-scoped audit access and retention
+
+- Bind each audit event to its authoritative tenant/workspace and, where applicable, project, actor, target, action, timestamp, correlation ID, and policy decision. Use bounded, privacy-minimized metadata.
+- Filter audit queries by an authenticated server-side tenant scope before data is returned. Missing, ambiguous, or invalid tenant context must fail closed. Do not rely on UI filtering or a client-provided tenant parameter.
+- Test that one tenant cannot enumerate or retrieve another tenant's events through direct API calls, filters, pagination, exports, search, cached responses, or support dashboards.
+- Separate tenant-scoped viewer access from explicitly authorized cross-tenant security/admin access. Record the reason and actor for privileged global access.
+- Define retention by data class, purpose, jurisdiction and contract. Keep audit evidence separate from ordinary application logs; restrict access and protect integrity.
+- Automate purge only after an approved retention policy exists. Use bounded, idempotent batches, dry-run/preview, scope checks, deletion evidence, and failure/retry handling. Preserve legal holds and required financial/security records; do not promise deletion from backups unless the backup lifecycle also supports it.
+- Test tenant isolation, retention boundaries, legal-hold exceptions, interrupted purge, retries, and auditability with synthetic data. A purge job or successful query alone is not proof of compliant retention.
 
 ## Output
 Provide SLO/SLA assumptions, telemetry plan, alert/runbook map, incident timeline, verified impact, remediation, and follow-up actions.

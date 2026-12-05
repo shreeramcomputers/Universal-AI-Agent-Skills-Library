@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added provider instruction preflight and filtered discovery, progressive memory retrieval, independent security finding verification, isolated worktree and bidirectional Git-sync safeguards, a deferred-shortcut ledger, layered multi-tenant API isolation, tenant-scoped audit retention, and an evidence-backed Skill quality scorecard.
+- Corrected the INDEX catalogue version to 4.2.2 and aligned it with CATALOG.json; no Skill count or routing identifiers changed.
+
 - Strengthened existing Skills with generic identity-type separation, evidence-based file-usage and quarantine states, per-request UTC grant-expiry enforcement, and explicit MariaDB trigger/DDL privilege and implicit-commit limits.
 
 - Hardened the public installer with content-identical skips, verified backups, and explicit non-interactive replacement confirmation.

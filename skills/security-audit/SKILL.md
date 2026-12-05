@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 ## Mandatory interaction contract
 
@@ -64,6 +64,16 @@ For CRM, billing, inventory, and other role-based business systems, include thes
 - **Audit integrity:** verify that sensitive corrections and overrides preserve before/after values, actor, time, reason, approval, and a tamper-evident or append-only history appropriate to the threat model.
 
 Report each scenario as PASS, FAIL, NOT TESTED, BLOCKED, or UNVERIFIED. Do not infer a vulnerability from a source-code hint alone; state the evidence and reproduction conditions.
+
+## Independent finding verification (finder / refuter pass)
+
+For material, high-severity, externally reachable, or disputed findings, perform a distinct verification pass before final classification:
+
+1. **Finder pass:** State the suspected weakness, affected asset/version, trust boundary, attacker prerequisites, concrete impact, reproduction path, and supporting evidence.
+2. **Refuter pass:** Re-examine the same evidence with the goal of disproving the finding. Check alternate explanations, compensating controls, unreachable code, false-positive scanner patterns, required privileges, environment mismatch, and whether the claimed impact is actually observable.
+3. Reproduce the smallest safe test in the authorized environment. Where available, use a separate reviewer, independent tool, or isolated test harness; do not assume that a second AI agent or subagent is available.
+4. Preserve contradictory evidence and test limitations. Do not let the refuter suppress a reproducible issue, and do not let the finder turn a checklist item into a vulnerability without proof.
+5. Report the outcome as CONFIRMED, LIKELY, POSSIBLE, FALSE POSITIVE, INFORMATIONAL, or NOT VERIFIED, with severity and confidence kept separate. Only reproducible, evidence-supported impact may be labelled CONFIRMED.
 
 ## Output
 Executive summary, authorized scope, inventory, attack surface, findings, tested scope, untested/blocked scope, remediation plan, regression tests, priorities, and final evidence-based verdict.

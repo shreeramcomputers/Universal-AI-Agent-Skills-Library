@@ -3,7 +3,7 @@ name: contract-first-project-planning
 description: Convert complex requests into scoped, testable plans with dependencies, acceptance criteria, risks, and verified completion status.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -62,6 +62,22 @@ Before using this skill, load the package-root `GLOBAL_RULES.md`, the relevant s
 - Estimate effort, schedule, cost, and capacity as ranges with explicit assumptions; update estimates when discovery changes those assumptions.
 - Define measurable product outcomes as well as implementation acceptance criteria. A delivered feature is not automatically a successful product outcome.
 - Establish change control: scope changes that materially affect cost, security, privacy, delivery, or user-facing behavior require explicit approval.
+
+## Deferred shortcut ledger
+
+When a shortcut is deliberately accepted, record it as a durable item using the identifier format `shortcut:<id>`. Each entry must include:
+
+- **Reason:** why the shortcut is being taken and which immediate outcome it enables.
+- **Trade-off and risk:** what quality, maintainability, security, performance, or operational capability is being deferred.
+- **Owner:** who accepts the risk and who is responsible for removal.
+- **Origin:** task, issue, PR, or commit where it was introduced.
+- **Removal condition:** observable work or test required to eliminate it.
+- **Review date and status:** next review date plus OPEN, ACCEPTED, MITIGATED, or RESOLVED.
+
+Rules:
+- A shortcut entry documents debt; it does not waive required security controls, legal obligations, data integrity, access approval, or release acceptance gates.
+- Do not use the ledger to justify shipping a known critical vulnerability or skipping a mandatory test.
+- Review open entries when planning changes to the affected component and before release. Close an entry only after the removal condition is verified.
 
 ## Output
 

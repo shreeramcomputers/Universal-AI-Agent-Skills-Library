@@ -3,7 +3,7 @@ name: universal-skill-creator
 description: Create, review, improve, validate, and package portable AI Agent Skills for individuals, teams, and organizations. Use when a workflow must become a reusable SKILL.md or an existing skill needs upgrading.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -167,6 +167,28 @@ For each skill, check:
 - Output matches the task and has observable completion criteria.
 
 For packages, additionally check unique names, valid folder structure, catalog consistency, no broken internal paths, no accidental secrets, and no unintended personal/project-specific content.
+
+## 9A. Behavioural quality scorecard
+
+Score a Skill out of 100 using evidence, not subjective impressions. Record the scenario set and the exact Skill revision evaluated.
+
+| Dimension | Weight | Evidence required |
+|---|---:|---|
+| Trigger accuracy and negative triggers | 15 | In-scope requests activate; adjacent/out-of-scope requests do not over-trigger |
+| Workflow completeness | 15 | Ordered, executable stages with clear inputs and outputs |
+| Security, privacy and authorization | 20 | Trust boundaries, permissions, sensitive-data handling and stop conditions |
+| Testing and acceptance | 15 | Positive, negative, boundary, ambiguity and failure scenarios |
+| Portability | 10 | No assumed tools, clients, permissions or runtime capabilities |
+| Error handling and recovery | 10 | Missing tools, failed checks, partial results and safe recovery |
+| Documentation and examples | 10 | Accurate links, useful examples and no contradictory/stale claims |
+| Maintainability and focus | 5 | One primary responsibility, concise instructions and no unnecessary duplication |
+
+Evaluation rules:
+- Target at least 85/100 for approval. A lower score requires a documented revision plan and must not be presented as ready.
+- Any critical security, privacy, authorization, destructive-action, or data-integrity failure blocks approval regardless of total score.
+- Each awarded score must cite an observable test/result or a specific section of the evaluated Skill. Unsupported points receive no credit.
+- Re-run affected scenarios after changes. A score from an older revision is historical evidence, not a current result.
+- Static review and validator success are not substitutes for activation/negative-trigger and behaviour tests. Clearly label any unavailable client/runtime test as NOT RUN or UNVERIFIED.
 
 ## 10. Validation language
 
