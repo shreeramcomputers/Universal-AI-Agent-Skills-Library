@@ -15,7 +15,7 @@ TEXT_SUFFIXES = {
     ".md", ".txt", ".json", ".yaml", ".yml", ".py", ".sh", ".bash", ".js", ".ts",
     ".tsx", ".jsx", ".php", ".html", ".xml", ".toml", ".ini", ".conf", ".sql",
 }
-ARCHIVE_SUFFIXES = {".zip", ".jar", ".apk", ".aab", ".aix", ".nix"}
+ARCHIVE_SUFFIXES = {".zip", ".jar", ".apk", ".aab", ".aix"}
 MAX_TRACKED_FILES = 15000
 MAX_FILE_BYTES = 25 * 1024 * 1024
 MAX_REPOSITORY_BYTES = 500 * 1024 * 1024
