@@ -1,7 +1,7 @@
 # Universal AI Agent Skills Library — Index
 
 **AI Repository Context Version:** 1.6.0 | **Context updated:** 2026-12-05  
-**Catalogue version:** 4.2.2 | **Skills listed:** 46  
+**Catalogue version:** 4.2.3 | **Skills listed:** 46  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.2.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
@@ -123,6 +123,8 @@ General permission to suggest improvements is not blanket permission to commit f
 | `docs/INCIDENT_RESPONSE.md` | Incident containment, investigation, recovery and closure |
 | `docs/SECURITY_SCANNING.md` | CI scanner scope, fail-closed behaviour and limitations |
 | `docs/CLIENT_COMPATIBILITY.md` | Client-by-client activation, references, tools and memory test matrix |
+| `skills/image-document-photo-preparation/SKILL.md` | Identity-preserving restoration and authority-specific document-photo preparation |
+| `skills/memory-governance-and-source-control/SKILL.md` | Cross-repository extraction, deduplication, privacy review and controlled cleanup |
 
 ## 8. Core principle
 

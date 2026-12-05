@@ -1,9 +1,9 @@
 ---
 name: memory-governance-and-source-control
-description: Organize project knowledge, memories, documents, decisions, and source conflicts for individuals or teams. Use when an AI agent must retrieve, update, verify, or hand over project context.
+description: Organize project knowledge, memories, documents, decisions, and source conflicts for individuals or teams. Use when an AI agent must retrieve, update, verify, hand over, or safely migrate reusable knowledge across projects or repositories.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -44,6 +44,26 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 6. Detect exact duplicates, near-duplicates, contradictions, missing dates, and stale values. Do not silently merge contradictory facts.
 7. Propose memory changes separately from source evidence. Require human approval before adding sensitive, consequential, or durable personal/team facts to canonical memory.
 8. Keep memory small and scoped. Retrieve only the minimum context required for the current task.
+
+## Cross-repository knowledge extraction and deduplication
+
+Use this workflow when reusable knowledge is being considered for transfer between repositories with different privacy or ownership scopes.
+
+1. **Establish the boundary first.** Confirm the exact repositories, owners, visibility, authorised access, base branches, live commit SHAs, applicable repository instructions, and the user's authority to approve publication or cleanup. Read each repository's entry-point instructions before inspecting routed content.
+2. **Inventory at content level.** Review relevant files and classify each complete file and each separable section, paragraph, example, script, asset, or code component independently. Use these labels:
+   - `PUBLIC`: safe, generic, and intended for public reuse.
+   - `PRIVATE`: owner-specific, confidential, personal, customer, operational, or implementation context.
+   - `MIXED`: contains both reusable guidance and private material.
+   - `DUPLICATE`: materially identical content already maintained at a verified canonical location.
+   - `REVIEW_REQUIRED`: ownership, licensing, privacy, security, or intended destination is uncertain.
+3. **Extract, do not copy blindly.** For `MIXED` content, isolate the transferable principle or method. Remove identifying names, repository URLs, private paths, account IDs, customer examples, credentials, production values, private decisions, and hidden metadata. Replace examples with synthetic values. If safe generalisation is not reliable, keep the content private.
+4. **Choose the correct destination by content type.** Reusable agent instructions, checklists, and domain workflows may belong in a public Skills library. Generic application source code, libraries, executables, API implementations, database engines, and deployment tools do not automatically belong in a Skills catalogue merely because they can be reused. Review ownership, intended users, dependencies, security, maintenance, support burden, and licence; use an appropriate source-code repository or keep the implementation private when that is the correct destination.
+5. **Check exact and semantic duplication.** Use content hashes for exact copies and a section-level comparison for near-duplicates. Confirm whether the destination is complete, maintained, licensed for reuse, and discoverable through its catalogue/router. A similar title or a partial paragraph is not proof of equivalence.
+6. **Review historical exposure.** A scan of the current working tree does not prove that repository history is clean. When the task includes a history/privacy audit, inspect reachable commits and relevant branches, tags, pull-request refs, releases, generated artifacts, logs/caches, and known downstream copies/forks where access permits. Record what was actually accessible. Never rewrite history, delete remote refs, revoke access, or claim downstream removal without explicit approval and evidence.
+7. **Propose before publishing.** Produce a file-level and section-level migration map with source path, exact content range, classification, destination path, generalisation/redaction performed, licence/ownership review, test/validator impact, and private data deliberately excluded.
+8. **Publish through a reviewable change.** Use a dedicated branch and pull request. Inspect the complete diff, catalogue/routing changes, relative links, examples, metadata, tests, and security/privacy scan. Read the changed files back from the repository and verify the exact commit and PR state.
+9. **Clean up only after replacement is proven.** After the public replacement is merged and re-read from the public base branch, identify private duplicate files/sections separately. Obtain explicit approval for the exact private paths and removal action. Prefer a reversible archive or quarantine where appropriate, preserve provenance and references, and verify consumers before deletion. Removing a current file does not erase Git history; historical cleanup requires a separate approval and procedure.
+10. **Report coverage honestly.** List scanned, classified, migrated, retained-private, duplicate, excluded, inaccessible, and review-required items. State whether current-tree and history scans were performed separately. Do not claim a repository is fully clean when inaccessible history, forks, artifacts, or downstream copies were not inspected.
 
 ## Rules
 

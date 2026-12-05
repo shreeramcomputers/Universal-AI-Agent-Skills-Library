@@ -3,7 +3,7 @@ name: image-document-photo-preparation
 description: Restore, enhance, inspect, crop, and prepare identity-preserving photographs for passport, visa, ID cards, applications, and other document-photo workflows. Use when an image needs reflection removal, detail enhancement, background correction, portrait alignment, or document-specific photo preparation.
 license: CC-BY-4.0
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 ## Mandatory interaction contract
@@ -143,6 +143,22 @@ Perform only the corrections needed.
 - Avoid stretching, squeezing, or distorting the image.
 - Preserve required head and shoulder visibility.
 - Apply the document-specific crop only after its actual specifications are known.
+
+### 3.6 User-defined workflow aliases and shorthand
+
+Users may describe repeatable corrections with shorthand labels such as `/remove-reflection`, `/enhance-detail`, `/prepare-document-photo`, or `/complete-correction`. These are descriptive aliases, not built-in commands, executable code, tool names, or permission to transfer an image to another service.
+
+When an alias is used:
+
+1. Resolve it into explicit image operations and preserve any limits stated by the user.
+2. Treat the alias as a request description only. Verify that each requested operation is supported by the actual tools available in the current environment.
+3. Apply only the requested corrections. A broad label such as `/complete-correction` does not authorize face reshaping, generative facial reconstruction, clothing changes, beautification, age changes, or background replacement unless separately requested and safe.
+4. Prefer localized, minimally destructive operations and keep the untouched original available where practical. For multiple corrections, apply and inspect them in controlled stages rather than making unrelated edits together.
+5. For `/prepare-document-photo`, establish the exact issuing authority, jurisdiction, document/application type, and current photo specification before final crop/export. Never infer a universal passport-size template or claim official compliance from the alias alone.
+6. If the alias has no documented meaning in the active workflow, or two reasonable interpretations would materially change the result, ask one concise clarifying question before editing.
+7. In the completion report, list each requested operation as performed, skipped, failed, or not verified. Do not imply that an alias ran automatically or that an unsupported operation was completed.
+
+Alias names and their meanings may be configured by a user or organization. Do not publish private command names, internal workflow paths, personal information, or customer examples in a public Skill.
 
 ## 4. Document-specific requirements
 
