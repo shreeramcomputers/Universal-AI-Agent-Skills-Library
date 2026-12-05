@@ -3,7 +3,7 @@ name: ci-cd-and-release-engineering
 description: Design, review, and maintain reliable CI/CD pipelines, build automation, artifact provenance, release controls, and rollback. Use for repository workflows and software delivery.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -66,3 +66,8 @@ A successful archive creation command is not proof of a complete, safe, installa
 
 ## Output
 Provide pipeline graph, permission model, secrets inventory (names only), artifact/release process, approvals, tests, deployment gates, rollback, and limitations.
+
+
+## Artifact evidence reuse
+
+Use [Incremental Verification and Evidence Ledger](../incremental-verification-and-evidence-ledger/SKILL.md) to decide which source-level checks remain applicable across builds. Always re-verify the identity, integrity, path safety, clean extraction, and tests of each newly built final artifact.

@@ -3,7 +3,7 @@ name: android-extension-engineering
 description: Build, audit, upgrade, and maintain Android extensions/components for supported builders such as Niotron or App Inventor.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -72,3 +72,13 @@ Provide compatibility matrix, exact patch summary, full source, actual build/tes
 - Report source inspection, successful compilation, device/runtime testing, API-level coverage, and store-policy review as separate evidence states.
 
 Never assume Java 11 or a particular Android API is supported until the actual builder toolchain and target configuration have been checked.
+
+
+## Cross-artifact, endpoint and documentation integrity
+
+- Maintain a single release manifest linking extension/component identity, declared package and public class, version, build variant, artifact filename/type, download URL, SHA-256, supported builder/compiler/SDK range, and documentation/help URL.
+- Verify that the published AIX/APK/JAR or other artifact actually corresponds to the inspected source and declared version. A filename or URL alone is not proof of content identity.
+- Trace every endpoint, asset, download, and help/documentation URL referenced by the extension or sample app to a real intended first-party route or verified external integration. Check scheme, host, path, redirects, authentication expectations, and version compatibility.
+- Compare the release manifest, builder metadata, source constants, documentation, and download page for version/URL/checksum drift. Do not label a route reachable merely because a string exists in source.
+- Record separate states for source inspection, package metadata inspection, decoding/decompilation, compilation, emulator/device testing, endpoint reachability, and distribution-policy review. These checks are not interchangeable.
+- If the required SDK, builder, compiler, or endpoint environment is unavailable, mark that layer BLOCKED or NOT TESTED; do not infer a successful build or working route.

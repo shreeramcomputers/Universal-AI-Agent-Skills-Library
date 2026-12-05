@@ -3,7 +3,7 @@ name: project-reverse-engineering
 description: Understand and safely improve an existing software system before changing or replacing it.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -107,3 +107,8 @@ When comparing ZIPs, backups, releases, or supplied source snapshots:
 7. Prefer a reversible disable/quarantine period with monitoring and rollback over immediate deletion. Require owner approval for destructive removal and verify post-change behavior.
 
 For each removal candidate, provide a dependency-evidence table, observed traffic/use window, affected callers, rollback procedure, and checks still not run.
+
+
+## Cross-session evidence reuse
+
+Use [Incremental Verification and Evidence Ledger](../incremental-verification-and-evidence-ledger/SKILL.md) to decide whether prior checks still apply after an artifact, dependency, toolchain, schema, or environment change. This Skill remains authoritative for its own domain-specific requirements.

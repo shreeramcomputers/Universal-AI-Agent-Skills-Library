@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -30,6 +31,18 @@ REQUIRED_SECTIONS = {
     "skills/technical-research-and-source-verification/SKILL.md": [
         "Legal and policy research boundary",
     ],
+    "skills/incremental-verification-and-evidence-ledger/SKILL.md": [
+        "Evidence identity",
+        "Reuse and invalidation workflow",
+        "Validation scenarios",
+    ],
+    "skills/mariadb-database-engineering/SKILL.md": [
+        "SQL dump pre-import inspection",
+        "Required reference-data and status-seed integrity",
+    ],
+    "skills/android-extension-engineering/SKILL.md": [
+        "Cross-artifact, endpoint and documentation integrity",
+    ],
 }
 
 
@@ -44,6 +57,20 @@ class AdoptionWorkflowTests(unittest.TestCase):
     def test_legal_standard_reference_exists(self):
         standard = ROOT / "docs/WEBSITE_PROJECT_PAGE_STANDARD.md"
         self.assertTrue(standard.is_file())
+
+    def test_evidence_ledger_states_and_catalogue_route(self):
+        skill = (ROOT / "skills/incremental-verification-and-evidence-ledger/SKILL.md").read_text(encoding="utf-8")
+        for state in ("PASS", "FAIL", "BLOCKED", "UNVERIFIED", "NOT APPLICABLE", "STALE", "INVALIDATED"):
+            with self.subTest(state=state):
+                self.assertIn("`" + state + "`", skill)
+        for delivery_state in ("PATCH PREPARED — NOT DEPLOYED", "STAGING VERIFIED", "PRODUCTION DEPLOYED", "PRODUCTION VERIFIED"):
+            with self.subTest(delivery_state=delivery_state):
+                self.assertIn(delivery_state, skill)
+        catalog = json.loads((ROOT / "CATALOG.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["skill_count"], 46)
+        self.assertIn("incremental-verification-and-evidence-ledger", {item["name"] for item in catalog["skills"]})
+        rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
+        self.assertIn("| incremental-verification-and-evidence-ledger |", rules)
 
 
 if __name__ == "__main__":

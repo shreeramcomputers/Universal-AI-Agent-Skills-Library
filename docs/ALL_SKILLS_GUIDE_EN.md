@@ -128,6 +128,12 @@ Open: [github-delivery/SKILL.md](../skills/github-delivery/SKILL.md)
 
 Open: [image-document-photo-preparation/SKILL.md](../skills/image-document-photo-preparation/SKILL.md)
 
+## `incremental-verification-and-evidence-ledger`
+
+**Incremental Verification and Evidence Ledger.** Preserve and safely reuse prior audit/test evidence only when the exact artifact, relevant files, toolchain, environment, data contract, and test scope still match; invalidate only the affected dependency closure.
+
+Open: [incremental-verification-and-evidence-ledger/SKILL.md](../skills/incremental-verification-and-evidence-ledger/SKILL.md)
+
 ## `mariadb-database-engineering`
 
 **MariaDB and MySQL Database Engineering.** Design, inspect, migrate, optimize, and validate relational schemas, queries, transactions, and data integrity.

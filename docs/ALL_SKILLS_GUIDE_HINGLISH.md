@@ -170,6 +170,14 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/image-document-photo-preparation/SKILL.md)
 
+## `incremental-verification-and-evidence-ledger`
+
+**Incremental Verification and Evidence Ledger:** Purane audit aur test ke evidence ko sirf tab reuse karein jab exact source artifact, relevant file hashes, tools, environment, database schema/data aur test scope match karein. Badle hue dependencies ke affected tests dobara chalayein.
+
+**Kab use karein:** Jab project ko nayi chat/session mein continue karna ho, ya bade audit/release mein purane checks ko safe tareeke se reuse karna ho. Sirf file name dekhkar purana PASS dobara valid na maanein.
+
+[Skill file kholein](../skills/incremental-verification-and-evidence-ledger/SKILL.md)
+
 ## `mariadb-database-engineering`
 
 **MariaDB and MySQL Database Engineering:** Design, inspect, migrate, optimize, and validate relational schemas, queries, transactions, and data integrity.

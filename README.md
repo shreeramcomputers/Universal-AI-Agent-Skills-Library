@@ -3,12 +3,12 @@
 **A practical, open collection of portable Agent Skills for real work.**
 
 [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-blue)](https://agentskills.io/)
-[![Skills](https://img.shields.io/badge/skills-45-brightgreen)](skills/)
+[![Skills](https://img.shields.io/badge/skills-46-brightgreen)](skills/)
 [![Validation](https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/actions/workflows/validate-skills.yml)
 [![MIT code](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![CC BY 4.0 content](https://img.shields.io/badge/skill%20content-CC%20BY%204.0-blue)](LICENSE-CONTENT.md)
 
-A vendor-neutral library of **45 reusable AI agent skills** for individuals, developers, teams, agencies, and organizations. It covers software engineering, web development, security, data, finance, product discovery, research, operations, and content workflows.
+A vendor-neutral library of **46 reusable AI agent skills** for individuals, developers, teams, agencies, and organizations. It covers software engineering, web development, security, data, finance, product discovery, research, operations, and content workflows.
 
 The library uses the open [Agent Skills format](https://agentskills.io/): each skill is a folder containing a `SKILL.md` with YAML frontmatter and clear task instructions. Skills are modular; use only the ones relevant to the job.
 
@@ -16,8 +16,8 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 
 - [English user guide](docs/USER_GUIDE_EN.md)
 - [Hinglish user guide](docs/USER_GUIDE_HINGLISH.md)
-- [English guide for all 45 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
-- [Hinglish guide for all 45 Skills](docs/ALL_SKILLS_GUIDE_HINGLISH.md)
+- [English guide for all 46 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
+- [Hinglish guide for all 46 Skills](docs/ALL_SKILLS_GUIDE_HINGLISH.md)
 - [Connect an AI agent directly to this GitHub repository](docs/AI_REPOSITORY_CONNECTION.md)
 - [One-time persistent-memory setup prompt](docs/AI_CUSTOM_INSTRUCTION.md)
 - [Personal Assistant context export, review and import](docs/PERSONAL_ASSISTANT_DATA_WORKFLOW.md)
@@ -63,7 +63,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 
 ## What is included
 
-- **45 skills** with focused triggers, workflows, guardrails, and expected outputs.
+- **46 skills** with focused triggers, workflows, guardrails, and expected outputs.
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
@@ -96,6 +96,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 | `frontend-ui-engineering` | Consistent design systems, responsive layouts, and frontend architecture |
 | `github-delivery` | Safe repository changes, pull requests, CI, and releases |
 | `image-document-photo-preparation` | Identity-preserving photo restoration, enhancement, and document-photo preparation |
+| `incremental-verification-and-evidence-ledger` | Reusing exact verification evidence and invalidating affected checks across project sessions |
 | `mariadb-database-engineering` | Relational schemas, migrations, queries, and integrity |
 | `mcp-and-api-integration` | MCP servers, tool schemas, API integrations, and safe permissions |
 | `memory-governance-and-source-control` | Versioned knowledge, decisions, provenance, and source conflicts |

@@ -3,7 +3,7 @@ name: mariadb-database-engineering
 description: Design, inspect, migrate, optimize, and validate MariaDB/MySQL schemas, queries, transactions, and data workflows.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 ## Mandatory interaction contract
 
@@ -67,6 +67,28 @@ For projects that begin with mock/sample data or change database providers, foll
 - Use transactions and suitable row-level locking or atomic conditional updates for balance-affecting operations. Test concurrent requests, deadlocks, rollback, retry, and partial failure against the actual storage engine and isolation level.
 - Preserve immutable source events and linked reversals/corrections. Build independent reconciliation queries or fixtures that compare source events, allocations, subledgers, and report totals.
 - Keep customer receivables and supplier payables separate in schema, constraints, queries, and reporting. Do not rely on a shared contact/mobile field to infer that two records represent the same legal or accounting party.
+
+
+## SQL dump pre-import inspection
+
+- Preserve the original dump and record its SHA-256 before analysis. Inspect it as an input program, not as a trusted backup.
+- Identify database-selection statements and inspect `DROP`, `TRUNCATE`, `DELETE`, `ALTER`, `CREATE`, `INSERT`, `REPLACE`, triggers, procedures, functions, views, events, and `DEFINER` clauses.
+- Classify the contents as schema-only, data-only, or mixed based on the actual statements and objects. Absence of `INSERT` alone is not proof that the dump is complete or restorable.
+- Count and inspect tables, columns, primary/foreign keys, indexes, storage engines, charset/collation, SQL mode assumptions, and migration order. Identify destructive statements and conflicts with an existing database.
+- Never import a supplied dump into production as an audit step. Use an isolated disposable database and a verified backup/restore process; report what was and was not restored successfully.
+- State clearly when a dump is schema-only or otherwise incomplete. A schema export is not a full data backup.
+
+## Required reference-data and status-seed integrity
+
+- Extract required status, role, permission, resource, configuration, and lookup keys from current application code, migrations, and seed definitions.
+- Use an authorized read-only query against the actual target database to verify required rows before claiming that the corresponding workflow is ready.
+- Track each layer separately: schema/table present; seed or migration defined; row present in the supplied dump; row verified in staging; row verified in production. Do not promote one layer into another.
+- A `CREATE TABLE` definition does not prove that required rows exist. A schema-only dump does not prove live database contents. A comment or code assumption that a row was seeded is not evidence.
+- Verify uniqueness, foreign keys, defaults, required status transitions, and references that depend on lookup rows.
+- Do not silently insert missing lookup/status data from request-time PHP to hide an incomplete deployment. Prefer an explicit idempotent migration/seed with preconditions, owner approval, verified backup/recovery, and post-migration read-only verification.
+- If a required row cannot be checked, mark the dependent business workflow UNVERIFIED or BLOCKED while continuing independent work.
+
+For cross-session evidence reuse and dependency-scoped revalidation, use [Incremental Verification and Evidence Ledger](../incremental-verification-and-evidence-ledger/SKILL.md).
 
 ## Output
 
