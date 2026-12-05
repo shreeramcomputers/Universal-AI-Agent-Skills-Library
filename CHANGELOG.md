@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Strengthened existing Skills with generic identity-type separation, evidence-based file-usage and quarantine states, per-request UTC grant-expiry enforcement, and explicit MariaDB trigger/DDL privilege and implicit-commit limits.
+
 - Hardened the public installer with content-identical skips, verified backups, and explicit non-interactive replacement confirmation.
 - Replaced the hand-written frontmatter parser and SRC-specific privacy patterns with pinned safe YAML parsing, interaction-contract checks, exact catalogue/routing validation, and generic redacted credential detection.
 - Added instruction/credential scanning, bounded ClamAV scanning with an isolated EICAR self-test, incident response, security-scanning, and client-compatibility documentation.
