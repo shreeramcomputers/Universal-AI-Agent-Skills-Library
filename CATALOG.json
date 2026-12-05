@@ -178,7 +178,7 @@
       "name": "memory-governance-and-source-control",
       "title": "Memory Governance and Source Control",
       "category": "knowledge-management",
-      "description": "Organize project knowledge, decisions, source conflicts, provenance, versions, and approved durable memory.",
+      "description": "Organize project knowledge, memories, documents, decisions, and source conflicts for individuals or teams. Use when an AI agent must retrieve, update, verify, hand over, or safely migrate reusable knowledge across projects or repositories.",
       "path": "skills/memory-governance-and-source-control/SKILL.md"
     },
     {

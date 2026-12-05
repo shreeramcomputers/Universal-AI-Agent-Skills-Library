@@ -1,6 +1,6 @@
 ---
 name: memory-governance-and-source-control
-description: Organize project knowledge, memories, documents, decisions, and source conflicts for individuals or teams. Use when an AI agent must retrieve, update, verify, or hand over project context.
+description: Organize project knowledge, memories, documents, decisions, and source conflicts for individuals or teams. Use when an AI agent must retrieve, update, verify, hand over, or safely migrate reusable knowledge across projects or repositories.
 license: CC-BY-4.0
 metadata:
   version: "3.1.0"
