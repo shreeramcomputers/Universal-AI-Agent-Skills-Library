@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -111,3 +111,19 @@ Treat each principal type as a separate trust boundary. A browser user's authent
 - Record session creation/rotation and authorization decisions explicitly. A successful password check without successful required MFA must not be recorded as full authentication success.
 - Distinguish duplicate/retried requests from replay attacks. Identical timestamps, response codes, or request bodies alone do not establish user intent or an attack.
 - Test the event taxonomy with synthetic success, wrong-password, MFA-failure, throttled, expired-challenge, recovery, session-revocation, denied-authorization, and duplicate-request scenarios. Verify that logs remain useful without sensitive values.
+
+
+## Relying-party factor assurance and freshness
+
+A relying application may require a specific factor even when the central identity provider has already authenticated the user. Enforce that assurance at the relying application's trusted server-side boundary:
+
+- Define the required factor, purpose, audience, assurance level, and freshness window for each protected route. A valid central session or generic `mfa_complete` flag does not satisfy a different factor requirement by itself.
+- Validate the required factor proof on every direct entry path, including `/me`, bootstrap, API, deep-link, and background refresh paths. A browser redirect or client-side gate is not sufficient.
+- Bind proof to subject, factor type, purpose, audience, issue/expiry time, session generation or equivalent session binding, and one-time/replay state. Reject stale, replayed, wrong-factor, wrong-session, and cross-application proofs.
+- Keep central account MFA policy separate from an application's explicit step-up factor. Do not weaken ordinary login or send the relying application's OTP before preceding identity and authorization gates pass.
+- Test existing sessions at each assurance level, including password-only, central Email OTP, TOTP, recovery, expired challenge, revoked session, and wrong-factor proof.
+
+## Session rotation during staged authentication
+
+- Rotate/regenerate the session identifier at the appropriate assurance transition before storing sensitive pending proof or challenge state; migrate only the intended pending state and invalidate the old identifier.
+- Do not simply move a `session_regenerate_id()` call without testing concurrent requests, pending MFA, proof binding, old-session invalidation, fixation attempts, and recovery behavior.
