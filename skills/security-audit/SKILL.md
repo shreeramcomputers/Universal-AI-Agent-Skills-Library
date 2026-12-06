@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
 ---
 ## Mandatory interaction contract
 
@@ -92,3 +92,16 @@ Executive summary, authorized scope, inventory, attack surface, findings, tested
 ## Evidence reuse and invalidation
 
 Use [Incremental Verification and Evidence Ledger](../incremental-verification-and-evidence-ledger/SKILL.md) to decide whether prior checks still apply after an artifact, dependency, toolchain, schema, or environment change. This Skill remains authoritative for its own domain-specific requirements.
+
+
+## One-time owner / first-administrator bootstrap
+
+When an application has a first-owner or first-administrator setup path, treat it as a high-value one-time privilege boundary:
+
+- Inventory every setup/bootstrap route, API endpoint, frontend caller, controller, autoload target, and alternate entry path. Verify the implementation exists and is reachable; a UI or API reference does not prove the controller is present.
+- Determine first-owner eligibility from authoritative server-side database state. Do not rely on client flags, hidden UI, cached counts, or a caller-supplied claim that the installation is empty.
+- Make the initial claim atomic and concurrency-safe using verified database constraints/transactions/locking or an equivalent serialization mechanism. Simultaneous requests must not create multiple owners or conflicting privileged grants.
+- Permanently close the bootstrap path after the required owner/security state exists, unless a separately approved recovery design explicitly permits reopening it.
+- Keep central identity roles separate from application-local administrator privileges. Do not grant local administrator rights merely because the initiating account has a central admin role.
+- Record the bootstrap actor, decision, and outcome in the established audit design without logging credentials, OTPs, tokens, or raw session identifiers.
+- Test an empty installation, an already-provisioned installation, missing implementation, direct API invocation, concurrent requests, inactive actor, duplicate retry, failed audit/write, rollback, and approved recovery path.
