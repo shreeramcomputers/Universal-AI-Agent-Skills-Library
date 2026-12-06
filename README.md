@@ -188,4 +188,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Catalogue 4.2.0 is current on `main`. A version tag/GitHub release and cross-client runtime certification are separate steps and have not been claimed. Static validation is automated. Cross-platform runtime activation is not claimed unless explicitly tested and documented.
+Catalogue **4.2.4** (46 Skills) is current on `main`; AI Repository Context is **1.7.0**. These are separate version markers. A catalogue update does not, by itself, create a release tag or GitHub Release. Static validation is automated, but cross-client runtime activation and compatibility are not claimed unless each target client is explicitly tested and documented.
