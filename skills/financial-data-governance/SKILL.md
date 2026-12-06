@@ -3,7 +3,7 @@ name: financial-data-governance
 description: Govern financial records, credit data, statements, calculations, account matching, AI access, and consent across personal or business finance systems.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -135,3 +135,19 @@ Provide a dated liability table, source/evidence status, utilisation ledger with
 ## Output
 
 Provide data classification, lineage, consent/retention model, calculation tests, authorization matrix, AI access controls, and launch/review gates.
+
+
+## Sensitive document ingestion for AI-assisted analysis
+
+Use this workflow for uploaded statements, credit reports, invoices, identity documents, or other sensitive financial records:
+
+1. Validate the actual file signature/content, MIME, byte size, page count, encrypted/password-protected state, and parser limits. Treat filename extensions and browser-supplied MIME as untrusted.
+2. Prefer local extraction with a parser verified as installed and compatible with the actual runtime. If an external model must receive a document, use that provider's current documented file/document input contract; do not Base64-encode a binary PDF and paste it into an ordinary text prompt.
+3. Bound upload bytes, pages, extracted text, tokens, execution time, retries, and monetary cost. Detect empty, malformed, scanned/image-only, encrypted, and truncated extraction results; expose uncertainty rather than silently dropping content.
+4. Use OCR only when necessary and after verifying the binary/package is installed, its resource requirements are bounded, and its privacy/data handling is acceptable. Do not assume shell tools, Composer packages, background workers, or OCR binaries exist.
+5. Obtain explicit, informed consent before transmitting sensitive financial or identity documents to an external provider. Identify the provider/model and relevant data handling. Disclose and obtain consent for fallback providers before forwarding data to them.
+6. Minimize the content sent externally; redact identifiers and unrelated fields. Keep provider credentials server-side and out of prompts, browser code, logs, and returned errors.
+7. Preserve source/page references and distinguish extracted facts, normalized values, deterministic calculations, and AI inferences. Never invent missing balances, dates, scores, or contractual terms.
+8. Validate provider output against a versioned server-side schema before persistence or display. Test the complete upload → extract → analyze → store → result-display contract, including null/missing fields and provider errors.
+9. Use private temporary storage and guaranteed cleanup on success, failure, timeout, cancellation, and retry. Do not retain identity documents without a separately justified and consented retention requirement.
+10. Test with synthetic documents only, including malformed, oversized, encrypted, scanned, long, partially extracted, provider-failure, fallback-consent, and cost-limit scenarios.
