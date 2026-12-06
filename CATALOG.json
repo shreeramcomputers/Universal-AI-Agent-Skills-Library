@@ -1,10 +1,10 @@
 {
   "library": "Universal AI Agent Skills Library",
-  "version": "4.2.4",
+  "version": "4.3.0",
   "created": "2026-11-25",
   "format": "Agent Skills specification; portable instruction folders",
   "audience": "individuals, developers, teams, agencies, and organizations",
-  "skill_count": 46,
+  "skill_count": 47,
   "skills": [
     {
       "name": "accessibility-engineering",
@@ -47,6 +47,13 @@
       "category": "quality-engineering",
       "description": "Plan and execute reliable browser automation, end-to-end flows, responsive checks, and UI regression tests.",
       "path": "skills/browser-testing-and-automation/SKILL.md"
+    },
+    {
+      "name": "central-identity-and-access-management",
+      "title": "Central Identity and Access Management",
+      "category": "cybersecurity",
+      "description": "Design one central identity and SSO system for multiple applications while enforcing separate app-level roles, approvals, grants, step-up factors, and machine identities.",
+      "path": "skills/central-identity-and-access-management/SKILL.md"
     },
     {
       "name": "ci-cd-and-release-engineering",
@@ -336,7 +343,7 @@
     },
     {
       "name": "SKILL_RULES.md",
-      "purpose": "Domain rules and the routing matrix for all 46 skills."
+      "purpose": "Domain rules and the routing matrix for all 47 skills."
     },
     {
       "name": "AI_CONTEXT.md",

@@ -3,12 +3,12 @@
 **A practical, open collection of portable Agent Skills for real work.**
 
 [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-blue)](https://agentskills.io/)
-[![Skills](https://img.shields.io/badge/skills-46-brightgreen)](skills/)
+[![Skills](https://img.shields.io/badge/skills-47-brightgreen)](skills/)
 [![Validation](https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/actions/workflows/validate-skills.yml)
 [![MIT code](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![CC BY 4.0 content](https://img.shields.io/badge/skill%20content-CC%20BY%204.0-blue)](LICENSE-CONTENT.md)
 
-A vendor-neutral library of **46 reusable AI agent skills** for individuals, developers, teams, agencies, and organizations. It covers software engineering, web development, security, data, finance, product discovery, research, operations, and content workflows.
+A vendor-neutral library of **47 reusable AI agent skills** for individuals, developers, teams, agencies, and organizations. It covers software engineering, web development, security, data, finance, product discovery, research, operations, and content workflows.
 
 The library uses the open [Agent Skills format](https://agentskills.io/): each skill is a folder containing a `SKILL.md` with YAML frontmatter and clear task instructions. Skills are modular; use only the ones relevant to the job.
 
@@ -16,13 +16,15 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 
 - [English user guide](docs/USER_GUIDE_EN.md)
 - [Hinglish user guide](docs/USER_GUIDE_HINGLISH.md)
-- [English guide for all 46 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
+- [English guide for all 47 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
 - [Hinglish guide for all 46 Skills](docs/ALL_SKILLS_GUIDE_HINGLISH.md)
 - [Connect an AI agent directly to this GitHub repository](docs/AI_REPOSITORY_CONNECTION.md)
 - [One-time persistent-memory setup prompt](docs/AI_CUSTOM_INSTRUCTION.md)
 - [Personal Assistant context export, review and import](docs/PERSONAL_ASSISTANT_DATA_WORKFLOW.md)
 - [Website/software legal and project page standard](docs/WEBSITE_PROJECT_PAGE_STANDARD.md)
 - [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
+- [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+- [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
 
 ## Quick start
 
@@ -63,7 +65,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 
 ## What is included
 
-- **46 skills** with focused triggers, workflows, guardrails, and expected outputs.
+- **47 skills** with focused triggers, workflows, guardrails, and expected outputs.
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
@@ -80,6 +82,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 | `android-extension-engineering` | Android extension/component engineering and compatibility |
 | `android-platform-policy-compliance` | Android API, permissions, privacy, and distribution review |
 | `authentication-and-session-security` | Authentication, MFA, OTP, session, and authorization security |
+| `central-identity-and-access-management` | One central identity provider with per-application SSO, roles, grants, and policy enforcement |
 | `browser-testing-and-automation` | Reliable browser automation and end-to-end testing |
 | `ci-cd-and-release-engineering` | CI pipelines, release artifacts, permissions, deployment, and rollback |
 | `client-website-delivery` | Multi-client website delivery and handover |
