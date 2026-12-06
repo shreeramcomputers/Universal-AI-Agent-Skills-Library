@@ -3,7 +3,7 @@ name: php-shared-hosting-engineering
 description: Build, audit, secure, and optimize PHP applications on shared or restricted hosting without assuming root access or a specific hosting provider.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -110,3 +110,14 @@ State tested runtime facts, assumptions, compatibility limits, files changed, se
 - Trust forwarded client-IP headers only from configured proxies that overwrite them. Direct-origin traffic must not be able to spoof the client address. If address is unknown, avoid one global shared UNKNOWN bucket.
 - Bound event growth and dashboard queries; confirm indexes and retention against actual volume. Test DB/key/lock failure paths and document fail-open/fail-closed recovery.
 - Verify all behavior through the real Web-SAPI; CLI settings and fake services are not production evidence.
+
+
+## Multi-subdomain PHP configuration and shared sessions
+
+Treat each virtual host/subdomain as a separate runtime until its actual mapping and effective configuration are verified:
+
+- Verify each host's document root, PHP handler/pool, per-directory INI search scope, and effective Web-SAPI configuration. Do not assume a parent `.user.ini` applies when a subdomain points to a different document root; do not create or copy a child INI file speculatively.
+- For cross-subdomain browser sessions, verify both cookie transport and server-side session-store visibility. A shared cookie domain or session name alone does not prove the applications read the same session data.
+- Compare effective `session.name`, cookie domain/path, Secure/HttpOnly/SameSite, strict mode, save handler/path, permissions, and session-store implementation for every participating host.
+- Exercise a synthetic authenticated session across the intended subdomains. Test protected direct routes, logout/revocation, expiry, cookie scope, session regeneration, and old-session invalidation.
+- Keep CLI configuration and each subdomain's PHP-FPM/Web-SAPI configuration as separate evidence records. Report unknown document roots or session-store behavior as UNVERIFIED.
