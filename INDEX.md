@@ -26,9 +26,8 @@ Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Li
 AI Repository Context Version: 1.8.0
 Catalogue version: 4.3.0
 Skill count: 47
-SKILL_RULES version: 5.3.0
 GLOBAL_RULES version: 5.0.0
-SKILL_RULES version: 5.2.0
+SKILL_RULES version: 5.3.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
 

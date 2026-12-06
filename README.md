@@ -82,8 +82,8 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 | `android-extension-engineering` | Android extension/component engineering and compatibility |
 | `android-platform-policy-compliance` | Android API, permissions, privacy, and distribution review |
 | `authentication-and-session-security` | Authentication, MFA, OTP, session, and authorization security |
-| `central-identity-and-access-management` | One central identity provider with per-application SSO, roles, grants, and policy enforcement |
 | `browser-testing-and-automation` | Reliable browser automation and end-to-end testing |
+| `central-identity-and-access-management` | One central identity provider with per-application SSO, roles, grants, and policy enforcement |
 | `ci-cd-and-release-engineering` | CI pipelines, release artifacts, permissions, deployment, and rollback |
 | `client-website-delivery` | Multi-client website delivery and handover |
 | `cloud-architecture-and-cost-optimization` | Cloud architecture, reliability, cost, and exit planning |

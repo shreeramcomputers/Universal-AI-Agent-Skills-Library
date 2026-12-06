@@ -76,6 +76,8 @@ class AdoptionWorkflowTests(unittest.TestCase):
         guide = ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md"
         self.assertTrue(skill.is_file())
         self.assertTrue(guide.is_file())
+        for guide_path in ("docs/ALL_SKILLS_GUIDE_EN.md", "docs/ALL_SKILLS_GUIDE_HINGLISH.md"):
+            self.assertIn("central-identity-and-access-management", (ROOT / guide_path).read_text(encoding="utf-8"))
         skill_text = skill.read_text(encoding="utf-8")
         self.assertIn("platform_admin", skill_text)
         self.assertIn("machine identity", skill_text.lower())
