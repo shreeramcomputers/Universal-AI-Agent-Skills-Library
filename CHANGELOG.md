@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Aligned the README and roadmap with the verified `main` state: Catalogue 4.2.4, 46 Skills, and AI Repository Context 1.7.0. Clarified that context, catalogue, and release-tag versions are separate.
+- Kept AI-client compatibility results as NOT-RUN unless exact client/version runtime evidence is recorded; GitHub connector access is not a Skill activation test.
+
 - Upgraded image/document-photo preparation with explicit user-defined workflow-alias handling, conservative operation mapping, identity-preservation boundaries, and authority-specific passport/document-photo checks.
 - Expanded memory governance with file-, section-, and code-level cross-repository classification, privacy/licensing and destination review, history-exposure checks, PR/read-back gates, and approval-controlled private cleanup.
 
