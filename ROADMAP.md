@@ -2,15 +2,16 @@
 
 This roadmap describes potential priorities, not promises or scheduled delivery.
 
-## Current release — 4.0.0
+## Current library state on `main` — Catalogue 4.2.4
 
-- 45 focused, portable Agent Skills.
-- Mandatory evidence-first, no-assumption, one-question-per-turn interaction contract across all 45 Skills.
+- 46 focused, portable Agent Skills, as listed in `CATALOG.json`.
+- AI Repository Context Version 1.7.0; this tracks AI onboarding/routing instructions and is separate from the catalogue/release version.
+- Mandatory evidence-first, no-assumption, one-question-per-turn interaction contract across the current Skill collection.
 - One canonical blank context template: `AI_CONTEXT.md`; completed user context stays private.
 - Shared global/domain rules, installer, validator, unit tests, and GitHub Actions CI.
 - Bilingual user guides, contribution/security/licensing documents, and release-packaging workflow.
 
-**Release status:** v4.0.0 changes are merged into `main` and the latest main-branch validation workflow passed. The Git tag and published GitHub Release are still pending; creating tag `v4.0.0` will trigger the release workflow.
+**Historical release note:** The 4.0.0 changes were merged into `main` on 25 November 2026. This roadmap does not certify a Git tag or GitHub Release. Verify the live tags/releases and release workflow before making a publication claim. The current catalogue version (4.2.4) is not automatically a release tag.
 
 ## Next priorities
 
