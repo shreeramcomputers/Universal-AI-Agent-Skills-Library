@@ -50,6 +50,16 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/browser-testing-and-automation/SKILL.md)
 
+## `central-identity-and-access-management`
+
+**Central Identity and Access Management:** Ek hi central account aur SSO se kai apps mein login; lekin CRM, Admin Portal, API Portal aur website ke access rules alag.
+
+**Kab use karein:** Jab company ke kai software ke liye alag-alag registration/password system hatakar ek central login banana ho, aur har app ke roles, approval, OTP/MFA, session aur API access rules alag rakhne hon.
+
+[Skill file kholein](../skills/central-identity-and-access-management/SKILL.md)
+
+[Architecture guide kholein](CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+
 ## `ci-cd-and-release-engineering`
 
 **CI/CD and Release Engineering:** Design and review least-privilege CI/CD, reproducible builds, artifact provenance, release gates, and rollback.

@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -39,6 +39,7 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 ## Use when
 
 - Building or reviewing login, registration, password reset, OTP, MFA/TOTP, passkeys, sessions, device trust, or account recovery.
+- Designing one identity provider or SSO flow for multiple applications; pair with [Central Identity and Access Management](../central-identity-and-access-management/SKILL.md) for the ecosystem-wide app/role/grant matrix.
 - Investigating account takeover, session fixation, privilege escalation, or authentication abuse.
 
 ## Workflow
