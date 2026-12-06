@@ -34,5 +34,8 @@ jobs:
       - name: Validate YAML frontmatter, Skill contracts, references, catalogue, routing, and credential patterns
         run: python3 scripts/validate_skills.py
 
+      - name: Check shared Skill boilerplate matches canonical text
+        run: python3 scripts/sync_skill_boilerplate.py --check
+
       - name: Run validator unit tests
         run: python3 -m unittest discover -s tests -v
