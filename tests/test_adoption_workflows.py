@@ -71,6 +71,15 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("## Authentication event evidence", auth)
         self.assertIn("A 302 redirect followed by a dashboard 200 is not proof", auth)
 
+    def test_central_identity_skill_and_architecture_guide_exist(self):
+        skill = ROOT / "skills/central-identity-and-access-management/SKILL.md"
+        guide = ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md"
+        self.assertTrue(skill.is_file())
+        self.assertTrue(guide.is_file())
+        skill_text = skill.read_text(encoding="utf-8")
+        self.assertIn("platform_admin", skill_text)
+        self.assertIn("machine identity", skill_text.lower())
+
     def test_evidence_ledger_states_and_catalogue_route(self):
         skill = (ROOT / "skills/incremental-verification-and-evidence-ledger/SKILL.md").read_text(encoding="utf-8")
         for state in ("PASS", "FAIL", "BLOCKED", "UNVERIFIED", "NOT APPLICABLE", "STALE", "INVALIDATED"):
@@ -80,10 +89,12 @@ class AdoptionWorkflowTests(unittest.TestCase):
             with self.subTest(delivery_state=delivery_state):
                 self.assertIn(delivery_state, skill)
         catalog = json.loads((ROOT / "CATALOG.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["skill_count"], 46)
+        self.assertEqual(catalog["skill_count"], 47)
         self.assertIn("incremental-verification-and-evidence-ledger", {item["name"] for item in catalog["skills"]})
+        self.assertIn("central-identity-and-access-management", {item["name"] for item in catalog["skills"]})
         rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
         self.assertIn("| incremental-verification-and-evidence-ledger |", rules)
+        self.assertIn("| central-identity-and-access-management |", rules)
 
 
 if __name__ == "__main__":

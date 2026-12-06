@@ -38,6 +38,14 @@ Open: [authentication-and-session-security/SKILL.md](../skills/authentication-an
 
 Open: [browser-testing-and-automation/SKILL.md](../skills/browser-testing-and-automation/SKILL.md)
 
+## `central-identity-and-access-management`
+
+**Central Identity and Access Management.** Design one central identity provider and SSO system across multiple apps while keeping each application's roles, approvals, grants, step-up authentication, sessions, and machine identities separate.
+
+Open: [central-identity-and-access-management/SKILL.md](../skills/central-identity-and-access-management/SKILL.md)
+
+Architecture guide: [Central Identity and Access Architecture](CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+
 ## `ci-cd-and-release-engineering`
 
 **CI/CD and Release Engineering.** Design and review least-privilege CI/CD, reproducible builds, artifact provenance, release gates, and rollback.
