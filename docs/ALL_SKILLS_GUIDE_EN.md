@@ -280,6 +280,12 @@ Open: [website-seo-and-local-search/SKILL.md](../skills/website-seo-and-local-se
 
 Open: [workflow-automation-and-process-design/SKILL.md](../skills/workflow-automation-and-process-design/SKILL.md)
 
+## `youtube-channel-operations`
+
+**YouTube Channel Operations.** Run an approval-aware YouTube workflow covering niche research, creator voice, hooks and scripts, title/thumbnail experiments, edit plans, Shorts repurposing, comment drafts, weekly calendars, publishing, and verified analytics.
+
+Open: [youtube-channel-operations/SKILL.md](../skills/youtube-channel-operations/SKILL.md)
+
 ## `youtube-content-and-trust-safety`
 
 **YouTube Content and Trust Safety.** Create and audit YouTube content with factual accuracy, privacy, copyright, and platform-policy awareness.
