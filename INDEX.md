@@ -1,7 +1,7 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.11.0 | **Context updated:** 2026-12-07  
-**Catalogue version:** 4.4.0 | **Skills listed:** 48  
+**AI Repository Context Version:** 1.12.0 | **Context updated:** 2026-12-07  
+**Catalogue version:** 4.5.1 | **Skills listed:** 48  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.5.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
@@ -138,6 +138,10 @@ General permission to suggest improvements is not blanket permission to commit f
 | `docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md` | Vendor-neutral central identity and per-application access architecture |
 | `docs/UPSTREAM_SKILLS_ADOPTION.md` | Ten-repository research, provenance, licensing review, and distilled practices |
 | `skills/image-document-photo-preparation/SKILL.md` | Identity-preserving restoration and authority-specific document-photo preparation |
+| `skills/youtube-channel-operations/SKILL.md` | Evidence-led YouTube channel strategy, public research, manual Studio workflows, analytics review, community and cross-client operation |
+| `skills/youtube-content-and-trust-safety/SKILL.md` | Claim sourcing, originality, copyright, viewer privacy, monetization and platform-policy review |
+| `docs/YOUTUBE_NO_API_OPERATING_MODEL.md` | No-API boundary, public research, owner-supplied Studio exports, and manual YouTube Studio workflows |
+| `docs/YOUTUBE_OPERATIONS_TEMPLATES.md` | Channel audit, content brief, SEO, thumbnail, publishing, analytics, comments, Shorts, live and automation templates |
 | `skills/youtube-channel-operations/SKILL.md` | Owner-approved YouTube channel planning, publishing operations, community workflows, and analytics |
 | `skills/memory-governance-and-source-control/SKILL.md` | Cross-repository extraction, deduplication, privacy review and controlled cleanup |
 
