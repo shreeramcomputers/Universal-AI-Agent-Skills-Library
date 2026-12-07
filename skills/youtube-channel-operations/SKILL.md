@@ -3,7 +3,7 @@ name: youtube-channel-operations
 description: Plan, coordinate, manage, publish, monitor, and improve YouTube channel operations through an evidence-based, approval-aware workflow. Use for end-to-end channel management, content calendars, publishing operations, community management, and channel performance reviews.
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # YouTube Channel Operations
@@ -233,6 +233,126 @@ Depending on the request, provide one or more of:
 - Operational status report with evidence and blockers.
 
 Identify sources, reporting periods, assumptions, owner decisions, approvals, and unresolved issues in each relevant deliverable.
+
+
+## Niche intelligence and viral-pattern research
+
+When the owner asks for growth research or a topic strategy:
+
+1. Define the niche, intended viewer, geography, language, content format, and research window.
+2. Identify relevant public videos and channels using authorized public sources or user-supplied links.
+3. Compare like-for-like videos. Record source URL, creator/channel, publication date, format, visible view count, and access date where available.
+4. Look for repeated audience problems, topic gaps, opening patterns, pacing, narrative structure, packaging choices, and comment questions.
+5. Separate observed facts from hypotheses. A high view count is not proof that a format caused success or will work for this channel.
+6. Produce a niche scan with representative examples, recurring patterns, underserved questions, risks, and testable content opportunities.
+
+Do not scrape private data, evade platform limits, copy scripts, reproduce another creator's distinctive expression, or download/reuse footage without rights. Learn from high-level structures and public signals; create original work in the channel's own voice. Treat "viral" as an uncertain outcome, never a deliverable or guarantee.
+
+## Creator voice profile
+
+Build and maintain an owner-approved voice profile from supplied or authorized channel examples. Capture:
+
+- Preferred language, dialect, vocabulary, and reading level.
+- Tone, personality, pacing, sentence length, and level of formality.
+- Typical greeting, transitions, explanations, examples, and calls to action.
+- Phrases and claims to use carefully, avoid, or never use.
+- Audience relationship, trust commitments, and brand terminology.
+
+Cite the sample videos or transcripts used and their date. Mark inferred traits as provisional until the owner approves them. Do not imitate another creator's voice; the target is the channel owner's own authentic style. Apply the profile to scripts, titles, descriptions, Shorts, and comment drafts.
+
+## Hook, script, and retention design
+
+For each video, prepare multiple original opening-hook options and evaluate them against:
+
+- Immediate relevance to the intended viewer.
+- A clear problem, question, outcome, or curiosity gap.
+- Truthfulness and whether the video actually pays off the promise.
+- Clarity in the first seconds and suitability for the format.
+- Natural fit with the creator voice.
+
+Select a hook based on audience fit and evidence, not a claim that a formula guarantees virality. Structure the script with a clear opening, context, ordered value points, examples or demonstrations, transitions, recap where useful, and a relevant call to action. Add an edit/retention map showing likely slow sections, repetition, missing context, and opportunities for visual explanation. Do not use misleading cliffhangers, fabricated urgency, or withheld safety-critical information.
+
+## Title and thumbnail experimentation
+
+Prepare several accurate title candidates and thumbnail concepts as a matched package. For each candidate, state the intended viewer, promise, visual hierarchy, key text (if any), and how the video fulfils the promise. Check mobile legibility, contrast, recognizability, factual accuracy, and consistency between title, thumbnail, and opening.
+
+Do not promise a CTR boost. CTR depends on audience, traffic source, impressions, topic, and other factors. Use channel-specific baseline data and a controlled test where a supported experiment feature is available. Record the hypothesis, variants, test period, success metric, and decision. If no experiment tool exists, label the comparison as a proposed manual test.
+
+## Video editing blueprint
+
+For every production-ready script, optionally create an editor handoff with:
+
+- Script line or time range.
+- A-roll / voice-over requirement.
+- B-roll, screen recording, graphics, captions, and on-screen text.
+- Cut, transition, pacing, and emphasis notes.
+- Music and sound-design intent, with rights/licensing status.
+- Factual proof or source that should appear on screen.
+- Accessibility requirements, including readable captions.
+- Asset owner/source, usage permission, and replacement fallback.
+
+Mark timecodes as estimates unless measured from an actual recording. Never invent existing footage or imply that an edit has been rendered. The output is an edit plan, not a finished video.
+
+## Long-form to Shorts repurposing
+
+Review an approved long-form video or transcript and identify candidate short clips. For each candidate, record source time range, standalone context, opening line, key payoff, proposed duration, caption/visual notes, and a reason it may work as a Short. Preserve meaning and avoid edits that reverse or distort the speaker's point.
+
+Check that the clip has a complete thought, understandable context, rights-cleared visuals/audio, and a suitable vertical reframing plan. Do not claim automatic extraction or export unless an available media tool actually performs it and the resulting file is verified. Generate a clip shortlist and editing instructions when no video-processing integration exists.
+
+## Weekly content calendar and repurposing cadence
+
+Offer a weekly calendar that coordinates long-form videos, Shorts, community posts, comment review, production tasks, and analytics review. The calendar must reflect owner capacity, content readiness, audience timezone, and platform constraints. A sample cadence is only a proposal until approved; never treat a promotional image or generic creator advice as evidence that a particular frequency is optimal.
+
+Each calendar item must link to its source idea or long-form asset, status, owner, due date, approval state, and intended outcome. Repurposed Shorts must link to the source video and must not be counted as independent original production without noting their origin.
+
+## Smart comment analysis and reply drafts
+
+When authorized comment data is available:
+
+1. Group comments by genuine questions, topic requests, feedback, praise, complaints, spam, abuse, and sensitive escalation.
+2. Identify repeated questions that could become future videos or community posts.
+3. Draft concise replies in the approved creator voice and preserve the comment's context.
+4. Flag uncertain factual questions for research rather than guessing.
+5. Redact or avoid repeating personal, financial, health, identity, or contact details.
+6. Queue public replies for owner approval unless a separate narrow automation policy has been explicitly approved.
+
+Never promise "auto-reply" unless the integration actually has permission and the owner has approved the automation rules. Never reply to every comment with generic engagement bait, expose private viewer data, or treat comments as verified facts.
+
+## Specialist capability map
+
+The workflow may be implemented as one orchestrator with specialist roles or as separate agents, depending on the actual platform and tools. These are capability boundaries, not a claim that eleven autonomous agents are already installed:
+
+1. **Channel Strategist** — positioning, audience, content pillars, goals.
+2. **Niche Researcher** — public niche scan, competitor pattern analysis, topic gaps.
+3. **Virality/Retention Analyst** — hook, structure, pacing, and retention hypotheses.
+4. **Creator Voice Steward** — owner-approved voice profile and consistency.
+5. **Script Producer** — briefs, scripts, examples, and calls to action.
+6. **Title & Thumbnail Packager** — matched packaging concepts and experiment design.
+7. **Video Editor Planner** — A-roll/B-roll, cuts, captions, pacing, and asset handoff.
+8. **Shorts Repurposing Planner** — candidate clip discovery and Shorts briefs.
+9. **Calendar & Publishing Coordinator** — weekly calendar, metadata, readiness, scheduling.
+10. **Community Manager** — comment classification, reply drafts, escalation.
+11. **Analytics & Experiment Lead** — reporting, hypotheses, experiments, and learning.
+
+The orchestrator assigns work, resolves dependencies, prevents duplicate or conflicting outputs, and returns one coherent owner-review package. Do not create multiple agents if one workflow or a reusable tool is sufficient. Do not claim parallel execution, persistent memory, scheduled jobs, auto-editing, or autonomous publishing unless verified in the active runtime.
+
+## Growth package deliverable
+
+When the request is for a complete growth or video package, include only the applicable items:
+
+- Niche scan and evidence-backed topic opportunities.
+- Creator voice profile or differences requiring owner approval.
+- Hook options and selected script structure.
+- Full script and retention/edit map.
+- Matched title and thumbnail concepts.
+- Description, chapters, tags, playlist and CTA suggestions.
+- Editing blueprint and asset/rights checklist.
+- Shorts candidate clips with source time ranges.
+- Weekly calendar and community post ideas.
+- Comment themes and reply drafts.
+- Analytics baseline, experiment hypothesis, success metric, and review date.
+
+State clearly which items are drafts, which are owner-approved, which require media tools, and which actions have actually been completed.
 
 ## Completion criteria
 
