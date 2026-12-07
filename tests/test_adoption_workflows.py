@@ -43,6 +43,16 @@ REQUIRED_SECTIONS = {
     "skills/android-extension-engineering/SKILL.md": [
         "Cross-artifact, endpoint and documentation integrity",
     ],
+    "skills/youtube-channel-operations/SKILL.md": [
+        "Niche intelligence and viral-pattern research",
+        "Creator voice profile",
+        "Hook, script, and retention design",
+        "Title and thumbnail experimentation",
+        "Video editing blueprint",
+        "Long-form to Shorts repurposing",
+        "Smart comment analysis and reply drafts",
+        "Specialist capability map",
+    ],
 }
 
 
@@ -96,6 +106,10 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("central-identity-and-access-management", {item["name"] for item in catalog["skills"]})
         self.assertIn("youtube-channel-operations", {item["name"] for item in catalog["skills"]})
         self.assertTrue((ROOT / "skills/youtube-channel-operations/SKILL.md").is_file())
+        yt_skill = (ROOT / "skills/youtube-channel-operations/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "1.1.0"', yt_skill)
+        self.assertIn("never a deliverable or guarantee", yt_skill)
+        self.assertIn("Do not claim automatic extraction or export", yt_skill)
         rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
         self.assertIn("| incremental-verification-and-evidence-ledger |", rules)
         self.assertIn("| central-identity-and-access-management |", rules)
