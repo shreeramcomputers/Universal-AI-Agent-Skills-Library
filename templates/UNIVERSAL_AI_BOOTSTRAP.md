@@ -5,7 +5,7 @@ Authorize repository access through the client's official settings first. Never 
 ```text
 Initialize the Universal AI Skill workflow using:
 Public Skills: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-Private SRC Memory: https://github.com/shreeramcomputers/SRC-Universal-AI-Memory
+Private owner-controlled Memory: use only the source separately configured and explicitly authorized in this AI client. Do not place its URL, repository name, or private path in this public template.
 
 AUTHORIZATION
 1. Verify actual connector access and repository permissions. Do not assume either source is accessible.
