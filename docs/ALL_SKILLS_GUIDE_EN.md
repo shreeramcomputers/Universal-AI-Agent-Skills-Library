@@ -288,6 +288,6 @@ Open: [youtube-channel-operations/SKILL.md](../skills/youtube-channel-operations
 
 ## `youtube-content-and-trust-safety`
 
-**YouTube Content and Trust Safety.** Create and audit YouTube content with factual accuracy, privacy, copyright, and platform-policy awareness.
+**YouTube Content and Trust Safety.** Fact-check claims, build a source ledger, review high-risk public-service and financial topics, protect privacy and likeness, clear asset rights, and verify title/thumbnail/script integrity before publication.
 
 Open: [youtube-content-and-trust-safety/SKILL.md](../skills/youtube-content-and-trust-safety/SKILL.md)
