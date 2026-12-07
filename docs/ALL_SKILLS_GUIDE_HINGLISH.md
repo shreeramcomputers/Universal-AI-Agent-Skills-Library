@@ -382,7 +382,9 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 ## `youtube-content-and-trust-safety`
 
-**YouTube Content and Trust Safety:** Create and audit YouTube content with factual accuracy, privacy, copyright, and platform-policy awareness.
+**YouTube Content and Trust Safety:** Har material claim ka source ledger, government/public-service aur financial topics ki extra fact-checking, privacy/consent, copyright, AI-generated media disclosure, title-thumbnail-script integrity aur pre-publish safety review.
+
+**Kab use karein:** Jab script, thumbnail, description, video ya comment ka fact-check, copyright/rights review, privacy check ya trust-safety approval karna ho. Channel planning, calendar, publishing aur analytics ke liye `youtube-channel-operations` use karein.
 
 **Kab use karein:** Jab aapko youtube content and trust safety se juda kaam karna ho. AI ko pehle upar di hui English `SKILL.md` aur shared rules padhne ko kahein. Phir apna goal, project, zaroori files aur expected result dein. AI se kahe ki assumptions alag rakhe, current facts verify kare aur test evidence bataye.
 
