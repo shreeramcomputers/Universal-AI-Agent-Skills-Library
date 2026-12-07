@@ -282,7 +282,7 @@ Open: [workflow-automation-and-process-design/SKILL.md](../skills/workflow-autom
 
 ## `youtube-channel-operations`
 
-**YouTube Channel Operations.** Plan, coordinate, manage, publish, monitor, and improve YouTube channel operations with owner approval, verified analytics, and privacy-aware workflows.
+**YouTube Channel Operations.** Run an approval-aware YouTube workflow covering niche research, creator voice, hooks and scripts, title/thumbnail experiments, edit plans, Shorts repurposing, comment drafts, weekly calendars, publishing, and verified analytics.
 
 Open: [youtube-channel-operations/SKILL.md](../skills/youtube-channel-operations/SKILL.md)
 
