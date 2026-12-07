@@ -374,9 +374,9 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 ## `youtube-channel-operations`
 
-**YouTube Channel Operations:** YouTube channel ki planning, content calendar, upload workflow, comments, analytics aur improvement ko approval aur verified data ke saath manage karna.
+**YouTube Channel Operations:** Niche research, viral patterns, apni creator voice, hooks/scripts, title-thumbnail ideas, editing plan, long video se Shorts ke clip ideas, comments, weekly calendar, publishing aur analytics ko approval ke saath manage karna.
 
-**Kab use karein:** Jab poore YouTube channel ka kaam plan ya manage karna ho—jaise weekly/monthly calendar, publishing checklist, community comments, performance report ya channel improvement. Script, facts aur copyright ki detailed checking ke liye `youtube-content-and-trust-safety` Skill bhi use karein.
+**Kab use karein:** Jab poore channel ki growth aur operations manage karne hon. AI public videos ke patterns study kare, lekin kisi creator ka script/footage copy na kare. Viral hona guarantee nahi hota. Shorts ke liye pehle clip suggestions aur edit instructions milenge; actual video export tabhi hoga jab media-editing tool available ho. Public upload aur comments ke replies owner approval se honge. Script, facts aur copyright ki detailed checking ke liye `youtube-content-and-trust-safety` Skill bhi use karein.
 
 [Skill file kholein](../skills/youtube-channel-operations/SKILL.md)
 
