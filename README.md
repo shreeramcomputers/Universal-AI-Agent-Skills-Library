@@ -26,6 +26,18 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
 - [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
 
+## Universal AI compatibility and Skill management
+
+The library now documents **UACS** (Universal AI Compatibility Standard) and **UASM** (Universal AI Skill Manager) for portable Skill discovery, task-matched loading, lifecycle management, client capability testing, updates, rollback, repair and graceful degradation.
+
+- [UACS/UASM Standard](docs/UACS_UASM_STANDARD.md)
+- [Security and Privacy](docs/UACS_SECURITY_AND_PRIVACY.md)
+- [Skill Lifecycle](docs/UACS_SKILL_LIFECYCLE.md)
+- [Client Compatibility Matrix](docs/UACS_CLIENT_COMPATIBILITY.md)
+- [Universal AI Bootstrap Prompt](templates/UNIVERSAL_AI_BOOTSTRAP.md)
+
+These are specifications and test procedures, not proof that every AI client supports native Skill installation, persistent memory or background synchronization. Verify each client independently.
+
 ## Quick start
 
 ### Browse before installing
