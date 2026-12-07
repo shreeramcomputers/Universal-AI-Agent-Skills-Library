@@ -372,6 +372,14 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/workflow-automation-and-process-design/SKILL.md)
 
+## `youtube-channel-operations`
+
+**YouTube Channel Operations:** YouTube channel ki planning, content calendar, upload workflow, comments, analytics aur improvement ko approval aur verified data ke saath manage karna.
+
+**Kab use karein:** Jab poore YouTube channel ka kaam plan ya manage karna ho—jaise weekly/monthly calendar, publishing checklist, community comments, performance report ya channel improvement. Script, facts aur copyright ki detailed checking ke liye `youtube-content-and-trust-safety` Skill bhi use karein.
+
+[Skill file kholein](../skills/youtube-channel-operations/SKILL.md)
+
 ## `youtube-content-and-trust-safety`
 
 **YouTube Content and Trust Safety:** Create and audit YouTube content with factual accuracy, privacy, copyright, and platform-policy awareness.
