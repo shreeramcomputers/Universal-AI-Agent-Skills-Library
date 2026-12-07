@@ -27,7 +27,7 @@ AI Repository Context Version: 1.9.0
 Catalogue version: 4.4.0
 Skill count: 48
 GLOBAL_RULES version: 5.0.0
-SKILL_RULES version: 5.3.0
+SKILL_RULES version: 5.4.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
 
