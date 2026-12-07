@@ -43,6 +43,16 @@ REQUIRED_SECTIONS = {
     "skills/android-extension-engineering/SKILL.md": [
         "Cross-artifact, endpoint and documentation integrity",
     ],
+    "skills/youtube-content-and-trust-safety/SKILL.md": [
+        "Claim and source ledger",
+        "High-risk and time-sensitive content",
+        "Originality, creator voice, and trend adaptation",
+        "Title, thumbnail, and retention integrity",
+        "Copyright, likeness, and asset clearance",
+        "Comments, viewer privacy, and community safety",
+        "Pre-publication trust and safety review",
+        "Handoff to channel operations",
+    ],
     "skills/youtube-channel-operations/SKILL.md": [
         "Niche intelligence and viral-pattern research",
         "Creator voice profile",
@@ -114,6 +124,10 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("| incremental-verification-and-evidence-ledger |", rules)
         self.assertIn("| central-identity-and-access-management |", rules)
         self.assertIn("| youtube-channel-operations |", rules)
+        safety_skill = (ROOT / "skills/youtube-content-and-trust-safety/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "3.1.0"', safety_skill)
+        self.assertIn("claim-level source ledger", safety_skill.lower())
+        self.assertIn("Channel operations must not bypass a blocked content-safety review.", safety_skill)
 
 
 if __name__ == "__main__":
