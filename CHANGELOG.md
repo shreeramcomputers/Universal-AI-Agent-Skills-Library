@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the vendor-neutral `youtube-channel-operations` Skill for end-to-end channel strategy, content calendars, publishing operations, community workflows, verified analytics, and owner-controlled actions. Added its routing, catalogue entry, bilingual discovery guides, and repository documentation.
+
 - Added a vendor-neutral Central Identity and Access Management Skill and architecture guide for one identity provider across multiple applications, with separate relying-party clients, app-level authorization, approval/grant workflows, explicit platform-wide administration, and human-versus-machine identity boundaries.
 - Researched ten active upstream Agent Skills repositories at pinned commits. Adopted only distilled, independently authored practices for skill evaluation, TDD, verification, security, research provenance, API design, UI performance, and release workflows; no third-party Skill text or code was copied.
 - Updated catalogue and routing to 47 Skills, refreshed the shared Skill boilerplate manifest, and clarified that private project context may only be used when explicitly authorized and never copied into the public library.
