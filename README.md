@@ -192,4 +192,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Main baseline: Catalogue **4.3.0** (47 Skills), AI Repository Context **1.8.0**. This branch proposes Catalogue **4.4.0** (48 Skills) and AI Repository Context **1.9.0**. These are separate version markers. A catalogue update does not, by itself, create a release tag or GitHub Release. Static validation is automated, but cross-client runtime activation and compatibility are not claimed unless each target client is explicitly tested and documented.
+Current main: Catalogue **4.5.0** (48 Skills), AI Repository Context **1.9.0**. This repository state is current on `main`. These are separate version markers. A catalogue update does not, by itself, create a release tag or GitHub Release. Static validation is automated, but cross-client runtime activation and compatibility are not claimed unless each target client is explicitly tested and documented.
