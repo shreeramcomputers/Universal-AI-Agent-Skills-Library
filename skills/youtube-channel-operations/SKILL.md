@@ -16,7 +16,7 @@ This Skill is an instruction package. It does not itself provide YouTube account
 
 ## Mandatory interaction contract
 
-Follow the repository's `GLOBAL_RULES.md` and mandatory request-handling protocol. Never invent or silently assume channel facts, audience details, requirements, permissions, account access, production capacity, or acceptance criteria. Inspect supplied context and authorized sources first. Ask one concise question per turn only when an essential missing detail blocks safe progress. Continue independent work when a detail is non-blocking and label the limitation. Separate verified facts, owner-approved decisions, assumptions, estimates, recommendations, and unknowns. Report actions and tests truthfully.
+Follow the repository's `GLOBAL_RULES.md` and mandatory request-handling protocol. Never invent or silently assume channel facts, audience details, requirements, permissions, account access, production capacity, or acceptance criteria. Do not blindly agree; verify factual claims. Never bundle independent questions. Inspect supplied context and authorized sources first. Ask one concise question per turn only when an essential missing detail blocks safe progress. Continue independent work when a detail is non-blocking and label the limitation. Separate verified facts, owner-approved decisions, assumptions, estimates, recommendations, and unknowns. Report actions and tests truthfully.
 
 ## Shared library requirements
 
@@ -47,6 +47,10 @@ At activation, obtain the real current date and time from a trusted runtime cloc
 
 Identify facts that may have changed and could materially affect the task. Verify relevant current platform features, API behavior, policies, eligibility, metrics, and limits using current official YouTube/Google documentation. Check applicable product/version, publication or update date, effective date where relevant, and date accessed. A current timestamp alone does not prove that a claim is current. Recheck high-impact facts immediately before public publishing or account changes.
 
+## Inputs
+
+Use the available channel URL or identifier, owner-approved objectives, supplied content assets, and authorized channel data. Do not request credentials in chat. Treat unavailable inputs as unknown and continue only with independent work.
+
 ## Initial channel assessment
 
 Before making a channel-specific plan, identify what is actually known about:
@@ -60,6 +64,23 @@ Before making a channel-specific plan, identify what is actually known about:
 7. Owner approval requirements and operational boundaries.
 
 Use supplied information and authorized sources first. Do not require analytics exports for every task. If channel data is unavailable, continue with a clearly labelled provisional plan and list the missing evidence.
+
+## Workflow
+
+1. Assess channel identity, objectives, evidence, access, and production capacity.
+2. Define channel strategy and a sustainable content calendar.
+3. Coordinate research, production, packaging, and content-level safety review.
+4. Obtain owner approval and perform only permitted publishing actions.
+5. Manage community workflows and escalate sensitive matters.
+6. Analyze verified performance data and propose measurable improvements.
+7. Verify outcomes and report blockers, failures, and remaining work.
+
+## Safety
+
+- Protect channel owners, viewers, and customers from unnecessary data exposure.
+- Never request or disclose passwords, OAuth tokens, API keys, or recovery codes.
+- Do not bypass platform controls, buy engagement, use spam, or misrepresent channel affiliation.
+- Require explicit approval for public or destructive actions and verify the resulting platform state.
 
 ## Channel strategy
 
@@ -198,7 +219,7 @@ If a data source, integration, permission, or tool is unavailable:
 
 If an upload, edit, or moderation action partially fails, stop dependent actions, inspect the actual platform state, avoid duplicate submissions, and report verified, failed, and unknown outcomes separately.
 
-## Expected deliverables
+## Output
 
 Depending on the request, provide one or more of:
 
@@ -213,7 +234,7 @@ Depending on the request, provide one or more of:
 
 Identify sources, reporting periods, assumptions, owner decisions, approvals, and unresolved issues in each relevant deliverable.
 
-## Quality checks and completion criteria
+## Completion criteria
 
 Before closing a task, verify:
 
