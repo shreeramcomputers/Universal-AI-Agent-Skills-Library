@@ -126,7 +126,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("| youtube-channel-operations |", rules)
         safety_skill = (ROOT / "skills/youtube-content-and-trust-safety/SKILL.md").read_text(encoding="utf-8")
         self.assertIn('version: "3.1.0"', safety_skill)
-        self.assertIn("claim-level source ledger", safety_skill.lower())
+        self.assertIn("claim and source ledger", safety_skill.lower())
         self.assertIn("Channel operations must not bypass a blocked content-safety review.", safety_skill)
 
 
