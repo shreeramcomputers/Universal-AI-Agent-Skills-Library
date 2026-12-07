@@ -1,7 +1,7 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.8.0 | **Context updated:** 2026-12-06  
-**Catalogue version:** 4.3.0 | **Skills listed:** 47  
+**AI Repository Context Version:** 1.9.0 | **Context updated:** 2026-12-07  
+**Catalogue version:** 4.4.0 | **Skills listed:** 48  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.3.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
@@ -23,9 +23,9 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.8.0
-Catalogue version: 4.3.0
-Skill count: 47
+AI Repository Context Version: 1.9.0
+Catalogue version: 4.4.0
+Skill count: 48
 GLOBAL_RULES version: 5.0.0
 SKILL_RULES version: 5.3.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
@@ -127,6 +127,7 @@ General permission to suggest improvements is not blanket permission to commit f
 | `docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md` | Vendor-neutral central identity and per-application access architecture |
 | `docs/UPSTREAM_SKILLS_ADOPTION.md` | Ten-repository research, provenance, licensing review, and distilled practices |
 | `skills/image-document-photo-preparation/SKILL.md` | Identity-preserving restoration and authority-specific document-photo preparation |
+| `skills/youtube-channel-operations/SKILL.md` | Owner-approved YouTube channel planning, publishing operations, community workflows, and analytics |
 | `skills/memory-governance-and-source-control/SKILL.md` | Cross-repository extraction, deduplication, privacy review and controlled cleanup |
 
 ## 8. Core principle
