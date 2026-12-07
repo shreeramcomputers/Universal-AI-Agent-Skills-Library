@@ -91,12 +91,15 @@ class AdoptionWorkflowTests(unittest.TestCase):
             with self.subTest(delivery_state=delivery_state):
                 self.assertIn(delivery_state, skill)
         catalog = json.loads((ROOT / "CATALOG.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["skill_count"], 47)
+        self.assertEqual(catalog["skill_count"], len(catalog["skills"]))
         self.assertIn("incremental-verification-and-evidence-ledger", {item["name"] for item in catalog["skills"]})
         self.assertIn("central-identity-and-access-management", {item["name"] for item in catalog["skills"]})
+        self.assertIn("youtube-channel-operations", {item["name"] for item in catalog["skills"]})
+        self.assertTrue((ROOT / "skills/youtube-channel-operations/SKILL.md").is_file())
         rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
         self.assertIn("| incremental-verification-and-evidence-ledger |", rules)
         self.assertIn("| central-identity-and-access-management |", rules)
+        self.assertIn("| youtube-channel-operations |", rules)
 
 
 if __name__ == "__main__":
