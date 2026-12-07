@@ -9,7 +9,7 @@ Principles: one canonical source; least privilege; task-scoped retrieval; explic
 
 ## Architecture
 1. **Universal Skill Engine:** discover from an authorized catalogue; select the smallest relevant set; read complete Skill files and required references; execute only supported/authorized actions; validate and report.
-2. **Universal Skill Manager:** install/import through supported routes; activate only where the client exposes that mechanism; compare source commit and hashes; update safely; preserve rollback; diagnose defects; propose new Skills after duplicate search.
+2. **Universal Skill Manager:** install/import through supported routes; activate/deactivate only where the client exposes that mechanism; compare source commit and hashes; update safely; preserve rollback; diagnose defects; uninstall only manager-owned files after an explicit preview and approval; propose new Skills after duplicate search.
 3. **Client adapters:** map the standard to each client's actual import paths, connectors, permissions and memory interfaces. Never assume capabilities are equal across products.
 4. **Private Memory adapter:** separate owner-controlled source. Each AI app requires its own explicit authorization and verified access. Load only task-relevant records. Never copy private data into public Skills.
 
@@ -40,7 +40,7 @@ Report each capability independently. Never infer compatibility from marketing c
 A catalogue description is a discovery cue, never a substitute for the full Skill.
 
 ## Lifecycle states
-Use separate states: DISCOVERED, SELECTED, READ, IMPORTED, INSTALLED, ACTIVE, VALIDATED, CLIENT_TESTED, UPDATE_AVAILABLE, REPAIR_PROPOSED, BLOCKED, UNAVAILABLE. READ does not mean INSTALLED, ACTIVE or CLIENT_TESTED.
+Use separate states: DISCOVERED, SELECTED, READ, IMPORTED, INSTALLED, ACTIVE, DEACTIVATED, VALIDATED, CLIENT_TESTED, UPDATE_AVAILABLE, UPDATE_FAILED, REPAIR_PROPOSED, UNINSTALL_REQUESTED, UNINSTALLED, UNINSTALL_FAILED, BLOCKED, UNAVAILABLE. READ does not mean INSTALLED, ACTIVE or CLIENT_TESTED. UNINSTALLED requires evidence that only manager-owned files were removed.
 
 ## Never-Abandon / Graceful-Degradation Policy
 If installation, update or a connector fails, try safe alternatives in order:
@@ -64,3 +64,23 @@ State client/build; source/ref/commit and versions; Skills read; lifecycle state
 
 ## Limitations
 UACS does not train models, grant permissions, guarantee identical behavior, guarantee installation, certify providers, or guarantee successful execution. Universal live private access requires each AI app to have its own supported, explicitly authorized access route. Do not claim native memory writes or background sync without direct evidence.
+
+
+## Current implementation boundary — repository evidence
+
+The public repository at main commit `f5afd0b102c459dc1f4bca02b2fd611f856838e0` provides reusable Skills, shared rules, a static validator, and a Python installer. The UACS/UASM documents and capability schema are a portable standard proposal; documentation is not itself a running manager.
+
+Verified existing tooling:
+
+- `scripts/install_skill.py` can install selected Skills or the catalogue; it provides dry-run, preserves an existing user-owned `AI_CONTEXT.md`, refuses conflicting overwrites unless explicitly forced, verifies backups, and attempts restoration after an interrupted/failed installation.
+- `scripts/validate_skills.py` validates Skill frontmatter, content contracts, local links, catalogue paths/count, routing, and generic credential patterns.
+- Existing installer tests cover dry-run, overwrite refusal, backups, symlinks, partial-failure recovery, and idempotent re-runs.
+
+Not yet implemented or verified as a complete UASM product:
+
+- A persistent installed-state registry and a manager API/CLI for activation, deactivation, update, rollback, repair, and uninstall.
+- Executable client-specific adapters for ChatGPT, Claude, Gemini, Microsoft Copilot, GitHub Copilot, Cursor, Codex, or generic clients.
+- Automated cross-client discovery, trigger activation, relative-reference loading, private-memory authorization, or provider-native memory read/write.
+- Background synchronization or a hosted UASM service.
+
+Therefore the current Engine A workflow can be followed manually using the portable standard, and Engine B has partial installer support. Do not describe UACS/UASM as fully implemented, universally compatible, deployed, or synchronized until the missing components have code and passing evidence.
