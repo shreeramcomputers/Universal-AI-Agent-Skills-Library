@@ -1,6 +1,6 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.10.0 | **Context updated:** 2026-12-07  
+**AI Repository Context Version:** 1.11.0 | **Context updated:** 2026-12-07  
 **Catalogue version:** 4.4.0 | **Skills listed:** 48  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.5.0
 
@@ -23,7 +23,7 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.10.0
+AI Repository Context Version: 1.11.0
 Catalogue version: 4.4.0
 Skill count: 48
 GLOBAL_RULES version: 5.0.0
@@ -34,6 +34,17 @@ Latest commit: resolve the live `main` HEAD and record the exact SHA actually in
 ## AI initialization guide
 
 For the one-time initialization prompt, memory capability boundary, connector setup and future synchronization procedure, read [Connect an AI Agent to This Repository](docs/AI_REPOSITORY_CONNECTION.md). This public guide is generic and must never contain completed personal context.
+
+## UACS + UASM — universal Skill compatibility and lifecycle
+
+- [UACS/UASM Standard](docs/UACS_UASM_STANDARD.md)
+- [Security and Privacy Requirements](docs/UACS_SECURITY_AND_PRIVACY.md)
+- [Skill Lifecycle](docs/UACS_SKILL_LIFECYCLE.md)
+- [AI Client Compatibility Matrix](docs/UACS_CLIENT_COMPATIBILITY.md)
+- [Universal AI Bootstrap Prompt](templates/UNIVERSAL_AI_BOOTSTRAP.md)
+- [Client Capability JSON Schema](schemas/client-capability.schema.json)
+
+UACS defines portable cross-client behavior; UASM manages Skill lifecycle. Client-specific capabilities remain UNVERIFIED until tested on the exact client build. Private Memory access is separately authorized per AI app. No automatic background synchronization is implied.
 
 ## 1. Repository purpose and boundaries
 
