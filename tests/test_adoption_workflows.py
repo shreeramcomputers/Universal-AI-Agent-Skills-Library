@@ -117,7 +117,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("youtube-channel-operations", {item["name"] for item in catalog["skills"]})
         self.assertTrue((ROOT / "skills/youtube-channel-operations/SKILL.md").is_file())
         yt_skill = (ROOT / "skills/youtube-channel-operations/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "1.1.0"', yt_skill)
+        self.assertIn('version: "1.3.0"', yt_skill)
         self.assertIn("never a deliverable or guarantee", yt_skill)
         self.assertIn("Do not claim automatic extraction or export", yt_skill)
         rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
@@ -125,7 +125,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("| central-identity-and-access-management |", rules)
         self.assertIn("| youtube-channel-operations |", rules)
         safety_skill = (ROOT / "skills/youtube-content-and-trust-safety/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.1.0"', safety_skill)
+        self.assertIn('version: "3.3.0"', safety_skill)
         self.assertIn("claim and source ledger", safety_skill.lower())
         self.assertIn("Channel operations must not bypass a blocked content-safety review.", safety_skill)
 

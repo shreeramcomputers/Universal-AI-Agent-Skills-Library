@@ -1,6 +1,6 @@
 {
   "library": "Universal AI Agent Skills Library",
-  "version": "4.4.0",
+  "version": "4.5.1",
   "created": "2026-11-25",
   "format": "Agent Skills specification; portable instruction folders",
   "audience": "individuals, developers, teams, agencies, and organizations",
@@ -332,14 +332,14 @@
       "name": "youtube-channel-operations",
       "title": "YouTube Channel Operations",
       "category": "content-and-media",
-      "description": "Manage YouTube channel strategy and operations: niche research, creator voice, hooks and scripts, title/thumbnail experiments, editing plans, Shorts repurposing, community workflows, publishing approvals, and analytics.",
+      "description": "Manage YouTube channel strategy and operations through evidence-led public research, owner-supplied Studio exports, manual YouTube Studio workflows, publishing approvals, analytics, Shorts, live streams, community workflows, and UACS/UASM client checks. No YouTube API or OAuth integration.",
       "path": "skills/youtube-channel-operations/SKILL.md"
     },
     {
       "name": "youtube-content-and-trust-safety",
       "title": "YouTube Content and Trust Safety",
       "category": "content-and-media",
-      "description": "Create and audit YouTube content with claim-level sourcing, originality, copyright, privacy, high-risk topic safeguards, and platform-policy awareness.",
+      "description": "Create and audit YouTube content with claim-level sourcing, originality, copyright, viewer privacy, children's audience and synthetic-media disclosure, monetization and platform-policy safeguards. No API or OAuth operations.",
       "path": "skills/youtube-content-and-trust-safety/SKILL.md"
     }
   ],

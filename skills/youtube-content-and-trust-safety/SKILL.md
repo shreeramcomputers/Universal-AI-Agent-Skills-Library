@@ -3,7 +3,7 @@ name: youtube-content-and-trust-safety
 description: Create and audit YouTube scripts, titles, descriptions, thumbnails, tags, and educational content with factual accuracy and platform-policy awareness.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -141,6 +141,21 @@ Before a content package is marked ready for owner approval, check:
 10. Unverified items are removed, qualified, or visibly flagged before approval.
 
 This review is a content-quality gate, not a legal certification or guarantee of platform compliance. The owner retains responsibility for final approval and publication.
+
+
+## Current YouTube policy and monetization checkpoints
+
+Before marking content ready, recheck the current official YouTube policies linked in [YouTube No-API Operating Model](../../docs/YOUTUBE_NO_API_OPERATING_MODEL.md). This guide is a reference index, not a legal certification.
+
+- **Inauthentic content and reused content:** YouTube renamed its repetitious-content monetization policy to inauthentic content in July 2025. Mass-produced, interchangeable or template-led material with little original viewer value can be ineligible for monetization. Reused-content review is separate from copyright enforcement; having permission or avoiding a Content ID claim does not by itself establish monetization eligibility.
+- **Children and audience designation:** Determine whether a video is made for kids from its actual content and the applicable current rules. Do not infer this from the channel name, a general family-friendly style, or the creator's intended audience alone. Explain that made-for-kids designation can disable features such as comments, cards/end screens, live chat and personalized ads; never change this setting without owner confirmation.
+- **Realistic altered or synthetic media:** Consider whether a current YouTube disclosure is required. A disclosure is not a waiver from Community Guidelines, impersonation or privacy rules. The owner must set the required disclosure in YouTube Studio and visually confirm the setting before publication.
+- **Tags and SEO:** YouTube's official Help guidance says tags generally play a minimal discovery role except for common misspellings. Do not promise ranking gains or stuff tags/hashtags into descriptions.
+- **Thumbnails:** Verify the account's eligibility, file constraints, applicable format and current Community Guidelines. A concept, generated image, rendered file and uploaded thumbnail are four distinct states.
+- **Spam, deception and engagement:** Do not use fake engagement, misleading metadata, repetitive comment replies, engagement bait or coordinated inorganic promotion. AI-generated content is not exempt from platform policies.
+- **Copyright and monetization are separate reviews:** A license or permission can address a rights question but does not automatically resolve reused-content, advertiser-suitability, disclosure or originality requirements.
+
+Record policy URL, publisher, date checked, applicable content, exact issue, approved wording and unresolved uncertainty. Recheck immediately before publication because platform policy and enforcement can change.
 
 ## Handoff to channel operations
 
