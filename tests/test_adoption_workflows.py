@@ -91,6 +91,23 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("## Authentication event evidence", auth)
         self.assertIn("A 302 redirect followed by a dashboard 200 is not proof", auth)
 
+    def test_php_single_renderer_migration_and_archive_scope_rules(self):
+        skill = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "3.3.0"', skill)
+        for phrase in (
+            "## Single-renderer and modular backend migrations",
+            "observable response contract",
+            "second renderer remains a concern",
+            "Never convert a state-changing POST into GET",
+            "## Source-archive identity and scope isolation",
+            "Compute the actual SHA-256",
+            "When the owner explicitly designates the current attachment as latest",
+            "A strict CRM-only patch must not modify shared authentication libraries",
+            "Mark live PHP-FPM",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+
     def test_central_identity_skill_and_architecture_guide_exist(self):
         skill = ROOT / "skills/central-identity-and-access-management/SKILL.md"
         guide = ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md"

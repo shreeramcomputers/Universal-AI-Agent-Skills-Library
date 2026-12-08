@@ -3,7 +3,7 @@ name: php-shared-hosting-engineering
 description: Build, audit, secure, and optimize PHP applications on shared or restricted hosting without assuming root access or a specific hosting provider.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -80,6 +80,34 @@ For restricted hosting, do not assume root access, Redis, Docker, daemons, shell
 - Record any hosting limitation that prevents the intended private/public separation.
 
 Do not claim private-file protection without direct-access tests.
+
+## Single-renderer and modular backend migrations
+
+Use this workflow only when the approved project requirements explicitly specify one HTML/PHP renderer or another constrained frontend entry point. A single renderer is a project constraint, not a universal PHP best practice.
+
+- Inventory every PHP route and classify it by observable response contract: HTML document/screen, JSON/API, file/download/stream, redirect/compatibility bridge, webhook, or internal include. Do not classify files by name alone.
+- Identify every HTML-producing path, including direct PHP URLs, error pages, print/slip views, login/OTP screens, and legacy tools. Inspect actual response branches and rewrite/access rules; a second renderer remains a concern if it can still be reached directly.
+- Draw the route and caller map before moving code. For each screen/action, record the old route, new internal view, API contract, request method, status code, headers, authorization, CSRF, audit event, data source, and download/print behavior.
+- Keep the one designated renderer focused on view routing and presentation. Put credential verification, authorization, OTP generation/verification, database access, business rules, payment/transaction mutations, file access and audit persistence in server-side backend modules.
+- Keep thin API entry points and explicit backend layers where justified: middleware/security, controllers/request orchestration, services/use cases, repositories/data access, validators, and helpers. Do not create empty layers, a generic framework, or duplicate services solely to match a directory diagram.
+- If the requirement explicitly says frontend CSS/JavaScript must be embedded in the renderer, preserve clear section boundaries and comments, avoid duplicate inline copies, and verify the final document has no external frontend asset dependency. Otherwise prefer maintainable versioned static assets; do not inline assets merely because a single HTML renderer was requested.
+- Preserve backend/API endpoints as JSON or deliberate file/download/stream responses; they are not additional HTML renderers. Keep direct backend access denied by default and expose only intentional entry points through a narrow allowlist.
+- Convert legacy pages only after mapping all callers. A read-only GET/HEAD compatibility route may redirect or internally rewrite to the designated renderer. Never convert a state-changing POST into GET, discard request bodies, or break file/print headers during a rewrite.
+- Remove an old renderer only after the replacement covers its complete UI and backend behavior, authorization, persistence, empty/error states, accessibility, print/download contracts, audit events and responsive layout. A visible replacement screen alone is not feature parity.
+- Test both the designated renderer and every old direct URL. Assert that only approved routes produce Admin HTML, that JSON APIs retain their content type/schema/status, and that downloads/prints retain their headers and authorization.
+
+## Source-archive identity and scope isolation
+
+When multiple archives, patches, reports or prompts are supplied for one project:
+
+1. Compute the actual SHA-256 for every source archive, verify ZIP integrity and count entries/regular files. Record the exact attachment/path inspected; filenames and user-facing labels are not identity.
+2. Compare observed fingerprints with fingerprints quoted in documents. If they disagree, preserve both facts and ask which source is authoritative only when owner intent is not established. When the owner explicitly designates the current attachment as latest, use that attachment as the current source snapshot while recording the stale or mismatching document metadata; do not silently rewrite the observed hash to match the document.
+3. Validate archive paths before extraction. Reject absolute paths, traversal segments, unsafe symlinks and unexpected executable/runtime material. Extract to an isolated temporary worktree; never edit the supplied archive in place.
+4. For multiple candidate application archives, compare path inventories and file hashes by feature/route. A whole-site archive and a separately supplied application ZIP may contain different revisions; do not infer precedence from modification time or filenames.
+5. Keep each workstream's allowed path boundary explicit. A strict CRM-only patch must not modify shared authentication libraries, Main login, Admin, QR services, server config or other applications merely because the same archive contains them.
+6. Separate owner-approved architecture work from a narrowly bounded bug-fix/deployment patch. Do not smuggle unrelated documentation, tests, refactors, or files into a minimal application deployment package when the task explicitly prohibits them.
+7. Treat current code and static archive evidence as source facts, not proof of live production state. Mark live PHP-FPM, database, session-store, mail delivery and document-root behavior UNVERIFIED until directly tested on the target.
+8. Preserve historical documentation or intentional central-authentication references when a task prohibits documentation edits or when those references correctly describe another system boundary.
 
 ## Optional file-backed state on restricted hosting
 
