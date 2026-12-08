@@ -102,6 +102,23 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("platform_admin", skill_text)
         self.assertIn("machine identity", skill_text.lower())
 
+    def test_php_single_renderer_migration_and_archive_scope_rules(self):
+        skill = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "3.3.0"', skill)
+        for phrase in (
+            "## Single-renderer and modular backend migrations",
+            "observable response contract",
+            "second renderer remains a concern",
+            "Never convert a state-changing POST into GET",
+            "## Source-archive identity and scope isolation",
+            "Compute the actual SHA-256",
+            "When the owner explicitly designates the current attachment as latest",
+            "A strict CRM-only patch must not modify shared authentication libraries",
+            "Mark live PHP-FPM",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+
     def test_privileged_relying_party_factor_is_distinct_from_central_mfa(self):
         auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
         guide = (ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md").read_text(encoding="utf-8")
