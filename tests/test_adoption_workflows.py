@@ -108,7 +108,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn('version: "3.8.0"', auth)
         for phrase in (
             "## Privileged relying-party factor requirements",
-            "only after that gate succeeds",
+            "Only after that gate succeeds",
             "central MFA is OFF or the central flow used TOTP",
             "purpose and audience",
             "one-time consumption",
