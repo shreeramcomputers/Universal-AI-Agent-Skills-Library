@@ -113,7 +113,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
             "purpose and audience",
             "one-time consumption",
             "wrong-purpose proof",
-            "profile re-verification separate",
+            "profile/contact re-verification separate",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, auth)
