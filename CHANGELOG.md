@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgraded `authentication-and-session-security` to v3.8.0 with privileged relying-party factor ownership and explicit application Email OTP rules. A privileged app may require its own Email OTP even when central MFA is OFF or used TOTP; central Email OTP is reusable only with purpose/audience, subject, method, session/browser, freshness and one-time proof binding. Updated the central identity architecture guide and regression checks for role-before-OTP ordering, proof reuse, duplicate-send prevention and profile re-verification separation.
+
 - Upgraded the existing `youtube-channel-operations` Skill to v1.3.0 and `youtube-content-and-trust-safety` to v3.3.0. The owner explicitly selected a strict **no-YouTube-API** approach: no Data API, Analytics API, Reporting API, API keys or OAuth integration. Work is based on public research, owner-supplied redacted Studio exports, and manual YouTube Studio workflows.
 - Added `docs/YOUTUBE_NO_API_OPERATING_MODEL.md` with the prohibited API boundary, allowed non-API work modes, public research evidence, manual channel audit/analytics/publishing, Studio-only procedures, privacy limits and UACS/UASM client evidence.
 - Added reusable YouTube operations templates for channel audits, strategy, metadata, thumbnails, manual publishing, Studio analytics exports, comments, Shorts, live streams and non-API UI assistance. Updated the two existing YouTube catalogue descriptions; Catalogue **4.5.1** remains at 48 Skills with no duplicate Skill.

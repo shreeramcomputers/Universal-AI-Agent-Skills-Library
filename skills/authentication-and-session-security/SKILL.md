@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.7.0"
+  version: "3.8.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -135,6 +135,19 @@ When a central identity provider and a relying application both require authenti
 - Re-check identity, account, grant/resource state and the session binding when issuing, resending and verifying the application challenge, and immediately before granting or refreshing the application session. Deny issuance and session creation for unresolved identities or pending, rejected, expired, revoked, suspended or disabled access.
 - Keep the application step-up proof bound to the subject, application/audience, purpose, factor type, session generation and one-time challenge state. Do not accept a central proof as a substitute for a separately required application factor, or an application OTP as proof that central MFA passed.
 - Test each central MFA mode alongside the application step-up policy. Include direct API/bootstrap/deep-link entry, stale or revoked grants, account disablement, resend and verify after access changes, and evidence that no application OTP is sent before the required access gates pass.
+
+## Privileged relying-party factor requirements
+
+A privileged relying application may require a factor that is independent of the user's central account MFA preference. Treat this as an explicit application policy, not as a reason to change or force the central account setting.
+
+- Define the relying-party factor, protected audience, purpose, eligible trusted roles, freshness window, enrollment/recovery authority, verifier, and session boundary before implementation.
+- Complete central identity/password authentication and the configured central MFA first. Then re-query the active account and trusted role/authorization state on the server. Only after that gate succeeds may the relying application issue its own OTP or step-up challenge; a denied or inactive account must not receive a privileged-application OTP.
+- A privileged application may require Email OTP even when central MFA is OFF or the central flow used TOTP. The application factor remains mandatory until its own proof passes; central TOTP is not Email OTP proof.
+- A central Email OTP may satisfy the relying-party Email OTP only when one verified proof explicitly binds the verified method, the relying-party purpose and audience, subject, authenticated session/browser context, issue/expiry or freshness, and one-time consumption. A generic `mfa_complete` flag or a Main/another-app OTP marker is insufficient.
+- Avoid sending two Email OTPs for one login only when the same fresh proof safely satisfies both factors under those bindings. Otherwise send one separate application Email OTP; do not weaken or silently skip the relying-party factor to reduce messages.
+- Keep profile/contact re-verification separate from a login OTP. Neither proof substitutes for the other unless a distinct, approved policy explicitly defines and binds both purposes.
+- Re-query account status, role, session and application authorization when issuing, resending and verifying the step-up challenge and immediately before creating the privileged application session. Fail closed on role removal, account disablement, expired/revoked access, replay, wrong purpose/audience, stale or wrong-session proof.
+- Test central MFA OFF, Email OTP and TOTP/fallback combinations; Admin/privileged role allow and deny; no OTP before role validation; correctly bound single-proof reuse; duplicate-send prevention; wrong-purpose proof; profile re-verification separation; expiry, replay and concurrent consumption.
 
 ## Session rotation during staged authentication
 

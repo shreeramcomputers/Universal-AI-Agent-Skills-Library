@@ -102,6 +102,31 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("platform_admin", skill_text)
         self.assertIn("machine identity", skill_text.lower())
 
+    def test_privileged_relying_party_factor_is_distinct_from_central_mfa(self):
+        auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
+        guide = (ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md").read_text(encoding="utf-8")
+        self.assertIn('version: "3.8.0"', auth)
+        for phrase in (
+            "## Privileged relying-party factor requirements",
+            "Only after that gate succeeds",
+            "central MFA is OFF or the central flow used TOTP",
+            "purpose and audience",
+            "one-time consumption",
+            "wrong-purpose proof",
+            "profile/contact re-verification separate",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, auth)
+        for phrase in (
+            "### Privileged relying-party factor policy",
+            "Central MFA is OFF",
+            "Central TOTP completed",
+            "Do not use a generic",
+            "Do not weaken either factor",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, guide)
+
     def test_evidence_ledger_states_and_catalogue_route(self):
         skill = (ROOT / "skills/incremental-verification-and-evidence-ledger/SKILL.md").read_text(encoding="utf-8")
         for state in ("PASS", "FAIL", "BLOCKED", "UNVERIFIED", "NOT APPLICABLE", "STALE", "INVALIDATED"):
