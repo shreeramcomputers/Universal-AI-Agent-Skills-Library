@@ -36,15 +36,26 @@ INTERACTION_RULES = {
     "CONTRACT-SEPARATE-FACTS": re.compile(r"\bseparate verified facts\b", re.I),
     "CONTRACT-TRUTHFUL-REPORTING": re.compile(r"\breport actions and tests truthfully\b|\bnever claim (?:a )?(?:test|action)", re.I),
 }
+def _section_heading(*labels: str) -> re.Pattern[str]:
+    """Match documented heading aliases, including numbered section headings."""
+    alternatives = "|".join(re.escape(label) for label in labels)
+    return re.compile(
+        rf"^#{{2,4}}\s+(?:\d+[A-Z]?(?:\.\d+)*\.?\s+)?(?:{alternatives})\s*$",
+        re.I | re.M,
+    )
+
+
+# These are heading-coverage hints, not behavioural or content-completeness tests.
+# Equivalent prose under an unrecognized heading may still cover the same requirement.
 STRUCTURE_CHECKS = {
-    "TRIGGER-POSITIVE": re.compile(r"^#{2,4}\s+(?:Use when|Trigger|When to use)\s*$", re.I | re.M),
-    "TRIGGER-NEGATIVE": re.compile(r"^#{2,4}\s+(?:Do not use when|When not to use|Out of scope|Scope boundaries)\s*$", re.I | re.M),
-    "INPUTS": re.compile(r"^#{2,4}\s+(?:Inputs|Prerequisites|Required inputs)\s*$", re.I | re.M),
-    "WORKFLOW": re.compile(r"^#{2,4}\s+(?:Workflow|Procedure|Process|Execution steps|Implementation steps)\s*$", re.I | re.M),
-    "FAILURE-HANDLING": re.compile(r"^#{2,4}\s+(?:Failure handling|Errors and recovery|Failure modes|Recovery)\s*$", re.I | re.M),
-    "SAFETY": re.compile(r"^#{2,4}\s+(?:Safety|Safety boundaries|Security rules|Guardrails|Rules)\s*$", re.I | re.M),
-    "OUTPUT": re.compile(r"^#{2,4}\s+(?:Output|Deliverables|Expected output)\s*$", re.I | re.M),
-    "ACCEPTANCE": re.compile(r"^#{2,4}\s+(?:Acceptance criteria|Completion criteria|Validation|Tests)\s*$", re.I | re.M),
+    "TRIGGER-POSITIVE": _section_heading("Use when", "When to use", "Trigger", "Trigger conditions"),
+    "TRIGGER-NEGATIVE": _section_heading("Do not use when", "When not to use", "Out of scope", "Scope boundaries"),
+    "INPUTS": _section_heading("Inputs", "Prerequisites", "Required inputs", "Required inputs and scope", "Required context", "Before changes", "Understand purpose and audience", "Authorization and scope", "Initial image inspection"),
+    "WORKFLOW": _section_heading("Workflow", "Procedure", "Process", "Execution steps", "Implementation steps", "Review sequence", "Core loop", "Discovery", "Preservation and change", "Change workflow", "Observability workflow", "Incident workflow", "Discovery and analysis", "Existing-project-first safeguards"),
+    "FAILURE-HANDLING": _section_heading("Failure handling", "Errors and recovery", "Failure modes", "Recovery", "Incident workflow", "Error handling", "Failure recovery"),
+    "SAFETY": _section_heading("Safety", "Safety boundaries", "Security rules", "Guardrails", "Rules", "Safety and rules", "Safety and privacy", "Non-negotiable controls", "Privacy controls", "Security and reliability rules", "Hard capability boundary", "Authorization and scope", "Privacy and data handling"),
+    "OUTPUT": _section_heading("Output", "Deliverables", "Expected output", "Completion report", "Architecture reconstruction output", "Deliverables and verification", "Output requirements", "Required output", "Reporting"),
+    "ACCEPTANCE": _section_heading("Acceptance criteria", "Completion criteria", "Validation", "Tests", "Quality assurance checklist", "Completion standard", "Validation scenarios", "Quality and test cases", "Test cases", "Minimum calculation and regression checks"),
 }
 
 
@@ -155,7 +166,7 @@ def validate_skill(skill_file: Path, root: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{relative} [{rule_id}]: required interaction behaviour is not evidenced in the Skill text")
     for rule_id, pattern in STRUCTURE_CHECKS.items():
         if not pattern.search(body):
-            warnings.append(f"{relative} [{rule_id}]: recommended structure not found")
+            warnings.append(f"{relative} [{rule_id}]: no recognized section heading found; advisory only, equivalent prose is not evaluated")
     if len(text.splitlines()) > 500:
         warnings.append(f"{relative} [SIZE]: SKILL.md exceeds 500 lines; move long detail to references where practical")
     for required in REQUIRED_SHARED:

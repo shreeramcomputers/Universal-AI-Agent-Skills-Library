@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_skills import parse_frontmatter, scan_text_for_secrets, validate_skill
+from validate_skills import STRUCTURE_CHECKS, parse_frontmatter, scan_text_for_secrets, validate_skill
 
 
 class FrontmatterTests(unittest.TestCase):
@@ -19,6 +19,26 @@ class FrontmatterTests(unittest.TestCase):
         self.assertEqual(values["metadata"]["version"], "1.0")
         self.assertEqual(values["allowed-tools"], "read search")
         self.assertIn("# Body", body)
+
+    def test_structure_heading_aliases_are_recognized(self):
+        body = """\
+## When to use
+## When not to use
+## 1. Initial image inspection
+## Review sequence
+## Incident workflow
+## Privacy controls
+## Completion report
+## 8. Quality assurance checklist
+"""
+        self.assertTrue(STRUCTURE_CHECKS["TRIGGER-POSITIVE"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["TRIGGER-NEGATIVE"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["INPUTS"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["WORKFLOW"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["FAILURE-HANDLING"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["SAFETY"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["OUTPUT"].search(body))
+        self.assertTrue(STRUCTURE_CHECKS["ACCEPTANCE"].search(body))
 
     def test_missing_closing_delimiter(self):
         with self.assertRaises(ValueError):
