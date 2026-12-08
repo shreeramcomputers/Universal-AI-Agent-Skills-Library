@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/schemas/client-capability.schema.json",
+  "title": "UACS Client Capability Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client", "tested_at", "capabilities", "evidence_status"],
+  "properties": {
+    "client": {"type": "string", "minLength": 1},
+    "version": {"type": ["string", "null"]},
+    "platform": {"type": ["string", "null"]},
+    "tested_at": {"type": "string", "format": "date-time"},
+    "source_commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill_discovery", "native_install", "relative_references", "shared_rules", "github_read", "github_write", "private_memory_read", "private_memory_write", "background_sync"],
+      "properties": {
+        "skill_discovery": {"$ref": "#/$defs/status"},
+        "native_install": {"$ref": "#/$defs/status"},
+        "relative_references": {"$ref": "#/$defs/status"},
+        "shared_rules": {"$ref": "#/$defs/status"},
+        "github_read": {"$ref": "#/$defs/status"},
+        "github_write": {"$ref": "#/$defs/status"},
+        "private_memory_read": {"$ref": "#/$defs/status"},
+        "private_memory_write": {"$ref": "#/$defs/status"},
+        "background_sync": {"$ref": "#/$defs/status"}
+      }
+    },
+    "evidence_status": {"enum": ["PASS", "FAIL", "NOT_RUN", "UNVERIFIED", "BLOCKED"]},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {"status": {"enum": ["PASS", "FAIL", "NOT_RUN", "UNVERIFIED", "BLOCKED", "NOT_SUPPORTED"]}}
+}

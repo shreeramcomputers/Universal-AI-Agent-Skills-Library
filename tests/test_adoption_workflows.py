@@ -43,6 +43,26 @@ REQUIRED_SECTIONS = {
     "skills/android-extension-engineering/SKILL.md": [
         "Cross-artifact, endpoint and documentation integrity",
     ],
+    "skills/youtube-content-and-trust-safety/SKILL.md": [
+        "Claim and source ledger",
+        "High-risk and time-sensitive content",
+        "Originality, creator voice, and trend adaptation",
+        "Title, thumbnail, and retention integrity",
+        "Copyright, likeness, and asset clearance",
+        "Comments, viewer privacy, and community safety",
+        "Pre-publication trust and safety review",
+        "Handoff to channel operations",
+    ],
+    "skills/youtube-channel-operations/SKILL.md": [
+        "Niche intelligence and viral-pattern research",
+        "Creator voice profile",
+        "Hook, script, and retention design",
+        "Title and thumbnail experimentation",
+        "Video editing blueprint",
+        "Long-form to Shorts repurposing",
+        "Smart comment analysis and reply drafts",
+        "Specialist capability map",
+    ],
 }
 
 
@@ -71,6 +91,17 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("## Authentication event evidence", auth)
         self.assertIn("A 302 redirect followed by a dashboard 200 is not proof", auth)
 
+    def test_central_identity_skill_and_architecture_guide_exist(self):
+        skill = ROOT / "skills/central-identity-and-access-management/SKILL.md"
+        guide = ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md"
+        self.assertTrue(skill.is_file())
+        self.assertTrue(guide.is_file())
+        for guide_path in ("docs/ALL_SKILLS_GUIDE_EN.md", "docs/ALL_SKILLS_GUIDE_HINGLISH.md"):
+            self.assertIn("central-identity-and-access-management", (ROOT / guide_path).read_text(encoding="utf-8"))
+        skill_text = skill.read_text(encoding="utf-8")
+        self.assertIn("platform_admin", skill_text)
+        self.assertIn("machine identity", skill_text.lower())
+
     def test_evidence_ledger_states_and_catalogue_route(self):
         skill = (ROOT / "skills/incremental-verification-and-evidence-ledger/SKILL.md").read_text(encoding="utf-8")
         for state in ("PASS", "FAIL", "BLOCKED", "UNVERIFIED", "NOT APPLICABLE", "STALE", "INVALIDATED"):
@@ -80,10 +111,23 @@ class AdoptionWorkflowTests(unittest.TestCase):
             with self.subTest(delivery_state=delivery_state):
                 self.assertIn(delivery_state, skill)
         catalog = json.loads((ROOT / "CATALOG.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["skill_count"], 46)
+        self.assertEqual(catalog["skill_count"], len(catalog["skills"]))
         self.assertIn("incremental-verification-and-evidence-ledger", {item["name"] for item in catalog["skills"]})
+        self.assertIn("central-identity-and-access-management", {item["name"] for item in catalog["skills"]})
+        self.assertIn("youtube-channel-operations", {item["name"] for item in catalog["skills"]})
+        self.assertTrue((ROOT / "skills/youtube-channel-operations/SKILL.md").is_file())
+        yt_skill = (ROOT / "skills/youtube-channel-operations/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "1.1.0"', yt_skill)
+        self.assertIn("never a deliverable or guarantee", yt_skill)
+        self.assertIn("Do not claim automatic extraction or export", yt_skill)
         rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
         self.assertIn("| incremental-verification-and-evidence-ledger |", rules)
+        self.assertIn("| central-identity-and-access-management |", rules)
+        self.assertIn("| youtube-channel-operations |", rules)
+        safety_skill = (ROOT / "skills/youtube-content-and-trust-safety/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "3.1.0"', safety_skill)
+        self.assertIn("claim and source ledger", safety_skill.lower())
+        self.assertIn("Channel operations must not bypass a blocked content-safety review.", safety_skill)
 
 
 if __name__ == "__main__":

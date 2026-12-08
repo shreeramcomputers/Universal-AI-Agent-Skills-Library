@@ -50,6 +50,16 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/browser-testing-and-automation/SKILL.md)
 
+## `central-identity-and-access-management`
+
+**Central Identity and Access Management:** Ek hi central account aur SSO se kai apps mein login; lekin CRM, Admin Portal, API Portal aur website ke access rules alag.
+
+**Kab use karein:** Jab company ke kai software ke liye alag-alag registration/password system hatakar ek central login banana ho, aur har app ke roles, approval, OTP/MFA, session aur API access rules alag rakhne hon.
+
+[Skill file kholein](../skills/central-identity-and-access-management/SKILL.md)
+
+[Architecture guide kholein](CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+
 ## `ci-cd-and-release-engineering`
 
 **CI/CD and Release Engineering:** Design and review least-privilege CI/CD, reproducible builds, artifact provenance, release gates, and rollback.
@@ -362,9 +372,19 @@ Is guide mein catalogue ki har Skill ka seedha matlab aur use case diya gaya hai
 
 [Skill file kholein](../skills/workflow-automation-and-process-design/SKILL.md)
 
+## `youtube-channel-operations`
+
+**YouTube Channel Operations:** Niche research, viral patterns, apni creator voice, hooks/scripts, title-thumbnail ideas, editing plan, long video se Shorts ke clip ideas, comments, weekly calendar, publishing aur analytics ko approval ke saath manage karna.
+
+**Kab use karein:** Jab poore channel ki growth aur operations manage karne hon. AI public videos ke patterns study kare, lekin kisi creator ka script/footage copy na kare. Viral hona guarantee nahi hota. Shorts ke liye pehle clip suggestions aur edit instructions milenge; actual video export tabhi hoga jab media-editing tool available ho. Public upload aur comments ke replies owner approval se honge. Script, facts aur copyright ki detailed checking ke liye `youtube-content-and-trust-safety` Skill bhi use karein.
+
+[Skill file kholein](../skills/youtube-channel-operations/SKILL.md)
+
 ## `youtube-content-and-trust-safety`
 
-**YouTube Content and Trust Safety:** Create and audit YouTube content with factual accuracy, privacy, copyright, and platform-policy awareness.
+**YouTube Content and Trust Safety:** Har material claim ka source ledger, government/public-service aur financial topics ki extra fact-checking, privacy/consent, copyright, AI-generated media disclosure, title-thumbnail-script integrity aur pre-publish safety review.
+
+**Kab use karein:** Jab script, thumbnail, description, video ya comment ka fact-check, copyright/rights review, privacy check ya trust-safety approval karna ho. Channel planning, calendar, publishing aur analytics ke liye `youtube-channel-operations` use karein.
 
 **Kab use karein:** Jab aapko youtube content and trust safety se juda kaam karna ho. AI ko pehle upar di hui English `SKILL.md` aur shared rules padhne ko kahein. Phir apna goal, project, zaroori files aur expected result dein. AI se kahe ki assumptions alag rakhe, current facts verify kare aur test evidence bataye.
 

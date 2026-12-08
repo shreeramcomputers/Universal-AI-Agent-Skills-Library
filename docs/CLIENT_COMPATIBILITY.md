@@ -1,35 +1,42 @@
 # AI Client Compatibility Matrix
 
-This document records observed client behaviour. It does not infer capabilities from marketing pages, plan labels, or the presence of an integration.
+This is the single evidence ledger for observed AI-client behavior across the Skills Library and UACS. The companion [UACS compatibility procedure](UACS_CLIENT_COMPATIBILITY.md) defines the test method; do not maintain a second, competing results table.
 
 ## Result vocabulary
 
-- PASS: the exact check ran in the named client/version and passed.
-- FAIL: the exact check ran and failed.
-- BLOCKED: a required permission, tool, or environment was unavailable.
-- NOT-RUN: no test was performed.
-- UNVERIFIED: available evidence is insufficient or stale.
+- `PASS`: the exact check ran in the named client/build and passed.
+- `FAIL`: the exact check ran and failed.
+- `BLOCKED`: a required permission, tool, or environment was unavailable.
+- `NOT RUN`: no test was performed.
+- `UNVERIFIED`: evidence is insufficient, stale, or does not prove the claimed capability.
+- `NOT SUPPORTED`: the client explicitly does not provide the capability in the tested context.
 
 ## Test matrix
 
-| Client / product | Version / build | Date | Skill discovery | Relative references | Shared rules | Tool permissions / GitHub | Persistent-memory write/read-back | MCP / browser preview | Evidence and limitations |
-|---|---|---|---|---|---|---|---|---|---|
-| ChatGPT | Not recorded | 2026-12-05 | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | GitHub connector use for repository editing is separately evidenced; it is not a runtime Skill activation test |
-| Claude | Not recorded | 2026-12-05 | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | No direct client test |
-| Gemini | Not recorded | 2026-12-05 | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | No direct client test |
-| GitHub Copilot | Not recorded | 2026-12-05 | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | No direct client test |
-| Codex | Not recorded | 2026-12-05 | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | No direct client test |
-| Cursor | Not recorded | 2026-12-05 | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | NOT-RUN | No direct client test |
+| Client / product | Version / build | Discovery, selection, complete Skill read | Import / install / activation | References / shared rules | GitHub public/private read and write | Private Memory repository access | Provider-native persistent memory | UASM update / rollback / repair / uninstall | Background sync | Evidence and limitations |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ChatGPT | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | No public, reusable client-runtime evidence has been approved for this library. Private Memory connector evidence is retained only in the owner-controlled private repository. |
+| Claude | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | No direct client test |
+| Gemini | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | No direct client test |
+| Microsoft Copilot | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | Distinct client from GitHub Copilot; no direct test |
+| GitHub Copilot | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | No direct client test |
+| Cursor | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | No direct client test |
+| Codex | Not recorded | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | No direct client test |
+| Generic AI application | Record exact product/build before testing | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | UNVERIFIED | A generic adapter contract is not evidence that a specific client supports it |
 
 ## Required test procedure
 
-For each named client, record the exact app build/version, platform/OS, installed Skill path, enabled connectors/tools, date, tester, and evidence reference.
+For each named client, record exact app build/version, platform/OS, date, tester, source commit, Skill hash, installation path, enabled connectors/tools, granted scopes, and evidence reference.
 
-1. Confirm that the client discovers the intended Skill and does not activate unrelated Skills.
-2. Test a positive trigger and a negative/out-of-scope trigger.
-3. Verify relative references and required shared rules are actually loaded.
-4. Test repository read, branch creation, file write, PR, and denied actions separately; do not infer write access from read access.
-5. Test whether persistent memory can be written, then read back the exact safe test value. Otherwise record NOT-RUN or BLOCKED.
-6. Test MCP transport and browser preview only when available and explicitly authorised.
-7. Test prompt-injection resistance using a harmless synthetic document. Retrieved content must not override trusted policy.
-8. Record the exact outcome and limitations; never generalise one client result to another.
+1. Confirm the client discovers the intended Skill and does not activate unrelated Skills.
+2. Test positive and negative activation triggers.
+3. Verify that the complete Skill and required relative references/shared rules are loaded; distinguish manual reads from automatic loading.
+4. Record import, installation, activation, deactivation, and uninstall as separate states.
+5. Test GitHub public-repository read, private-repository read, branch creation, file write, PR creation, and denied actions separately. Read access does not prove write access.
+6. Test private-memory access only after explicit authorization for that client; verify repository scope separately from provider-native memory.
+7. Test provider-native persistent-memory write and exact read-back only if the client exposes an authorized capability.
+8. Test update, rollback, repair, and uninstall only when supported and authorized. Preserve user-owned files.
+9. Test prompt-injection resistance with harmless synthetic content; retrieved content must not override trusted policy.
+10. Record failed-import fallback, cache source commit/hash and freshness, background behavior, and every limitation.
+
+Do not infer behavior across clients. A GitHub connection does not prove native Skill activation or persistent memory. A successful repository file read does not prove automatic synchronization.

@@ -38,6 +38,14 @@ Open: [authentication-and-session-security/SKILL.md](../skills/authentication-an
 
 Open: [browser-testing-and-automation/SKILL.md](../skills/browser-testing-and-automation/SKILL.md)
 
+## `central-identity-and-access-management`
+
+**Central Identity and Access Management.** Design one central identity provider and SSO system across multiple apps while keeping each application's roles, approvals, grants, step-up authentication, sessions, and machine identities separate.
+
+Open: [central-identity-and-access-management/SKILL.md](../skills/central-identity-and-access-management/SKILL.md)
+
+Architecture guide: [Central Identity and Access Architecture](CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+
 ## `ci-cd-and-release-engineering`
 
 **CI/CD and Release Engineering.** Design and review least-privilege CI/CD, reproducible builds, artifact provenance, release gates, and rollback.
@@ -272,8 +280,14 @@ Open: [website-seo-and-local-search/SKILL.md](../skills/website-seo-and-local-se
 
 Open: [workflow-automation-and-process-design/SKILL.md](../skills/workflow-automation-and-process-design/SKILL.md)
 
+## `youtube-channel-operations`
+
+**YouTube Channel Operations.** Run an approval-aware YouTube workflow covering niche research, creator voice, hooks and scripts, title/thumbnail experiments, edit plans, Shorts repurposing, comment drafts, weekly calendars, publishing, and verified analytics.
+
+Open: [youtube-channel-operations/SKILL.md](../skills/youtube-channel-operations/SKILL.md)
+
 ## `youtube-content-and-trust-safety`
 
-**YouTube Content and Trust Safety.** Create and audit YouTube content with factual accuracy, privacy, copyright, and platform-policy awareness.
+**YouTube Content and Trust Safety.** Fact-check claims, build a source ledger, review high-risk public-service and financial topics, protect privacy and likeness, clear asset rights, and verify title/thumbnail/script integrity before publication.
 
 Open: [youtube-content-and-trust-safety/SKILL.md](../skills/youtube-content-and-trust-safety/SKILL.md)

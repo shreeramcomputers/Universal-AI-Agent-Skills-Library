@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Upgraded `youtube-content-and-trust-safety` to v3.1.0 with a claim-level source ledger, high-risk public-service/financial/cybersecurity review, originality and creator-voice boundaries, title-thumbnail-retention integrity, rights clearance, comment privacy safeguards, and a pre-publication trust gate. Clarified its handoff boundary with `youtube-channel-operations` and updated catalogue, bilingual guide, and regression tests.
+
+- Added the vendor-neutral `youtube-channel-operations` Skill and upgraded it to v1.1.0 with niche/viral-pattern research, creator voice profiling, hook and retention design, title-thumbnail experimentation, editor handoff blueprints, Shorts repurposing, smart comment analysis, weekly calendar coordination, and an 11-role specialist capability map. Added approval, copyright, privacy, anti-spam, and no-virality-guarantee safeguards; updated catalogue, bilingual guides, and regression tests.
+
+- Added a vendor-neutral Central Identity and Access Management Skill and architecture guide for one identity provider across multiple applications, with separate relying-party clients, app-level authorization, approval/grant workflows, explicit platform-wide administration, and human-versus-machine identity boundaries.
+- Researched ten active upstream Agent Skills repositories at pinned commits. Adopted only distilled, independently authored practices for skill evaluation, TDD, verification, security, research provenance, API design, UI performance, and release workflows; no third-party Skill text or code was copied.
+- Updated catalogue and routing to 47 Skills, refreshed the shared Skill boilerplate manifest, and clarified that private project context may only be used when explicitly authorized and never copied into the public library.
+
 - Aligned the README and roadmap with the verified `main` state: Catalogue 4.2.4, 46 Skills, and AI Repository Context 1.7.0. Clarified that context, catalogue, and release-tag versions are separate.
 - Kept AI-client compatibility results as NOT-RUN unless exact client/version runtime evidence is recorded; GitHub connector access is not a Skill activation test.
 

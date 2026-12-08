@@ -3,12 +3,12 @@
 **A practical, open collection of portable Agent Skills for real work.**
 
 [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-blue)](https://agentskills.io/)
-[![Skills](https://img.shields.io/badge/skills-46-brightgreen)](skills/)
+[![Skills](https://img.shields.io/badge/skills-48-brightgreen)](skills/)
 [![Validation](https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library/actions/workflows/validate-skills.yml)
 [![MIT code](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![CC BY 4.0 content](https://img.shields.io/badge/skill%20content-CC%20BY%204.0-blue)](LICENSE-CONTENT.md)
 
-A vendor-neutral library of **46 reusable AI agent skills** for individuals, developers, teams, agencies, and organizations. It covers software engineering, web development, security, data, finance, product discovery, research, operations, and content workflows.
+A vendor-neutral library of **48 reusable AI agent skills** for individuals, developers, teams, agencies, and organizations. It covers software engineering, web development, security, data, finance, product discovery, research, operations, and content workflows.
 
 The library uses the open [Agent Skills format](https://agentskills.io/): each skill is a folder containing a `SKILL.md` with YAML frontmatter and clear task instructions. Skills are modular; use only the ones relevant to the job.
 
@@ -16,13 +16,27 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 
 - [English user guide](docs/USER_GUIDE_EN.md)
 - [Hinglish user guide](docs/USER_GUIDE_HINGLISH.md)
-- [English guide for all 46 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
-- [Hinglish guide for all 46 Skills](docs/ALL_SKILLS_GUIDE_HINGLISH.md)
+- [English guide for all 48 Skills](docs/ALL_SKILLS_GUIDE_EN.md)
+- [Hinglish guide for all 48 Skills](docs/ALL_SKILLS_GUIDE_HINGLISH.md)
 - [Connect an AI agent directly to this GitHub repository](docs/AI_REPOSITORY_CONNECTION.md)
 - [One-time persistent-memory setup prompt](docs/AI_CUSTOM_INSTRUCTION.md)
 - [Personal Assistant context export, review and import](docs/PERSONAL_ASSISTANT_DATA_WORKFLOW.md)
 - [Website/software legal and project page standard](docs/WEBSITE_PROJECT_PAGE_STANDARD.md)
 - [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
+- [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+- [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
+
+## Universal AI compatibility and Skill management
+
+The library now documents **UACS** (Universal AI Compatibility Standard) and **UASM** (Universal AI Skill Manager) for portable Skill discovery, task-matched loading, lifecycle management, client capability testing, updates, rollback, repair and graceful degradation.
+
+- [UACS/UASM Standard](docs/UACS_UASM_STANDARD.md)
+- [Security and Privacy](docs/UACS_SECURITY_AND_PRIVACY.md)
+- [Skill Lifecycle](docs/UACS_SKILL_LIFECYCLE.md)
+- [Client Compatibility Matrix](docs/UACS_CLIENT_COMPATIBILITY.md)
+- [Universal AI Bootstrap Prompt](templates/UNIVERSAL_AI_BOOTSTRAP.md)
+
+These are specifications and test procedures, not proof that every AI client supports native Skill installation, persistent memory or background synchronization. Verify each client independently.
 
 ## Quick start
 
@@ -63,7 +77,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 
 ## What is included
 
-- **46 skills** with focused triggers, workflows, guardrails, and expected outputs.
+- **48 skills** with focused triggers, workflows, guardrails, and expected outputs.
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
@@ -81,6 +95,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 | `android-platform-policy-compliance` | Android API, permissions, privacy, and distribution review |
 | `authentication-and-session-security` | Authentication, MFA, OTP, session, and authorization security |
 | `browser-testing-and-automation` | Reliable browser automation and end-to-end testing |
+| `central-identity-and-access-management` | One central identity provider with per-application SSO, roles, grants, and policy enforcement |
 | `ci-cd-and-release-engineering` | CI pipelines, release artifacts, permissions, deployment, and rollback |
 | `client-website-delivery` | Multi-client website delivery and handover |
 | `cloud-architecture-and-cost-optimization` | Cloud architecture, reliability, cost, and exit planning |
@@ -118,6 +133,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 | `upi-payment-integrity` | UPI intent/QR integrity and server-side payment verification |
 | `website-seo-and-local-search` | Technical SEO, local search, structured data, and evidence-based listings |
 | `workflow-automation-and-process-design` | Safe, observable, approval-aware workflow automation |
+| `youtube-channel-operations` | End-to-end YouTube channel planning, publishing, community, and analytics operations |
 | `youtube-content-and-trust-safety` | Accurate YouTube content and platform/trust review |
 
 The complete machine-readable catalogue is [CATALOG.json](CATALOG.json). The routing rules are in [SKILL_RULES.md](SKILL_RULES.md).
@@ -188,4 +204,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Catalogue **4.2.4** (46 Skills) is current on `main`; AI Repository Context is **1.7.0**. These are separate version markers. A catalogue update does not, by itself, create a release tag or GitHub Release. Static validation is automated, but cross-client runtime activation and compatibility are not claimed unless each target client is explicitly tested and documented.
+Verified `main` baseline at branch creation: AI Repository Context **1.10.0**, Catalogue **4.4.0** (48 Skills), GLOBAL_RULES **5.0.0**, SKILL_RULES **5.5.0**. This feature branch proposes AI Repository Context **1.11.0** for the UACS/UASM universal compatibility standard, lifecycle requirements, security/privacy boundaries, client capability schema and validation tests. Catalogue **4.4.0** and its 48 Skills remain unchanged. These version markers are separate from release tags and GitHub Releases. Native installation, automatic activation, provider memory and background sync are not claimed without exact client tests.
