@@ -37,6 +37,8 @@
 - Updated the Personal Assistant Context Steward with an explicit, privacy-safe end-of-task context gap check.
 - Consolidated the overlapping `scoped-memory-governance` guidance into `memory-governance-and-source-control`; use `personal-assistant-context-steward` for user-owned context export and review.
 
+- Upgraded `authentication-and-session-security` to v3.7.0 with explicit central-versus-relying-party factor ownership, prohibition of duplicate local TOTP enrollment when TOTP is owned by the identity provider, and a fail-closed sequence that validates identity and application access before issuing an application-specific OTP. Added regression-oriented checks for grant changes, direct entry paths and revalidation before session creation.
+
 ## 4.0.0 — 2026-11-25
 
 - Made a strict no-assumption, evidence-first, one-question-per-turn clarification protocol mandatory across all 45 Skills.
