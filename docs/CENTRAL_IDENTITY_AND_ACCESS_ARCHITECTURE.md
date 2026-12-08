@@ -94,6 +94,23 @@ An `api_operator` is a human who may administer selected API clients. A machine 
 - Define central logout, relying-party logout, back-channel revocation, password reset, account disablement, role removal and grant revocation. State the maximum acceptable propagation delay and test it.
 - Keep app-specific step-up factors separate. Central login success does not automatically satisfy a CRM OTP or privileged admin MFA requirement.
 
+### Privileged relying-party factor policy
+
+A central identity provider controls the central account's authentication factors. A relying application may still require a distinct step-up factor for a privileged audience or action. Keep the two policies separate.
+
+| Central authentication result | Privileged application policy requiring Email OTP |
+|---|---|
+| Central MFA is OFF | The application Email OTP is still required after active-account and trusted privileged-role checks. |
+| Central Email OTP completed | Reuse the same challenge only when its proof explicitly binds the privileged application's purpose/audience, Email method, subject, session/browser context, freshness and one-time consumption. Otherwise issue one application Email OTP. |
+| Central TOTP completed | TOTP does not satisfy a required Email OTP. Complete the application's Email OTP after its role/access gate. |
+| Central authentication or role gate failed | Do not issue the privileged application's OTP and do not create an application session. |
+
+- Evaluate the central account factor first, then re-query active account and trusted privileged role/authorization state on the server, then issue the relying-party challenge.
+- Do not use a generic `mfa_complete` flag as proof for another application or purpose. Keep explicit proof type, purpose, audience, subject, freshness, session binding and replay state.
+- Avoid duplicate Email OTP messages only when one fresh, properly bound proof satisfies both controls. Do not weaken either factor to reduce email delivery.
+- Keep profile/contact re-verification separate from login Email OTP.
+- Re-check account, role, grant and session state on OTP issue, resend, verify and immediately before creating the application session.
+
 ## 8. Authorization model
 
 Every protected request must be checked against current trusted state:
