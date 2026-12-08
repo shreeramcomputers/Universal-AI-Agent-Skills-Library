@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.6.0"
+  version: "3.7.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -123,6 +123,18 @@ A relying application may require a specific factor even when the central identi
 - Bind proof to subject, factor type, purpose, audience, issue/expiry time, session generation or equivalent session binding, and one-time/replay state. Reject stale, replayed, wrong-factor, wrong-session, and cross-application proofs.
 - Keep central account MFA policy separate from an application's explicit step-up factor. Do not weaken ordinary login or send the relying application's OTP before preceding identity and authorization gates pass.
 - Test existing sessions at each assurance level, including password-only, central Email OTP, TOTP, recovery, expired challenge, revoked session, and wrong-factor proof.
+
+## Factor ownership and application step-up sequence
+
+When a central identity provider and a relying application both require authentication checks, assign ownership for each factor explicitly. Do not infer factor ownership from a shared user account or a generic MFA flag.
+
+- Maintain a factor-ownership matrix that names the issuer/owner, enrollment and recovery authority, verifier, purpose, relying application, required assurance and proof lifetime for every factor.
+- When the identity provider owns Authenticator/TOTP, keep TOTP enrollment, seeds, provisioning QR codes, recovery and factor replacement under that provider's security boundary. A relying application must not create a duplicate local TOTP secret, enrollment flow or verifier unless an explicitly approved architecture assigns it a genuinely separate factor and lifecycle.
+- A relying-party Email OTP is an application-scoped step-up proof. It is not central MFA, must not be labelled as central MFA completion, and must not change the identity provider's account-level MFA preference.
+- Apply the gates in this order: complete the central authentication flow and validate its configured assurance; resolve the canonical subject and application-local identity mapping; verify application availability, account state, entitlement/resource grant and required local role; only then issue the relying application's OTP or other step-up challenge.
+- Re-check identity, account, grant/resource state and the session binding when issuing, resending and verifying the application challenge, and immediately before granting or refreshing the application session. Deny issuance and session creation for unresolved identities or pending, rejected, expired, revoked, suspended or disabled access.
+- Keep the application step-up proof bound to the subject, application/audience, purpose, factor type, session generation and one-time challenge state. Do not accept a central proof as a substitute for a separately required application factor, or an application OTP as proof that central MFA passed.
+- Test each central MFA mode alongside the application step-up policy. Include direct API/bootstrap/deep-link entry, stale or revoked grants, account disablement, resend and verify after access changes, and evidence that no application OTP is sent before the required access gates pass.
 
 ## Session rotation during staged authentication
 

@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Upgraded `youtube-content-and-trust-safety` to v3.1.0 with a claim-level source ledger, high-risk public-service/financial/cybersecurity review, originality and creator-voice boundaries, title-thumbnail-retention integrity, rights clearance, comment privacy safeguards, and a pre-publication trust gate. Clarified its handoff boundary with `youtube-channel-operations` and updated catalogue, bilingual guide, and regression tests.
-
-- Added the vendor-neutral `youtube-channel-operations` Skill and upgraded it to v1.1.0 with niche/viral-pattern research, creator voice profiling, hook and retention design, title-thumbnail experimentation, editor handoff blueprints, Shorts repurposing, smart comment analysis, weekly calendar coordination, and an 11-role specialist capability map. Added approval, copyright, privacy, anti-spam, and no-virality-guarantee safeguards; updated catalogue, bilingual guides, and regression tests.
+- Upgraded the existing `youtube-channel-operations` Skill to v1.3.0 and `youtube-content-and-trust-safety` to v3.3.0. The owner explicitly selected a strict **no-YouTube-API** approach: no Data API, Analytics API, Reporting API, API keys or OAuth integration. Work is based on public research, owner-supplied redacted Studio exports, and manual YouTube Studio workflows.
+- Added `docs/YOUTUBE_NO_API_OPERATING_MODEL.md` with the prohibited API boundary, allowed non-API work modes, public research evidence, manual channel audit/analytics/publishing, Studio-only procedures, privacy limits and UACS/UASM client evidence.
+- Added reusable YouTube operations templates for channel audits, strategy, metadata, thumbnails, manual publishing, Studio analytics exports, comments, Shorts, live streams and non-API UI assistance. Updated the two existing YouTube catalogue descriptions; Catalogue **4.5.1** remains at 48 Skills with no duplicate Skill.
+- Added regression tests for the no-API boundary, lifecycle states, policy safeguards, reference integrity, template coverage and credential-pattern checks. No live channel access, upload, public reply, moderation action, merge or deployment was performed. Client-specific private Studio access remains NOT TESTED.
 
 - Added a vendor-neutral Central Identity and Access Management Skill and architecture guide for one identity provider across multiple applications, with separate relying-party clients, app-level authorization, approval/grant workflows, explicit platform-wide administration, and human-versus-machine identity boundaries.
 - Researched ten active upstream Agent Skills repositories at pinned commits. Adopted only distilled, independently authored practices for skill evaluation, TDD, verification, security, research provenance, API design, UI performance, and release workflows; no third-party Skill text or code was copied.
@@ -36,6 +37,8 @@
 - Extended authentication, secure API, MariaDB, security-audit, shared-hosting, observability, and SEO Skills with resource-grant lifecycle, archive-boundary verification, authentication evidence correlation, database-backed rate limiting, web access-log/IP attribution, crawler validation, and packaged-artifact checks.
 - Updated the Personal Assistant Context Steward with an explicit, privacy-safe end-of-task context gap check.
 - Consolidated the overlapping `scoped-memory-governance` guidance into `memory-governance-and-source-control`; use `personal-assistant-context-steward` for user-owned context export and review.
+
+- Upgraded `authentication-and-session-security` to v3.7.0 with explicit central-versus-relying-party factor ownership, prohibition of duplicate local TOTP enrollment when TOTP is owned by the identity provider, and a fail-closed sequence that validates identity and application access before issuing an application-specific OTP. Added regression-oriented checks for grant changes, direct entry paths and revalidation before session creation.
 
 ## 4.0.0 — 2026-11-25
 

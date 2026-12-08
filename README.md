@@ -38,6 +38,9 @@ The library now documents **UACS** (Universal AI Compatibility Standard) and **U
 
 These are specifications and test procedures, not proof that every AI client supports native Skill installation, persistent memory or background synchronization. Verify each client independently.
 
+- [YouTube no-API operating model and manual Studio workflows](docs/YOUTUBE_NO_API_OPERATING_MODEL.md)
+- [YouTube channel audit, content, publishing and analytics templates](docs/YOUTUBE_OPERATIONS_TEMPLATES.md)
+
 ## Quick start
 
 ### Browse before installing
@@ -204,4 +207,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Verified `main` baseline at branch creation: AI Repository Context **1.10.0**, Catalogue **4.4.0** (48 Skills), GLOBAL_RULES **5.0.0**, SKILL_RULES **5.5.0**. This feature branch proposes AI Repository Context **1.11.0** for the UACS/UASM universal compatibility standard, lifecycle requirements, security/privacy boundaries, client capability schema and validation tests. Catalogue **4.4.0** and its 48 Skills remain unchanged. These version markers are separate from release tags and GitHub Releases. Native installation, automatic activation, provider memory and background sync are not claimed without exact client tests.
+Verified main baseline after UACS/UASM merge: AI Repository Context **1.11.0**, Catalogue **4.4.0** (48 Skills), GLOBAL_RULES **5.0.0**, SKILL_RULES **5.5.0**. This feature proposes AI Repository Context **1.12.0** and Catalogue **4.5.1** (48 Skills), upgrading the two existing YouTube Skills and adding a strict no-API operating model plus manual Studio templates. The UACS/UASM standard is now merged into main; this branch preserves and integrates that standard. This project will not use YouTube APIs, API keys or OAuth integrations. A catalogue/context version change is not a release tag or GitHub Release. Live channel access, private Studio data and non-API client UI automation remain unverified.
