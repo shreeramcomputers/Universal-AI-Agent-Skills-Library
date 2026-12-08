@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgraded `php-shared-hosting-engineering` to v3.3.0 with a constrained single-renderer/modular-backend migration workflow, HTML/API/file response classification, feature-parity gates, safe compatibility routing, archive fingerprint reconciliation, archive path safety, and strict workstream/path-boundary isolation. Added adoption regression coverage; no catalogue route or new Skill was required.
+
 - Upgraded `authentication-and-session-security` to v3.8.0 with privileged relying-party factor ownership and explicit application Email OTP rules. A privileged app may require its own Email OTP even when central MFA is OFF or used TOTP; central Email OTP is reusable only with purpose/audience, subject, method, session/browser, freshness and one-time proof binding. Updated the central identity architecture guide and regression checks for role-before-OTP ordering, proof reuse, duplicate-send prevention and profile re-verification separation.
 
 - Upgraded the existing `youtube-channel-operations` Skill to v1.3.0 and `youtube-content-and-trust-safety` to v3.3.0. The owner explicitly selected a strict **no-YouTube-API** approach: no Data API, Analytics API, Reporting API, API keys or OAuth integration. Work is based on public research, owner-supplied redacted Studio exports, and manual YouTube Studio workflows.
