@@ -132,7 +132,7 @@ allow =
   AND application_enabled
   AND valid_application_session
   AND (platform_admin OR app_entitlement_active)
-  AND app_policy_allows_action
+  AND (platform_admin OR app_policy_allows_action)
   AND required_step_up_is_fresh
   AND resource_and_tenant_policy_allows
 ```
