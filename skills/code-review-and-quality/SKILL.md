@@ -3,7 +3,7 @@ name: code-review-and-quality
 description: Review code changes for correctness, maintainability, security, performance, and alignment with the approved specification. Use before merge or release and for focused code audits.
 license: CC-BY-4.0
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 ## Mandatory interaction contract
 
@@ -33,6 +33,17 @@ Before using this skill, load the package-root [GLOBAL_RULES.md](../../GLOBAL_RU
 7. Compare implementation with the approved specification. Record missing, extra, or changed behavior.
 8. Prioritize findings by severity and exploitability/impact. Give exact file/line or symbol references and a concrete remediation.
 9. Re-review fixes and adjacent paths. Confirm whether the change is safe to merge.
+## Shared-helper extraction review
+
+When a change consolidates duplicated functions or creates a shared library, review the extraction as a behavior change rather than a text deduplication:
+
+- Compare function semantics, callers, dependencies, include order, error handling and return contracts before treating implementations as duplicates.
+- Identify hidden effects: session start/mutation, headers, redirects, database connections/writes, OTP delivery/verification, rate-limit updates and audit events.
+- Keep application workflow processors and policy decisions in their owning boundary; share only stable behavior through an explicit helper/service contract.
+- Check for function/class name collisions, global-state coupling, bootstrap-order dependence and cross-application trust expansion.
+- Confirm every old caller has been migrated or retained through a safe compatibility wrapper; do not delete the original until call-site and regression evidence is complete.
+- Test all affected application entry points and negative paths, not only the new shared helper in isolation.
+
 ## Severity
 - **Critical:** likely severe compromise, data loss, unauthorized value transfer, or complete system failure.
 - **High:** major security, integrity, or availability impact with realistic preconditions.

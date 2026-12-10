@@ -3,7 +3,7 @@ name: test-driven-development
 description: Implement or change software through a verified red-green-refactor loop. Use when adding features, fixing bugs, refactoring behavior, or improving regression coverage.
 license: CC-BY-4.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 ## Mandatory interaction contract
 
@@ -52,7 +52,9 @@ For systems with a central identity provider and multiple relying applications, 
 
 - Central password success/failure and the configured central MFA path.
 - Relying-application MFA success/failure and preservation of its existing factor/session checks.
-- Handoff proof wrong audience/purpose/session/browser, expiry, replay, revocation, and malformed values.
+- Handoff proof wrong audience/purpose/session/browser, expiry, replay, revocation, and malformed values; concurrent redemption must yield at most one success.
+- Independent relying-party sessions: a cookie/session from one application is rejected by every other application; central logout and revocation invalidate each application according to the documented propagation window.
+- If the application uses a uniform permission profile, every approved user receives the same allowed action set, while object ownership, tenant/data boundaries, record states and business invariants still deny unauthorized operations.
 - Account disabled or role changed between central login and application entry.
 - Grant states: missing, pending, active, expired, revoked, suspended, disabled.
 - Temporary/permanent grant policy and maximum duration.

@@ -94,6 +94,17 @@ An `api_operator` is a human who may administer selected API clients. A machine 
 - Define central logout, relying-party logout, back-channel revocation, password reset, account disablement, role removal and grant revocation. State the maximum acceptable propagation delay and test it.
 - Keep app-specific step-up factors separate. Central login success does not automatically satisfy a CRM OTP or privileged admin MFA requirement.
 
+### Custom one-time handoff fallback
+
+Prefer OIDC/OAuth. Use a custom handoff only when the verified platform cannot support a maintained standard flow and the protocol has a documented threat model.
+
+- Generate an opaque, short-lived proof bound to one registered client/audience, purpose and pending login transaction.
+- Store only a verifier/hash server-side where applicable; bind state/nonce and the initiating browser/server-side transaction context.
+- Redeem through an authenticated back channel where supported; atomically consume the proof so concurrent redemption cannot succeed twice.
+- Re-query current account and application authorization before creating a new local application session.
+- Reject expiry, replay, revocation, wrong audience/client/purpose/state/session/browser and malformed proofs; allow only exact registered callback routes.
+- Keep proof values and sensitive claims out of URLs, browser history, referrers and logs.
+
 ### Privileged relying-party factor policy
 
 A central identity provider controls the central account's authentication factors. A relying application may still require a distinct step-up factor for a privileged audience or action. Keep the two policies separate.
@@ -121,7 +132,7 @@ allow =
   AND application_enabled
   AND valid_application_session
   AND (platform_admin OR app_entitlement_active)
-  AND (platform_admin OR app_role_allows_action)
+  AND (platform_admin OR app_policy_allows_action)
   AND required_step_up_is_fresh
   AND resource_and_tenant_policy_allows
 ```
@@ -135,6 +146,15 @@ The expression is illustrative; actual rules should be explicit and testable. Do
 - Use UTC and server-side expiry for temporary grants.
 - Make grant transitions idempotent, concurrency-safe and auditable.
 - Fail closed if the IdP, policy source or security configuration is unavailable, except for explicitly public routes.
+
+### Uniform application permission profile
+
+An application may deliberately assign one identical action-permission bundle to every user who passes its required approval/access gate. This is an explicit authorization model, not a shortcut around authorization.
+
+- Keep identity, application entry grant, permission bundle and object/data access boundaries separate.
+- Do not invent differentiated local roles when the product owner has selected a uniform profile.
+- Apply the same action bundle to every eligible user, but continue checking object ownership, tenant/data partition, record state, workflow invariants, sensitive operations and audit server-side.
+- Test equality of the allowed action set across approved users and denial for unapproved users; separately test cross-object and cross-tenant access denial.
 
 ## 9. Threats and mitigations
 
@@ -171,6 +191,9 @@ The expression is illustrative; actual rules should be explicit and testable. Do
 - A normal user cannot reach the Admin Portal by changing a URL or forging a role claim.
 - An `api_operator` cannot access unrelated apps or unassigned API clients.
 - A human browser session cannot be substituted for a machine-client credential.
+- Two simultaneous attempts to redeem the same one-time handoff result in at most one successful redemption.
+- One application's session cookie or identifier cannot authenticate another application.
+- Under a uniform permission profile, every approved user gets the same action set while object/tenant boundaries continue to deny unauthorized records.
 - Wrong issuer, audience, client, redirect URI, scope, expired/replayed code, invalid PKCE and revoked tokens are rejected.
 - Role/grant removal and central account disablement take effect within the documented revocation window.
 - App-local roles, object ownership and tenant boundaries remain enforced for non-global administrators.

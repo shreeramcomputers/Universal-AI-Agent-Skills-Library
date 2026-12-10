@@ -29,7 +29,7 @@ class YouTubeCatalogueTests(unittest.TestCase):
         cls.names = [item["name"] for item in cls.entries]
 
     def test_catalogue_version_count_and_unique_names(self):
-        self.assertEqual(self.catalogue["version"], "4.5.1")
+        self.assertEqual(self.catalogue["version"], "4.5.2")
         self.assertEqual(self.catalogue["skill_count"], 48)
         self.assertEqual(len(self.entries), 48)
         self.assertEqual(len(self.names), len(set(self.names)))

@@ -93,7 +93,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
 
     def test_php_single_renderer_migration_and_archive_scope_rules(self):
         skill = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.3.0"', skill)
+        self.assertIn('version: "3.4.0"', skill)
         for phrase in (
             "## Single-renderer and modular backend migrations",
             "observable response contract",
@@ -170,6 +170,23 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn('version: "3.3.0"', safety_skill)
         self.assertIn("claim and source ledger", safety_skill.lower())
         self.assertIn("Channel operations must not bypass a blocked content-safety review.", safety_skill)
+
+    def test_central_auth_handoff_uniform_permissions_and_helper_boundaries(self):
+        ciam = (ROOT / "skills/central-identity-and-access-management/SKILL.md").read_text(encoding="utf-8")
+        php = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
+        review = (ROOT / "skills/code-review-and-quality/SKILL.md").read_text(encoding="utf-8")
+        tdd = (ROOT / "skills/test-driven-development/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('version: "1.1.0"', ciam)
+        self.assertIn("## Uniform application permission profile option", ciam)
+        self.assertIn("## Custom one-time handoff fallback", ciam)
+        self.assertIn("at most one successful consumption", ciam)
+        self.assertIn('version: "3.4.0"', php)
+        self.assertIn("## Shared authentication helpers and workflow processors", php)
+        self.assertIn("whole login processor", php)
+        self.assertIn('version: "3.1.0"', review)
+        self.assertIn("## Shared-helper extraction review", review)
+        self.assertIn('version: "3.2.0"', tdd)
+        self.assertIn("same allowed action set", tdd)
 
 
 if __name__ == "__main__":
