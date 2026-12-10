@@ -23,7 +23,7 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.11.0
+AI Repository Context Version: 1.12.0
 Catalogue version: 4.5.2
 Skill count: 48
 GLOBAL_RULES version: 5.0.0
