@@ -1,6 +1,6 @@
 ---
 name: php-shared-hosting-engineering
-description: Build, audit, secure, and optimize PHP applications on shared or restricted hosting without assuming root access or a specific hosting provider.
+description: Build, audit, secure, and optimize PHP on restricted hosting, including safe shared-code extraction, modular workflow boundaries, and runtime-aware deployment.
 license: CC-BY-4.0
 metadata:
   version: "3.4.0"
