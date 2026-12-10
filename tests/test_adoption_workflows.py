@@ -93,7 +93,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
 
     def test_php_single_renderer_migration_and_archive_scope_rules(self):
         skill = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.3.0"', skill)
+        self.assertIn('version: "3.4.0"', skill)
         for phrase in (
             "## Single-renderer and modular backend migrations",
             "observable response contract",
