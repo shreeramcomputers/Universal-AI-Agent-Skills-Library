@@ -3,7 +3,7 @@ name: php-shared-hosting-engineering
 description: Build, audit, secure, and optimize PHP applications on shared or restricted hosting without assuming root access or a specific hosting provider.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 ## Mandatory interaction contract
 
@@ -108,6 +108,20 @@ When multiple archives, patches, reports or prompts are supplied for one project
 6. Separate owner-approved architecture work from a narrowly bounded bug-fix/deployment patch. Do not smuggle unrelated documentation, tests, refactors, or files into a minimal application deployment package when the task explicitly prohibits them.
 7. Treat current code and static archive evidence as source facts, not proof of live production state. Mark live PHP-FPM, database, session-store, mail delivery and document-root behavior UNVERIFIED until directly tested on the target.
 8. Preserve historical documentation or intentional central-authentication references when a task prohibits documentation edits or when those references correctly describe another system boundary.
+
+## Shared authentication helpers and workflow processors
+
+When several PHP applications or login flows contain similar functions, deduplicate only after comparing behavior, callers and side effects. Similar names or text are not enough to prove interchangeable behavior.
+
+1. Map each function's callers, include order, dependencies, return contract, error behavior and database/session effects.
+2. Classify code as a reusable helper, a shared service with an explicit side-effect contract, or an application request/workflow processor.
+3. Put stable common behavior behind one documented library/service contract. Do not make including a helper file silently start sessions, emit headers, redirect, connect to a database, send OTPs or mutate authentication state unless that side effect is explicit and belongs to the owning bootstrap/service contract.
+4. Keep login, registration, recovery, OTP issue/verification, session creation, logout and application authorization orchestration in the responsible workflow/application boundary. Do not include one application's whole login processor in another application as a shortcut to reuse helper functions.
+5. Preserve application-specific session names/cookies, CSRF, factor policy, challenge state, rate limits, account/grant checks and audit requirements. Shared code must not erase these distinctions.
+6. Resolve function-name collisions and include-path trust. Prefer explicit namespaces/prefixes or class contracts where compatible with the existing codebase.
+7. Retire duplicates only after every caller is mapped, the shared implementation is tested, application-specific differences are retained, and each affected login/recovery/MFA/logout path passes regression tests.
+
+Use a pure function-only helper library when the functions are genuinely stateless. A shared service may perform database, mail or session operations when those effects are part of its explicit contract; do not disguise side effects as helpers.
 
 ## Optional file-backed state on restricted hosting
 
