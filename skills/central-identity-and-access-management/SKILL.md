@@ -3,7 +3,7 @@ name: central-identity-and-access-management
 description: Design or review one central identity provider and single sign-on system for an ecosystem of multiple websites, portals, APIs, mobile apps, and internal tools while enforcing separate application roles, approvals, resource grants, step-up authentication, and machine identities. Use when eliminating duplicate registration/login systems or defining cross-application access.
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -48,7 +48,7 @@ Prefer OpenID Connect for user authentication and OAuth 2.0 for delegated API au
 2. Define the canonical subject identifier and account lifecycle. Prevent duplicate identities across apps while allowing app-specific profile data and local business records.
 3. Register each relying application separately. Allowlist exact HTTPS redirect URIs; define client type, audience, scopes, token lifetime, logout behavior, and client authentication.
 4. Build an application access matrix before implementation. For every app, state who may discover it, sign in, request access, approve access, administer it, and call its APIs.
-5. Separate central platform roles from app-local roles and resource grants. Specify explicit global overrides, their scope, step-up requirements, expiry, audit, and revocation.
+5. Separate central platform roles from app entitlements/resource grants and the application's authorization model. Decide explicitly whether the app uses differentiated local roles or one uniform permission profile for every approved user; do not invent role tiers by default. Specify global overrides, their scope, step-up requirements, expiry, audit, and revocation.
 6. Define per-app MFA/step-up policy. Central login success must not silently satisfy a stronger factor required by a relying application or sensitive route.
 7. Define app-local sessions, cookie boundaries, CSRF protection, idle/absolute expiry, logout, back-channel revocation, and behavior when central account or access is disabled.
 8. Define machine-client onboarding separately: client identity, secret/key provisioning, scopes, audience, rotation, quotas, ownership, expiry, and revocation.
@@ -86,6 +86,28 @@ If the owner wants one admin role to access every first-party application, defin
 - Do not widen cookie Domain or share session IDs across unrelated apps to create SSO. Each relying party maintains its own secure local session after validating the IdP response.
 - Define account disablement, password reset, MFA reset, role removal, grant revocation, and global logout propagation. State and test the maximum revocation delay.
 
+## Uniform application permission profile option
+
+A relying application may intentionally give every user who passes its approval/access gate the same permission bundle. This is a valid policy choice; differentiated roles are not mandatory in every application. Record the choice explicitly and test it.
+
+- Apply the same named action-permission bundle to every eligible user; do not silently create per-user role tiers or exceptions.
+- Keep application entry approval/resource grants separate from the permission bundle. A valid identity alone does not imply approval to enter.
+- Uniform action permissions do not mean unrestricted data access. Continue server-side object ownership, tenant/data partition, record-state, workflow, legal/business invariant, high-impact action, and audit checks.
+- A global administrator override must be explicit, narrowly scoped, audited and revocable; it must not bypass step-up authentication or immutable business controls.
+- Test that eligible users receive the same action bundle while users without approval are denied and data/object boundaries remain enforced.
+
+## Custom one-time handoff fallback
+
+Use this only when the verified platform cannot support a maintained standards-based OIDC/OAuth flow. Do not design a custom long-lived SSO credential.
+
+- Generate an opaque, cryptographically random, short-lived handoff proof for one registered relying party and one pending authentication transaction.
+- Store only a verifier/hash server-side where applicable; bind the proof to the exact client/audience, purpose, state/nonce, pending transaction and appropriate server-side/browser session context.
+- Redeem over an authenticated server-to-server channel where the architecture supports it. Consume the proof atomically so concurrent or repeated redemption can succeed at most once.
+- Re-query current account status and required authorization at the relying party before creating its local session. A handoff proves the defined identity/assurance result, not permanent application authorization.
+- Use exact server-side callback/return URI allowlists. Never place passwords, OTPs, raw session identifiers, long-lived tokens or sensitive identity claims in URLs.
+- Fail closed for expired, malformed, reused, revoked, wrong-client, wrong-audience, wrong-purpose, wrong-state, wrong-session or wrong-browser proofs.
+- Keep a measurable expiry, replay outcome, revocation behavior and safe audit event; never log the raw proof.
+
 ## Authorization controls
 
 - Deny by default. Authenticate once where possible; authorize independently for every application, resource, action, object, and tenant.
@@ -103,6 +125,12 @@ If the owner wants one admin role to access every first-party application, defin
 - Use shadow validation or a limited pilot before changing the primary login route. Keep rollback and account recovery available.
 - Test normal login, SSO to every app, wrong client/audience, invalid redirect, expired/replayed code, PKCE failure, disabled user, pending/rejected/expired/revoked grant, local role denial, global-admin access, step-up MFA, logout, and API machine-client revocation.
 - Distinguish design review, code review, staging tests, production rollout, and production verification.
+
+## Acceptance tests
+
+- A custom handoff proof with wrong audience/purpose/state/session, expiry, revocation or replay is rejected; two simultaneous redemptions produce at most one successful consumption.
+- One application's session cookie or session identifier cannot authenticate another relying application.
+- Applications with a uniform permission profile give every approved user the same action bundle while still enforcing object ownership, tenant/data boundaries and business invariants.
 
 ## Output
 
