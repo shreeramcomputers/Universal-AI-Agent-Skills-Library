@@ -1,6 +1,6 @@
 ---
 name: central-identity-and-access-management
-description: Design or review one central identity provider and single sign-on system for an ecosystem of multiple websites, portals, APIs, mobile apps, and internal tools while enforcing separate application roles, approvals, resource grants, step-up authentication, and machine identities. Use when eliminating duplicate registration/login systems or defining cross-application access.
+description: Design one central identity provider and SSO system for multiple applications with distinct access policies, approvals, resource grants, uniform or differentiated permission models, secure handoff, step-up authentication, and machine identities.
 license: CC-BY-4.0
 metadata:
   version: "1.1.0"
