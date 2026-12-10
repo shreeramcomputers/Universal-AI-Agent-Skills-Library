@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the vendor-neutral `docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md` as the mandatory first-read engineering baseline for new and existing websites/browser-based systems. Updated `INDEX.md` routing so existing systems are assessed and brought to verified baseline conformance before unrelated feature work; new systems adopt the baseline before implementation. No Skill catalogue entry or dependency was added.
+
 - Extended the existing central identity architecture and guide with a reusable uniform-permission-profile option and a carefully bounded custom one-time handoff fallback, including atomic redemption, audience/purpose binding, independent relying-party sessions, and negative/concurrency tests. Upgraded `central-identity-and-access-management` to v1.1.0; upgraded `php-shared-hosting-engineering` to v3.4.0 with shared-helper versus workflow-processor boundaries, `code-review-and-quality` to v3.1.0 with extraction review checks, and `test-driven-development` to v3.2.0 with cross-application permission/session regression cases. No new Skill was added; the catalogue remains at 48 entries.
 
 - Upgraded `php-shared-hosting-engineering` to v3.3.0 with a constrained single-renderer/modular-backend migration workflow, HTML/API/file response classification, feature-parity gates, safe compatibility routing, archive fingerprint reconciliation, archive path safety, and strict workstream/path-boundary isolation. Added adoption regression coverage; no catalogue route or new Skill was required.
