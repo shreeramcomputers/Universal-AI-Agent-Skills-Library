@@ -41,6 +41,39 @@ def parse_semver(value: Any, label: str = "version") -> tuple[int, int, int]:
     return tuple(int(match.group(i)) for i in (1, 2, 3))
 
 
+def compare_semver(left: str, right: str) -> int:
+    """Compare SemVer precedence; build metadata does not affect precedence."""
+    def parts(value: str) -> tuple[tuple[int, int, int], tuple[str, ...] | None]:
+        core = parse_semver(value)
+        match = SEMVER_RE.fullmatch(value)
+        assert match is not None  # parse_semver has already validated the value.
+        prerelease = tuple(match.group(4).split(".")) if match.group(4) else None
+        return core, prerelease
+
+    left_core, left_pre = parts(left)
+    right_core, right_pre = parts(right)
+    if left_core != right_core:
+        return (left_core > right_core) - (left_core < right_core)
+    if left_pre is None and right_pre is None:
+        return 0
+    if left_pre is None:
+        return 1
+    if right_pre is None:
+        return -1
+
+    for left_id, right_id in zip(left_pre, right_pre):
+        if left_id == right_id:
+            continue
+        left_numeric = left_id.isdigit()
+        right_numeric = right_id.isdigit()
+        if left_numeric and right_numeric:
+            return (int(left_id) > int(right_id)) - (int(left_id) < int(right_id))
+        if left_numeric != right_numeric:
+            return -1 if left_numeric else 1
+        return (left_id > right_id) - (left_id < right_id)
+    return (len(left_pre) > len(right_pre)) - (len(left_pre) < len(right_pre))
+
+
 def read_json(path: Path, label: str) -> dict[str, Any]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -71,6 +104,8 @@ def validate_manifest(root: Path) -> dict[str, Any]:
         raise VersionValidationError('versioning must be "SemVer 2.0.0".')
     release_date = manifest.get("release_date")
     if not isinstance(release_date, str):
+        raise VersionValidationError("release_date must be YYYY-MM-DD.")
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", release_date):
         raise VersionValidationError("release_date must be YYYY-MM-DD.")
     try:
         date.fromisoformat(release_date)
@@ -150,7 +185,8 @@ def validate_transition(root: Path, base_ref: str) -> None:
         raise VersionValidationError(f"Base VERSION.json is invalid: {exc}") from exc
     if not isinstance(previous, dict):
         raise VersionValidationError("Base VERSION.json must be an object.")
-    old_version = parse_semver(previous.get("version"), "base repository version")
+    old_version_text = previous.get("version")
+    parse_semver(old_version_text, "base repository version")
 
     changed = {
         item for item in git(root, "diff", "--name-only", f"{base_ref}...HEAD").stdout.splitlines()
@@ -163,11 +199,12 @@ def validate_transition(root: Path, base_ref: str) -> None:
             "Repository files changed without changing VERSION.json."
         )
     current = read_json(root / "VERSION.json", "VERSION.json")
-    new_version = parse_semver(current.get("version"), "current repository version")
-    if new_version <= old_version:
+    new_version_text = current.get("version")
+    parse_semver(new_version_text, "current repository version")
+    if compare_semver(new_version_text, old_version_text) <= 0:
         raise VersionValidationError(
-            f"Repository version must increase: {previous.get('version')} -> "
-            f"{current.get('version')}."
+            f"Repository version must increase: {old_version_text} -> "
+            f"{new_version_text}."
         )
 
 
