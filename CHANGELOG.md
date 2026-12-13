@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Upgraded the Universal Secure Web System & Website Engineering Template from 2.0.0 to 3.0.0. Added AI Search/AEO/GEO requirements and 16 additional engineering domains covering disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser/device compatibility, localization, observability, staged deployment/rollback, database recovery, API lifecycle, feature flags, cost governance, technical documentation, operations ownership and user data rights.
+- Upgraded the Universal Secure Web System & Website Engineering Template from 2.0.0 to 3.0.0. Added AI Search/AEO/GEO requirements and 15 additional engineering domains covering disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser/device compatibility, localization, observability, staged deployment/rollback, database recovery, API lifecycle, feature flags, cost governance, technical documentation, operations ownership and user data rights.
 - Added the Universal AI Search & Answer Engine Optimization Standard with current provider-specific crawler governance, Google/Bing/ChatGPT Search guidance, people-first content, entity/structured-data integrity, local/multilingual discovery, citation measurement and explicit no-guarantee safeguards.
 - Added the Universal Template Compliance Engine: JSON Schema, stable control registry, example YAML manifest, evidence SHA-256/path validation, strict compliance gate, synthetic tests and CI validation. It validates manifests/evidence; it does not claim live security or runtime certification.
 - Upgraded the existing website-seo-and-local-search Skill to 3.2.0; no duplicate SEO Skill was added. Updated INDEX context to 1.14.0, SKILL_RULES to 5.6.0 and CATALOG to 4.5.3; Skill count remains 48.

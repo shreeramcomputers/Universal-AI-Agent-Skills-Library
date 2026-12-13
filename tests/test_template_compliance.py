@@ -92,6 +92,19 @@ class TemplateComplianceTests(unittest.TestCase):
         report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
         self.assertTrue(any("duplicate control ID" in error for error in report["errors"]))
 
+    def test_unknown_control_is_rejected(self):
+        unknown = self.control("UNKNOWN-CONTROL", "NOT_RUN")
+        self.manifest["controls"].append(unknown)
+        self.write_manifest()
+        report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
+        self.assertTrue(any("unknown control ID" in error for error in report["errors"]))
+
+    def test_missing_evidence_file_is_rejected(self):
+        self.manifest["controls"][0]["evidence"][0]["path"] = "missing-evidence.txt"
+        self.write_manifest()
+        report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
+        self.assertTrue(any("evidence file is missing" in error for error in report["errors"]))
+
     def test_pass_without_evidence_is_rejected(self):
         self.manifest["controls"][0]["evidence"] = []
         self.write_manifest()
@@ -161,11 +174,31 @@ class TemplateComplianceTests(unittest.TestCase):
         report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
         self.assertTrue(any("has expired" in error for error in report["errors"]))
 
+    def test_yaml_aliases_are_rejected(self):
+        self.manifest_path.write_text("base: &base value\\ncopy: *base\\n", encoding="utf-8")
+        report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("aliases, anchors" in error for error in report["errors"]))
+
     def test_duplicate_yaml_keys_are_rejected(self):
         self.manifest_path.write_text("schema_version: '1.0.0'\nschema_version: '1.0.0'\n", encoding="utf-8")
         report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
         self.assertFalse(report["valid"])
         self.assertTrue(any("duplicate key" in error for error in report["errors"]))
+
+    def test_valid_noncritical_exception_is_allowed(self):
+        item = next(item for item in self.manifest["controls"] if item["id"] == "I18N-LOCALIZATION")
+        item.update({
+            "status": "EXCEPTION_APPROVED",
+            "reason": "Temporary documented exception for a synthetic test.",
+            "approved_by": "owner-role",
+            "expires_at": (datetime.now(timezone.utc) + timedelta(days=5)).isoformat(),
+            "evidence": [{"path": "evidence.txt", "sha256": self.digest, "claim": "Synthetic exception evidence."}],
+        })
+        self.write_manifest()
+        report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertTrue(report["compliant"], report["errors"])
 
     def test_fail_status_returns_failure_exit_code(self):
         self.manifest["controls"][0]["status"] = "FAIL"

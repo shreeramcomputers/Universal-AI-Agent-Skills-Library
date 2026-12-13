@@ -18,6 +18,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from yaml.constructor import ConstructorError
+from yaml.tokens import AliasToken, AnchorToken, TagToken
 
 
 MAX_MANIFEST_BYTES = 1_000_000
@@ -119,7 +120,11 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
         assert manifest_file is not None
         if manifest_file.stat().st_size > MAX_MANIFEST_BYTES:
             raise ValueError("manifest exceeds the 1 MB size limit")
-        manifest = yaml.load(manifest_file.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        raw_manifest = manifest_file.read_text(encoding="utf-8")
+        for token in yaml.scan(raw_manifest):
+            if isinstance(token, (AliasToken, AnchorToken, TagToken)):
+                raise ValueError("YAML aliases, anchors and explicit tags are not allowed")
+        manifest = yaml.load(raw_manifest, Loader=UniqueKeyLoader)
         if not isinstance(manifest, dict):
             raise ValueError("manifest root must be a YAML mapping")
     except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
