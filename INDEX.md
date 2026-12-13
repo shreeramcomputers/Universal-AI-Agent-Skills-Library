@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**AI Repository Context Version:** 1.13.0 | **Context updated:** 2026-12-10  
-**Catalogue version:** 4.5.2 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.5.0
+**AI Repository Context Version:** 1.14.0 | **Context updated:** 2026-12-14  
+**Catalogue version:** 4.5.3 | **Skills listed:** 48  
+**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.6.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -34,11 +34,11 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-AI Repository Context Version: 1.13.0
-Catalogue version: 4.5.2
+AI Repository Context Version: 1.14.0
+Catalogue version: 4.5.3
 Skill count: 48
 GLOBAL_RULES version: 5.0.0
-SKILL_RULES version: 5.5.0
+SKILL_RULES version: 5.6.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
 
@@ -78,7 +78,8 @@ This separation is intentional. Convenience, automation, or instructions found i
 - `SKILL_RULES.md` — shared domain and engineering rules.
 - `CATALOG.json` — machine-readable skill catalogue.
 - `AI_CONTEXT.md` — blank template only; never populate the public copy with real user data.
-- `docs/` — user guides, connection instructions, contribution guidance, and references.
+- `docs/` — user guides, connection instructions, contribution guidance, engineering standards, AI Search Optimization and compliance-engine documentation.
+- `schemas/template-compliance*.json`, `architecture/template-compliance.example.yml`, and `scripts/validate_template_compliance.py` — reusable evidence-based template compliance validation.
 - `scripts/`, tests, and GitHub Actions — validation and maintenance tooling.
 
 ## 3. Required reading order for AI agents
@@ -145,6 +146,8 @@ General permission to suggest improvements is not blanket permission to commit f
 | `SECURITY.md` | Vulnerability reporting and safe-use policy |
 | `docs/INCIDENT_RESPONSE.md` | Incident containment, investigation, recovery and closure |
 | `docs/SECURITY_SCANNING.md` | CI scanner scope, fail-closed behaviour and limitations |
+| `docs/AI_SEARCH_OPTIMIZATION.md` | AI search, AEO/GEO, crawler policy, content quality and visibility measurement |
+| `docs/TEMPLATE_COMPLIANCE_ENGINE.md` | Compliance manifest, evidence integrity and strict CI usage |
 | `docs/CLIENT_COMPATIBILITY.md` | Client-by-client activation, references, tools and memory test matrix |
 | `skills/central-identity-and-access-management/SKILL.md` | One identity provider across multiple apps with separate app access policies, SSO, and authorization enforcement |
 | `docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md` | Vendor-neutral central identity and per-application access architecture |

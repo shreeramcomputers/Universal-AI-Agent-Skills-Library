@@ -1,6 +1,6 @@
 {
   "library": "Universal AI Agent Skills Library",
-  "version": "4.5.2",
+  "version": "4.5.3",
   "created": "2026-11-25",
   "format": "Agent Skills specification; portable instruction folders",
   "audience": "individuals, developers, teams, agencies, and organizations",
@@ -318,7 +318,7 @@
       "name": "website-seo-and-local-search",
       "title": "Website SEO and Local Search",
       "category": "marketing-and-web",
-      "description": "Improve technical SEO, local search, structured data, accessibility, and business listings using verified facts.",
+      "description": "Improve technical SEO, local discovery, structured data, AI search visibility, content trust, accessibility and business listings using current evidence.",
       "path": "skills/website-seo-and-local-search/SKILL.md"
     },
     {

@@ -1,0 +1,144 @@
+schema_version: "1.0.0"
+template_version: "3.0.0"
+project:
+  id: "example-project"
+  source_revision: "REPLACE_WITH_EXACT_COMMIT"
+  environment: "assessment-example"
+assessment:
+  assessed_at: "2026-12-14T00:00:00Z"
+  assessor_role: "project-owner-or-reviewer"
+controls:
+  - id: "ARCH-BASELINE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "PUBLIC-PRIVATE-BOUNDARY"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "AUTHZ-TENANT-ISOLATION"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "APP-SECURITY-BASELINE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "SECRETS-KEYS"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "DEPENDENCY-SDLC"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "DATA-GOVERNANCE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "ACCESSIBILITY-WCAG"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "BROWSER-COMPATIBILITY"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "I18N-LOCALIZATION"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "No localized or multilingual interface is in the approved product scope."
+    evidence: []
+  - id: "OBSERVABILITY-INCIDENTS"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "BACKUP-DR-RESTORE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "DB-MIGRATION-RECOVERY"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "This example project has no persistent database or schema migrations."
+    evidence: []
+  - id: "API-LIFECYCLE"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "This example project exposes no public or internal API."
+    evidence: []
+  - id: "FEATURE-FLAGS"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "This example project does not use feature flags."
+    evidence: []
+  - id: "COST-GOVERNANCE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "TECHNICAL-DOCUMENTATION"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "OPERATIONS-OWNERSHIP"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "USER-DATA-RIGHTS"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "DEPLOYMENT-ROLLBACK"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    evidence: []
+  - id: "API-AI-SECURITY"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "No AI agent, model API or third-party data integration is in scope."
+    evidence: []
+  - id: "SEO-INDEXABILITY"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "No public indexable website content is in scope."
+    evidence: []
+  - id: "AI-SEARCH-OPTIMIZATION"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "No public content or AI search discoverability objective is in scope."
+    evidence: []
+  - id: "STRUCTURED-DATA"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "No structured data is used or required for this example."
+    evidence: []
+  - id: "LOCAL-ENTITY-ACCURACY"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    checked_at: "2026-12-14T00:00:00Z"
+    reason: "No local business or location entity is represented."
+    evidence: []

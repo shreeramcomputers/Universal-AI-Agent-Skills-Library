@@ -1,8 +1,8 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 2.0.0  
-**Prepared:** 10 December 2026  
+**Version:** 3.0.0  
+**Prepared:** 14 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
 **Status:** Architecture template — not a deployed implementation, security certification, or production-ready code package
@@ -1121,7 +1121,10 @@ All relevant tests must be recorded against the exact source commit and environm
 | Responsive | Phone/tablet/laptop/desktop, zoom, long content, touch, no accidental overflow |
 | Accessibility | Keyboard, focus, landmarks, labels, contrast, screen-reader announcements, reduced motion |
 | Performance | Core route response, query count, bundle and image size, bounded payloads |
-| Recovery | Backup restore, failed migration recovery, provider outage, interrupted file write |
+| Recovery | Backup restore, failed migration recovery, provider outage, interrupted file write, RPO/RTO exercise |
+| AI search readiness | Crawl/index eligibility, crawler policy, rendered content, canonical/sitemap, structured data, content evidence and analytics instrumentation |
+| Compatibility | Supported browser/OS/device matrix, assistive technology and localized content |
+| Compliance manifest | Schema, control coverage, evidence path/hash integrity, expiry and strict-gate behavior |
 | Regression | Existing flows adjacent to every changed component/helper |
 
 ### 16.1 Required negative tests
@@ -1327,8 +1330,10 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 
 - [ ] Responsive checks completed at supported phone/tablet/desktop widths.
 - [ ] Long content, tables, forms, menus, dialogs and errors tested.
-- [ ] Keyboard navigation, focus, labels, contrast and screen-reader basics tested.
-- [ ] Zoom/reflow and reduced motion verified.
+- [ ] WCAG 2.2 Level AA applicable criteria assessed with automated and manual checks; exceptions documented.
+- [ ] Keyboard navigation, focus, labels, contrast, screen-reader basics, zoom/reflow and reduced motion tested.
+- [ ] Browser/device compatibility matrix and exact tested versions recorded.
+- [ ] Localization, timezone, currency, date/number formats, Unicode and RTL behavior tested where applicable.
 - [ ] Loading, empty, success, validation, error and permission states implemented.
 
 ### Backend and security
@@ -1347,7 +1352,7 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 - [ ] Error pages reveal no SQL/path/stack/secret information.
 - [ ] Backup restore and recovery plan verified where data is important.
 
-### AI and third-party integrations
+### AI, search and third-party integrations
 
 - [ ] Retrieved/uploaded content treated as untrusted data.
 - [ ] Tool calls enforce server-side identity, scope and schema validation.
@@ -1355,15 +1360,27 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 - [ ] Tenant-isolated retrieval, prompt injection and data-leakage tests run.
 - [ ] Provider docs, API version, limits, prices, privacy and retention checked on work date.
 - [ ] External data is minimized and only sent after approval.
+- [ ] AI/search crawler policy reviewed against current provider documentation and explicit owner preference.
+- [ ] Public indexable pages meet technical crawl/index eligibility; canonical, robots, sitemap and rendered content checked.
+- [ ] Structured data is accurate, visible-content-aligned and validated against current policies.
+- [ ] AI search content has traceable authorship, sources, factual review and meaningful original value.
+- [ ] AI/search visibility metrics are separate from rankings, clicks, referrals and conversions.
 
-### Release
+### Data, operations and release
 
+- [ ] Data inventory, classification, purpose, access, retention, deletion, export and correction procedures documented.
+- [ ] Backup policy includes tested restore, recovery ownership, RPO and RTO.
+- [ ] Observability includes privacy-safe logs, metrics, traces, alerts, health checks and incident runbooks.
+- [ ] API versioning, compatibility, deprecation, quotas and idempotency policy documented where applicable.
+- [ ] Feature flags have ownership, expiry/review, safe defaults and emergency-disable controls where used.
+- [ ] Infrastructure, storage, bandwidth and AI/API cost budgets and alerts reviewed.
 - [ ] Exact commit and artifact tested.
 - [ ] Build and preview revision verified.
 - [ ] Automated/manual test status documented truthfully.
 - [ ] Owner approval covers this exact release and side effects.
-- [ ] Rollback/forward recovery and incident contact available.
+- [ ] Staged rollout, rollback/forward recovery and incident contact available.
 - [ ] Post-deploy health, authentication, authorization and critical journeys verified.
+- [ ] Compliance manifest and evidence report match the exact tested commit.
 
 ---
 
@@ -1404,6 +1421,17 @@ Use this format after each work session:
 ## Tests
 | Test | Environment/command | Status | Evidence |
 |---|---|---|---|
+
+## Compliance and evidence manifest
+- Manifest path/version/checksum: [VALUES]
+- Control summary: [PASS/FAIL/BLOCKED/UNVERIFIED/N/A]
+- Evidence integrity: [RESULT]
+
+## AI/search visibility
+- Crawl/index eligibility: [RESULT]
+- Search/AI crawler policy: [RESULT]
+- Structured data/content trust: [RESULT]
+- Analytics baseline: [RESULT]
 
 ## Risks and exceptions
 - [RISK, IMPACT, MITIGATION, OWNER]
@@ -1457,3 +1485,322 @@ This template establishes a reusable **universal design and engineering standard
 - Evidence-based test, approval, release and deployment gates.
 
 **Completion claim:** This Markdown standard defines the required adoption process. It does not automatically alter an existing website or system. Each project must install the first-read bootstrap/CI gates, complete its baseline assessment, remediate non-compliance, and verify the live implementation before claiming adoption.
+
+
+---
+
+## 23. Universal AI Search, Answer Engine and Generative Engine Optimization
+
+**Normative companion:** [AI_SEARCH_OPTIMIZATION.md](AI_SEARCH_OPTIMIZATION.md). Read it for public pages, knowledge content, local listings, or any discoverability/citation requirement.
+
+### 23.1 Outcomes and non-goals
+
+- Optimize discoverability, eligibility, accurate interpretation and useful citation across conventional search and AI-powered search.
+- Treat SEO, AEO and GEO as overlapping practices built on crawlability, indexability, useful content, factual reliability and source attribution—not secret ranking formulas.
+- Never guarantee inclusion, ranking, citation, traffic, rich results or a specific AI answer. Eligibility is not a serving guarantee.
+- Do not create content solely to manipulate AI answers, doorway pages, hidden text, fabricated consensus or mass-produced near-duplicate pages.
+
+### 23.2 Technical eligibility and crawl access
+
+- Verify public URL reachability, HTTP status, robots directives, noindex, canonical, redirects, sitemap discovery, internal links, rendering and snippet eligibility.
+- Ensure primary useful content is available as crawlable text; do not rely exclusively on images, client-side interactions, inaccessible downloads or user interaction.
+- Keep private, account, admin, preview, staging, search-result, personal and tenant-specific URLs out of public indexes. Robots rules are not access control.
+- Maintain one canonical host and authoritative sitemap. Validate submitted URLs, canonical destination, status, indexability and truthful lastmod values.
+- Review WAF/CDN/bot protection, rate limits, TLS, robots rules and server responses together.
+- Identify crawlers using provider-published IP ranges or documented DNS verification as applicable. User-Agent alone is spoofable and is not authentication.
+- Keep separate policy decisions for search crawling, model training, user-triggered fetches, ads validation and other provider purposes.
+
+### 23.3 Search and AI crawler governance
+
+Maintain a dated crawler policy register:
+
+| Provider/purpose | User-agent or mechanism | Owner decision | Technical control | Verification |
+|---|---|---|---|---|
+| Google Search | Googlebot and documented Google crawlers | ALLOW / DISALLOW / LIMITED | robots.txt, access/WAF policy | Current official crawler verification |
+| Bing/Copilot | Bingbot and documented Bing mechanisms | ALLOW / DISALLOW / LIMITED | robots.txt, access/WAF policy | Current official verification |
+| ChatGPT Search | OAI-SearchBot | ALLOW / DISALLOW / LIMITED | robots.txt and network controls | OpenAI published IP ranges/documented checks |
+| OpenAI model training | GPTBot | ALLOW / DISALLOW / LIMITED | robots.txt and network controls | OpenAI published IP ranges/documented checks |
+| User-triggered page fetch | ChatGPT-User or provider equivalent | Separate policy | Access control and safe public/private design | Provider documentation and access logs |
+| Other AI providers | Provider-specific verified identity | Per-provider decision | Documented controls | Current official provider documentation |
+
+- The owner chooses crawler permissions after understanding the purpose and trade-off. Do not silently add broad allow rules.
+- Review crawler policy at implementation and after provider changes; record source URL, check date, decision and test evidence.
+- Crawler permission never grants access to private data. Protect private content with server-side authentication and authorization.
+
+### 23.4 Content designed for people and reliable retrieval
+
+- Map each public page to a real audience, intent, entity/topic and unique purpose. Consolidate overlapping pages.
+- Put a direct, accurate answer near the relevant heading, then provide context, method, evidence, limitations and next steps.
+- Use descriptive titles, meaningful headings, coherent sections, lists and tables where they genuinely aid readers.
+- State who created or reviewed important content, relevant experience/role, publication date and substantive update date where useful.
+- Support factual, legal, financial, health, safety, government-service and other consequential claims with authoritative primary sources and effective dates.
+- Separate verified facts, estimates, opinions, user-provided information and unknowns. Explain jurisdiction, eligibility, exceptions and date sensitivity.
+- Add original experience, first-party data, demonstrations, useful tools, diagrams or analysis; do not merely paraphrase competing pages.
+- Keep important facts consistent across page text, metadata, structured data, images, video captions, feeds and business profiles.
+- Use accurate descriptive alt text and captions. Do not put essential facts only inside images or video.
+- Disclose AI assistance when readers would reasonably need to understand how content was produced; disclosure does not excuse low-quality or inaccurate content.
+- Never fabricate author credentials, testimonials, reviews, statistics, awards, licenses, citations, source lists or update dates.
+
+### 23.5 Entity and structured-data clarity
+
+- Maintain a verified entity record for the organization, people, products, services and locations actually represented.
+- Use stable entity names, official URLs and identifiers where available; connect entities with accurate relationships.
+- Select Schema.org types only when they accurately describe visible page content and match current search-provider policies.
+- Validate JSON-LD or other structured data syntactically and against provider-specific policies. Keep it synchronized with visible content.
+- Do not mark up hidden, misleading, fabricated or ineligible content. Do not add ratings/reviews/FAQ markup just to chase rich results.
+- Structured data can clarify meaning but does not guarantee rich results, ranking, answer inclusion or citation.
+- llms.txt, AI-specific meta tags, custom schema properties or prompt-oriented files are optional experiments only when a documented consumer supports them; they are not universal ranking requirements.
+
+### 23.6 Retrieval-ready content and citation integrity
+
+- Use stable, descriptive URLs and clear page-level scope. Avoid mixing unrelated topics into one page.
+- Define uncommon terms, abbreviations, units, dates, geographic scope and named entities on first use.
+- Keep source links close to claims. Prefer official, primary, current sources; preserve publication/effective dates.
+- For data, state collection method, sample/denominator, period, units, exclusions and limitations.
+- For procedures, identify prerequisites, exact steps, failure cases, responsible authority and third-party decision points.
+- Never fabricate citations or quote a source that does not support the exact claim. Check source accessibility and link integrity.
+- Do not insert hidden AI instructions, fake citations, adversarial prompt text or content intended to manipulate model system behavior.
+
+### 23.7 Local and multilingual discovery
+
+- Keep public business name, address, phone, hours, service area, categories and services consistent with verified real-world records.
+- Distinguish a customer-facing office from a service-area business, and direct services from application assistance or third-party decisions.
+- Do not create fake locations, virtual offices, duplicate profiles, doorway location pages or keyword-stuffed business names.
+- Use appropriate language annotations and distinct URLs for materially different language versions; do not machine-translate consequential content without review.
+- Test Unicode, Hindi/Devanagari, transliteration, locale-aware dates/numbers/currency and translated metadata. Use hreflang only for genuine language/region variants.
+- Keep jurisdiction and local authority links explicit for government, financial and regulated services.
+
+### 23.8 Measurement and experimentation
+
+Track separate measures; do not combine them into a fabricated AI SEO score:
+
+| Metric | Meaning | Source/evidence |
+|---|---|---|
+| Indexed/eligible URLs | Pages reported as indexed or eligible | Search engine webmaster tools and URL inspection |
+| Organic impressions/clicks | Traditional search exposure and visits | Search Console/Bing Webmaster Tools |
+| AI citations | Visible citations in a provider's defined AI surfaces | Provider AI visibility report, when available |
+| AI referral sessions | Visits with identifiable AI referral source | Privacy-compliant analytics/referrer data |
+| Qualified outcomes | Leads, sign-ups, calls or purchases attributable with stated method | First-party analytics/CRM |
+| Content quality | Accuracy, freshness, usefulness and source validity | Editorial review and dated evidence |
+
+- Record baseline, period, page cohort, query/topic grouping and changes before comparing.
+- Treat provider reports as sampled/aggregated when documented; do not infer individual prompts or user identities.
+- Distinguish correlation from causation. Algorithm changes, demand, competitor content and sampling can affect visibility.
+- Use controlled tests where feasible; preserve a changelog and rollback plan for material SEO changes.
+- Respect privacy, consent, retention and analytics data minimization.
+
+### 23.9 AI Search acceptance checks
+
+- [ ] Crawler policy records owner decisions for search and training bots separately.
+- [ ] Current official crawler identity verification is documented; User-Agent-only allowlisting is absent.
+- [ ] Public indexable URLs are crawlable and private routes are access-controlled/noindex as appropriate.
+- [ ] Sitemap, canonical, robots, redirects, status codes and rendered content are verified on the deployed host.
+- [ ] Important content is original, accurate, attributed and supported by sources.
+- [ ] Structured data matches visible content and current platform policy.
+- [ ] Local business/entity facts and multilingual variants are verified.
+- [ ] Baseline and measurement limitations are recorded; no ranking/citation guarantee is made.
+
+---
+
+## 24. Disaster recovery and business continuity
+
+- Classify systems and data by business criticality, confidentiality, integrity and availability. Name a recovery owner and escalation path.
+- Define approved Recovery Point Objective (RPO) and Recovery Time Objective (RTO) per service/data class; do not copy generic targets without owner approval.
+- Define backup scope, frequency, retention, encryption, storage separation, access control, immutability where supported and deletion lifecycle.
+- Include databases, uploaded files, object storage, application configuration, keys/certificates recovery material and required deployment artifacts; never back up secrets in plaintext.
+- Keep at least one recovery copy isolated from routine application credentials where feasible. Test restore in a controlled environment with synthetic or approved data.
+- Document restore order, dependencies, DNS/network changes, key recovery, integrity checks, communication and return-to-service criteria.
+- Test restoration and runbooks at a risk-appropriate cadence. Record actual duration, data-loss window, failures and corrective actions.
+- Distinguish backup success from restore success. A backup job status alone does not prove recoverability.
+- For constrained hosting, verify provider backup guarantees, retention, restore access, quotas and support boundaries; do not assume root, snapshots or point-in-time recovery.
+
+## 25. Secure Software Development Lifecycle (Secure SDLC)
+
+- Define security requirements and abuse cases during discovery, architecture and feature specification—not only before release.
+- Threat-model new trust boundaries, sensitive data, authentication, payments, file processing, external integrations and AI agents.
+- Require peer review for material code, schema, permissions, workflows and infrastructure changes. Review generated code as untrusted code.
+- Run suitable SAST, dependency/SCA, secret, IaC/container and license checks for the actual stack. Record tool/version, scope, exclusions and findings.
+- Use DAST or safe dynamic tests in authorized staging; do not run destructive tests against production without explicit scope and approval.
+- Maintain an SBOM or dependency inventory for releasable software where feasible; record provenance and artifact checksums.
+- Pin build dependencies and GitHub Actions to reviewed immutable versions where practical. Protect CI secrets from untrusted pull requests and fork code.
+- Define vulnerability severity, remediation SLA, exception owner/expiry, disclosure process and re-scan verification.
+- Scanner absence, unsupported language, partial scan, stale signatures or failed execution means BLOCKED/UNVERIFIED—not PASS.
+- Add negative and regression tests for security fixes. Preserve evidence tied to exact commit and artifact.
+
+## 26. Data governance and lifecycle management
+
+- Maintain a data inventory with owner, purpose, source, subject, sensitivity, legal basis where applicable, processing location, recipients, retention and deletion method.
+- Collect only necessary fields. Define whether each field is required, optional, derived or third-party supplied.
+- Separate public, internal, confidential and sensitive/restricted data; enforce access and export controls accordingly.
+- Document data lineage and provenance for imported, transformed, AI-generated and user-corrected data.
+- Define correction, access, export, portability, retention, deletion, backup expiry and legal-hold behavior.
+- Encrypt data in transit and at rest where supported; protect keys separately with ownership, rotation, revocation and recovery.
+- Use synthetic or irreversibly anonymized data for development and tests. Pseudonymized data may remain personal data.
+- Minimize analytics and logs; never log passwords, OTPs, tokens, session IDs, full identity/financial numbers or sensitive payloads.
+- Review processors, subprocessors, data residency, cross-border transfer, training use, retention and breach terms before external/AI processing.
+- Record jurisdiction-specific legal requirements from current official sources and qualified counsel where needed. This standard is not legal advice.
+
+## 27. Accessibility engineering — WCAG 2.2 AA target
+
+- Use WCAG 2.2 Level AA as the default target for applicable web content unless a documented jurisdiction/product requirement is stricter.
+- Map applicable success criteria to pages/components and user journeys; do not treat a single automated score as conformance.
+- Test semantic structure, landmarks, headings, labels, instructions, error identification, status messages, accessible names, focus order and keyboard operation.
+- Verify text/non-text contrast, focus visibility, reflow/zoom, text spacing, target size, pointer alternatives, dragging alternatives and authentication accessibility.
+- Support screen readers and platform accessibility APIs; test representative combinations such as NVDA with a supported browser or VoiceOver with Safari where supported.
+- Respect reduced motion, avoid flashing hazards and ensure animation does not hide or time-limit essential content.
+- Provide captions/transcripts for meaningful prerecorded media and accessible alternatives for complex charts, maps and diagrams.
+- Record exact assistive technology, browser, version, criteria, failures and remediation.
+- Automated checks are useful triage, not proof of WCAG conformance. State tested scope and unresolved limitations.
+
+## 28. Browser, device and platform compatibility
+
+- Define a support matrix based on actual users, market, product requirements and vendor support status. Do not claim all-browser support.
+- Record browser name, exact version/channel, operating system, device class, viewport, input method and assistive technology for each material test.
+- Cover current supported stable versions of Chromium-based browsers, Firefox and Safari where relevant; include Android/iOS webviews when targeted.
+- Test core journeys, authentication, uploads/downloads, printing, payment redirects, file handling, PWA behavior and browser permissions where applicable.
+- Verify responsive breakpoints, touch targets, keyboard operation, zoom, orientation, low bandwidth, offline/degraded states and memory-constrained devices.
+- Use progressive enhancement and graceful fallbacks; feature-detect rather than relying only on User-Agent parsing.
+- Do not weaken TLS/certificate validation or security controls to support legacy browsers. Mark unsupported clients clearly.
+- Run visual and functional regression against the exact release artifact, not a stale preview.
+
+## 29. Internationalization, localization and language quality
+
+- Use Unicode end-to-end and verify database charset/collation, HTTP headers, templates, search, exports, filenames and integrations.
+- Separate translation from locale formatting. Use locale-aware dates, times, numbers, currency, pluralization, sorting and calendars.
+- Store timestamps in UTC where practical and display in the user's verified timezone; preserve original timezone when legally/business relevant.
+- Use stable translation keys and avoid sentence-fragment concatenation that breaks grammar or word order.
+- Support language selection according to product policy. Do not infer sensitive attributes from language.
+- Use lang attributes on documents and language-specific sections. Use correct hreflang/canonical relationships only for genuine alternate versions.
+- Test Hindi/Devanagari, Latin transliteration, long translated strings, mixed scripts, input methods, screen readers and PDF/print output.
+- Support RTL only where target languages require it; test directionality, icons, tables and mixed LTR identifiers.
+- Human-review legal, financial, safety, medical and government-service translations. Machine translation is not authoritative.
+
+## 30. Observability, SLI/SLO and alerting
+
+- Define service-level indicators for availability, latency, correctness, freshness and critical business outcomes; set service-level objectives with owners.
+- Collect structured logs, metrics and distributed traces where supported. Correlate requests with non-sensitive IDs; avoid logging secrets and personal payloads.
+- Separate liveness, readiness and dependency health. Health endpoints must not disclose secrets, internal topology or customer data.
+- Define actionable alerts with severity, threshold, owner, runbook and escalation path. Avoid alert storms and unowned notifications.
+- Monitor database capacity/latency, storage, queue/backlog, external provider errors, authentication abuse, rate limiting and AI/API usage where relevant.
+- Define retention, access, sampling, redaction and deletion for telemetry. Treat logs/traces as potentially sensitive.
+- Test alert delivery and incident response; a configured alert nobody receives is not operational coverage.
+- Document blind spots, unsupported telemetry, sampling and provider limits. Never claim observability beyond measured signals.
+
+## 31. Deployment, release strategy and rollback
+
+- Separate source commit, build, artifact, staging preview, approval, production deployment and post-deployment verification states.
+- Use immutable artifacts with commit identity, build metadata and checksums. Promote the same tested artifact between environments where practical.
+- Prefer rolling, canary, blue/green or staged rollout only when supported and health criteria are defined; constrained hosting may require atomic release or maintenance window.
+- Define pre-deploy checks, migration compatibility, backup/restore readiness, feature-flag defaults, traffic health thresholds and abort criteria.
+- Keep schema changes backward-compatible across rollout where possible; use expand/migrate/contract for risky migrations.
+- Prepare rollback or forward-fix steps, ownership, time limits and data compatibility. Code rollback cannot automatically reverse irreversible data changes.
+- Verify deployment identity, DNS/TLS, health, logs, authentication, authorization and critical flows after release.
+- Require exact owner approval for production release and external publication. Record who approved which commit/artifact and when.
+- Never claim deployed based only on a Git push, workflow dispatch or artifact upload.
+
+## 32. Database recovery and migration safety
+
+- Define database RPO/RTO, backup method, encryption, retention, restore owner and restore test evidence.
+- Capture schema, engine/version, constraints, indexes, collation, grants, triggers, routines and data dependencies before migration.
+- Prefer forward-compatible expand/contract migrations; define lock duration, table size, downtime, replication and rollback/forward-recovery behavior.
+- Use checksums, row counts, aggregate reconciliation and application invariants to verify migrated data.
+- Test migrations against representative synthetic data and realistic volume. Never use production personal data in unapproved test environments.
+- Make retries safe where possible; record migration identity, state, start/end, checksum and failure reason.
+- Do not run destructive rollback when new writes may have occurred. Define a forward-repair path for irreversible or lossy changes.
+- Verify backup restore before high-risk migration. A successful dump or schema export is not proof of restore capability.
+
+## 33. API lifecycle and compatibility governance
+
+- Maintain an API inventory with owner, consumers, auth model, data classification, version, lifecycle state, rate limits and support/deprecation dates.
+- Define machine-readable request/response/error schemas and validate them in CI and contract tests.
+- Prefer additive, backward-compatible changes. Document breaking changes, migration windows, consumer notification and retirement criteria.
+- Use explicit API versioning where needed; do not version every endpoint mechanically.
+- Define pagination, filtering, sorting, idempotency, concurrency, timeouts, retries, quotas and abuse handling.
+- Track provider API versions, SDK versions, deprecation notices, pricing and data terms with official source/date evidence.
+- Test old supported clients, unknown fields, malformed payloads, authorization scope, replay, duplicate requests and provider outages.
+- Never expose internal errors, credentials, stack traces or cross-tenant data through API responses.
+
+## 34. Feature flags and controlled rollout
+
+- Keep feature flags separate from authorization. A hidden/disabled UI feature is not a security boundary.
+- Define flag key, owner, purpose, default, environments, audience/targeting, expiry/review date and rollback behavior.
+- Evaluate permissions server-side for protected operations regardless of flag state.
+- Use safe defaults when flag service is unavailable; document fail-open/fail-closed behavior based on risk.
+- Avoid personal data in flag names/targeting payloads. Minimize user-level targeting and retention.
+- Test enabled, disabled, unknown, expired, partial rollout and flag-service outage states.
+- Remove stale flags after rollout; record cleanup commit and tests.
+
+## 35. Cost governance and resource budgets
+
+- Set budgets/alerts for compute, database, storage, bandwidth, email/SMS, third-party APIs, observability and AI/model usage.
+- Track cost by project/environment/feature/provider where possible without collecting unnecessary personal data.
+- Bound request size, execution time, concurrency, retries, fan-out, tokens, context length, output length and tool calls.
+- Use caching/batching/model routing only after measuring quality, privacy and correctness; never reduce security or necessary quality to save cost.
+- Define quota exhaustion behavior, spend alerts, emergency disable and owner approval for material budget increases.
+- Include backup, support, migration, egress, compliance and incident costs in total cost of ownership.
+- Recheck current prices, free-tier limits, overage and billing terms from official provider sources before purchase or deployment.
+
+## 36. Technical documentation and architecture decisions
+
+- Maintain system context/container/component diagrams, trust-boundary/data-flow diagrams and deployment views appropriate to complexity.
+- Maintain ERD/schema documentation, API contracts, route inventory, permission matrix and integration/provider inventory where applicable.
+- Record material decisions as Architecture Decision Records: context, options, decision, consequences, owner, date and superseded decision.
+- Keep runbooks for deployment, rollback, restore, key rotation, incident response, provider outage and maintenance.
+- Document configuration names and safe placeholders only. Never include live secrets, private customer data or production identifiers.
+- Generate documentation from source where practical, but review generated output for accuracy and stale details.
+- Link documents to source commit/release and mark current, draft, deprecated or historical status.
+
+## 37. Operations, maintenance and service ownership
+
+- Assign an owner role/team for product, security, data, infrastructure, incident response and vendor relationships.
+- Maintain patch cadence, dependency review, certificate/domain expiry, backup checks, quota review and access recertification schedules.
+- Define incident severity, response targets, communication channels, escalation and post-incident review.
+- Track operational risks, known errors, maintenance windows, support hours and end-of-life dependencies.
+- Review privileged access and service credentials periodically; remove unused access and rotate/revoke exposed credentials.
+- Verify monitoring, backups, restore, alerts and support contacts after material infrastructure changes.
+- Keep a maintenance log with date, scope, evidence, owner and follow-up actions.
+
+## 38. User data rights and privacy operations
+
+- Provide a clear process for data access, correction, export, deletion and consent withdrawal where applicable.
+- Verify requester identity proportionately before disclosing or changing personal data; avoid excessive identity proof.
+- Define scope across primary databases, file stores, search indexes, caches, analytics, processors and backups.
+- Document deletion propagation, backup expiry and legal-retention exceptions. Do not promise immediate erasure from immutable backups unless supported.
+- Preserve audit evidence of request, verification, decision, completion and exceptions without retaining deleted sensitive payloads.
+- Ensure export is authenticated, tenant-scoped, time-limited and delivered securely; prevent public or guessable download links.
+- Identify jurisdiction-specific deadlines and exemptions from current official law/regulator sources; do not invent universal deadlines.
+- Test access/export/correction/deletion workflows with synthetic data and verify tenant isolation.
+
+## 39. Universal Template Compliance Automation Engine
+
+The reusable reference implementation is in [TEMPLATE_COMPLIANCE_ENGINE.md](TEMPLATE_COMPLIANCE_ENGINE.md), with a JSON Schema, control registry, example manifest, Python validator and tests.
+
+### 39.1 Evidence model
+
+- Every adopting project should keep a versioned architecture/template-compliance.yml (or documented equivalent) tied to exact template version and source commit.
+- Every control has a stable ID, applicability, status, owner, check date, evidence and a reason where needed.
+- Evidence paths must remain inside the project root. Record SHA-256 hashes for files supporting PASS; never include secrets or private/customer records as evidence.
+- PASS requires existing, readable evidence with matching checksum and a clear claim. Screenshots/reports must be redacted and safe to publish to the project repository.
+- NOT_APPLICABLE requires a specific reason and is allowed only for conditional controls. EXCEPTION_APPROVED requires a non-critical control, approving role, reason, evidence and expiry; critical controls cannot be excepted.
+- FAIL, NOT_RUN, BLOCKED and UNVERIFIED are not compliant states. Missing controls or evidence never default to PASS.
+
+### 39.2 Automation behavior
+
+- Validate YAML safely, reject duplicate keys/unsafe tags, validate JSON Schema, detect duplicate/unknown/missing control IDs and check evidence paths/hashes.
+- Reject absolute paths, parent traversal, symlink escapes, unreadable evidence, hash mismatches and expired exceptions.
+- Produce deterministic JSON and human-readable Markdown summaries with counts, control status and remediation hints; redact evidence contents.
+- Default mode validates manifest and evidence integrity without claiming project compliance. --require-compliant fails closed unless all required applicable controls are PASS or have a valid allowed exception.
+- CI should run validator on relevant changes. Use strict mode only after a complete manifest and evidence are maintained; the library's illustrative NOT_RUN example is not compliance.
+- The engine validates supplied evidence and configured controls; it is not a full vulnerability scanner, live crawler, WCAG certification, restore test or runtime compliance proof.
+
+### 39.3 Acceptance criteria
+
+- [ ] JSON Schema validates valid and rejects malformed manifests.
+- [ ] Duplicate, missing and unknown control IDs are detected.
+- [ ] PASS without evidence, missing evidence, symlink escape and checksum mismatch fail.
+- [ ] NOT_APPLICABLE without reason and EXCEPTION_APPROVED without valid owner/expiry fail.
+- [ ] Expired exceptions and exceptions for critical controls fail.
+- [ ] Incomplete controls fail --require-compliant but do not falsely claim compliance in normal report mode.
+- [ ] Reports are deterministic and do not print evidence contents or sensitive values.
+- [ ] Unit tests cover positive, negative, boundary and path traversal cases.
+- [ ] CI runs schema/manifest validation and the complete unit test suite.
