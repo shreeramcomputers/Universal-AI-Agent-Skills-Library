@@ -21,9 +21,34 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
 
       - name: Show Python version
         run: python3 --version
+
+      - name: Validate canonical repository version and release bump
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base_ref=""
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base_ref="$PR_BASE_SHA"
+          elif [[ "$EVENT_NAME" == "push" ]]; then
+            base_ref="$PUSH_BEFORE_SHA"
+          fi
+          if [[ "$base_ref" =~ ^0+$ ]]; then
+            base_ref=""
+          fi
+          if [[ -n "$base_ref" ]]; then
+            python3 scripts/validate_repository_version.py --base-ref "$base_ref"
+          else
+            python3 scripts/validate_repository_version.py
+          fi
 
       - name: Install pinned YAML parser
         shell: bash

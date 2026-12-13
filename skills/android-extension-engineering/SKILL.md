@@ -51,7 +51,12 @@ Before using this skill, load the package-root `GLOBAL_RULES.md`, the relevant s
 ## Rules
 
 - Preserve public APIs and existing behavior unless an approved change requires otherwise.
-- Use a language/compiler level only when the target builder supports it; do not assume Java 11 or another version.
+- For Java-based Android extension development, use Java 11 language/source compatibility as the mandatory project baseline. Verify the actual builder, extension processor, and compiler support before implementation. If Java 11 is unsupported, stop and report the incompatibility; do not silently downgrade the source level or switch language. A different language or source level requires explicit owner approval.
+- Package identity is owner-controlled and immutable once established. Record the exact prefix supplied or approved by the current owner; never invent, alter, re-case, shorten, replace, or migrate it.
+- On first setup for an owner, ask for the owner's base prefix once and save it only in that owner's explicitly authorized private memory. For later extensions, retrieve that owner's saved prefix and ask only to confirm the new public class name. Never reuse a different owner's prefix.
+- `org.exampleowner.` is a fictional documentation-only example, not a default. Do not copy it into a real project. Each owner must use their own saved/approved prefix.
+- Unless the owner explicitly defines a different full-package mapping, derive the package suffix from the public class name by converting the class name to lowercase using locale-independent ASCII rules. Example: class `SampleExtension` with the fictional example prefix maps to `org.exampleowner.sampleextension`.
+- Validate that the resulting package segments are legal Java identifiers and match the extension metadata, source declarations, build configuration, and published artifacts. If a package is already established, preserve it even if a new naming convention would produce a different value. Package migration requires an explicit, separately approved compatibility plan.
 - Distinguish source-level inspection, successful compilation, device runtime testing, and store-policy compliance.
 - Never claim a build passed from static inspection alone.
 - Do not silently add permissions or background behavior; explain user impact and policy risks.
