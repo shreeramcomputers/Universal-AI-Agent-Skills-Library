@@ -4,27 +4,65 @@
   "title": "Universal Template Compliance Manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "template_version", "project", "assessment", "controls"],
+  "required": [
+    "schema_version",
+    "template_version",
+    "registry_version",
+    "project",
+    "assessment",
+    "controls"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0.0" },
-    "template_version": { "type": "string", "pattern": "^3\\.[0-9]+\\.[0-9]+$" },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "template_version": {
+      "const": "3.2.0"
+    },
+    "registry_version": {
+      "const": "1.1.0"
+    },
     "project": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "source_revision"],
+      "required": [
+        "id",
+        "source_revision"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
-        "source_revision": { "type": "string", "minLength": 1, "maxLength": 128 },
-        "environment": { "type": "string", "maxLength": 64 }
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "environment": {
+          "type": "string",
+          "maxLength": 64
+        }
       }
     },
     "assessment": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["assessed_at", "assessor_role"],
+      "required": [
+        "assessed_at",
+        "assessor_role"
+      ],
       "properties": {
-        "assessed_at": { "type": "string", "format": "date-time" },
-        "assessor_role": { "type": "string", "minLength": 1, "maxLength": 128 }
+        "assessed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assessor_role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
       }
     },
     "controls": {
@@ -33,25 +71,128 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "status", "owner", "checked_at", "evidence"],
+        "required": [
+          "id",
+          "status",
+          "owner",
+          "checked_at",
+          "revalidate_by",
+          "evidence"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,63}$" },
-          "status": { "enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED", "UNVERIFIED", "NOT_APPLICABLE", "EXCEPTION_APPROVED"] },
-          "owner": { "type": "string", "minLength": 1, "maxLength": 128 },
-          "checked_at": { "type": "string", "format": "date-time" },
-          "reason": { "type": "string", "maxLength": 2000 },
-          "expires_at": { "type": "string", "format": "date-time" },
-          "approved_by": { "type": "string", "maxLength": 128 },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{2,63}$"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED",
+              "UNVERIFIED",
+              "NOT_APPLICABLE",
+              "EXCEPTION_APPROVED"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revalidate_by": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "approved_by": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "human_review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reviewer",
+              "reviewer_role",
+              "reviewed_at",
+              "decision"
+            ],
+            "properties": {
+              "reviewer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewer_role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "decision": {
+                "enum": [
+                  "APPROVE",
+                  "REJECT"
+                ]
+              }
+            }
+          },
           "evidence": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["path", "sha256", "claim"],
+              "required": [
+                "path",
+                "sha256",
+                "claim",
+                "evidence_type"
+              ],
               "properties": {
-                "path": { "type": "string", "minLength": 1, "maxLength": 512 },
-                "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
-                "claim": { "type": "string", "minLength": 1, "maxLength": 500 }
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{64}$"
+                },
+                "claim": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "evidence_type": {
+                  "enum": [
+                    "file",
+                    "url",
+                    "runtime_capture",
+                    "test_result",
+                    "manual_record",
+                    "live_external_fact"
+                  ]
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2048
+                }
               }
             }
           }

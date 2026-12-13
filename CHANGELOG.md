@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Upgraded the Universal Secure Web System & Website Engineering Template from 3.1.0 to 3.2.0. Corrected the Section 2.5 manifest example and added machine-enforced freshness and review requirements in Section 17. Upgraded the compliance schema and registry to 1.1.0; added strict version checks, timezone/future-date validation, severity-based freshness (critical 30 days, high 90 days, medium 180 days), a 24-hour live-external-fact cap, high/critical independent-review metadata, empty/self-reference evidence rejection, and URL syntax checks without network access.
+- Added a non-destructive 1.0.0-to-1.1.0 manifest migration. Historical PASS and exception states become UNVERIFIED until current evidence and review are supplied; the original file is never overwritten. Added a Quick Start guide, expanded synthetic regression tests, and added CI version-alignment validation. No control IDs or Skill catalogue entries changed.
+
+
 - Upgraded the Universal Secure Web System & Website Engineering Template from 3.0.0 to 3.1.0. Reworked Section 17 into a risk-based live verification protocol with freshness/revalidation windows, stable-version selection, project-specific server profiles, privacy boundaries, evidence ledger and safe handling of unverified facts. Updated the compliance example/registry and test fixture to target template 3.1.0; no compliance control IDs or schema structure changed.
 
 - Upgraded the Universal Secure Web System & Website Engineering Template from 2.0.0 to 3.0.0. Added AI Search/AEO/GEO requirements and 15 additional engineering domains covering disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser/device compatibility, localization, observability, staged deployment/rollback, database recovery, API lifecycle, feature flags, cost governance, technical documentation, operations ownership and user data rights.

@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.1.0  
+**Version:** 3.2.0  
 **Prepared:** 14 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -171,30 +171,25 @@ A Markdown file does not automatically change software behavior or guarantee tha
 - Keep the canonical file at repository root: `UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md`.
 - Add a short mandatory pointer and first-read instruction to the project's supported agent instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, or the equivalent actually used by that team). Do not create unsupported instruction files merely for appearance.
 - Add a `CONTRIBUTING.md` / engineering handbook rule that every change must include the current compliance state and relevant evidence.
-- Maintain a versioned `architecture/template-compliance.yml` (or equivalent machine-readable manifest) containing template version, checksum, assessment date, status, exceptions, evidence links and next review date. Do not put secrets or private runtime values in it.
-- Add a required CI/PR gate that checks the manifest exists, the approved template version is present, mandatory evidence fields are populated, and the change does not claim `COMPLIANT_VERIFIED` while required checks fail or remain unknown.
+- Maintain a versioned `architecture/template-compliance.yml` (or documented equivalent) that conforms exactly to the active schema and registry. Record schema, template and registry versions; project/source revision; assessment; every control's owner, status, checked_at, revalidate_by and evidence; and required human-review or exception metadata. Do not put secrets or private runtime values in it.
+- Add a required CI/PR gate that checks exact schema/template/registry version alignment, complete control coverage, evidence integrity and freshness, required independent human-review metadata for high/critical PASS claims, and that no incomplete assessment is presented as compliant.
 - Add a pull-request checklist for impact on shared components, pages, APIs, database, security, responsive UI, accessibility, AI ingestion and compatibility.
 - Re-run assessment when the template version changes, a major dependency/runtime changes, new routes/data/integrations/AI tools are added, or security architecture changes.
 
 The CI gate can validate metadata and automated checks; human review and runtime tests remain necessary for controls that cannot be mechanically proven. The template becomes a project-wide operating rule only after these bootstrap and CI integrations are actually installed and verified.
 
-Example manifest (store evidence links, not secrets):
+Use the canonical machine-readable manifest contract; do not use a hand-written legacy structure. Copy the complete synthetic starter from architecture/template-compliance.example.yml, then fill the actual project ID, exact source revision, assessment and all 25 registry controls. The example is intentionally NOT_RUN/NOT_APPLICABLE and is not a compliance claim.
 
-```yaml
-# architecture/template-compliance.yml
-standard:
-  name: universal-secure-web-system-template
-  version: "2.0.0"
-  sha256: "[SHA256_OF_EXACT_TEMPLATE_FILE]"
-assessment:
-  status: NOT_ASSESSED # NOT_ASSESSED | NON_COMPLIANT | PARTIALLY_COMPLIANT | COMPLIANT_VERIFIED | EXCEPTION_APPROVED
-  assessed_at: null
-  assessed_commit: null
-  environment: null
-  report: null
-exceptions: []
-next_review_at: null
-```
+For schema 1.1.0 / template 3.2.0, each control records checked_at and revalidate_by. Evidence records its evidence_type; URL-based/live external facts include an HTTPS source_url. High/critical PASS claims require a different human reviewer from the control owner. The validator checks identity strings and review metadata; it cannot prove that the reviewer is a real or genuinely independent person.
+
+Validate the manifest with the exact schema and registry shipped for the same template version:
+
+~~~bash
+python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.example.yml --json
+python3 scripts/validate_template_compliance.py --check-versions
+~~~
+
+For an existing schema 1.0.0 manifest, use the non-destructive migration command in the compliance engine guide. Migration writes a new file, never overwrites the source, and downgrades historical PASS/exception assertions to UNVERIFIED until current evidence is rechecked.
 
 An exception entry must identify the exact requirement, affected component, business/technical reason, risk, compensating control, accountable approver, evidence, approval date and expiry/review date. Do not use a blanket permanent exception. Critical security failures, known exploitable paths or unprotected sensitive data are not feature-development exceptions.
 
@@ -1254,6 +1249,20 @@ Ledger mein sirf wahi claims `VERIFIED` likho jinke support mein current evidenc
 - Guess karke version, server capability, API behavior ya legal compliance declare mat karo.
 - Final report mein `VERIFIED`, `USER-CONFIRMED`, `UNVERIFIED` aur `RECOMMENDATION` ko clearly separate dikhao.
 - Release/deployment se pehle compatibility, security, regression, backup/recovery aur rollback evidence dobara check karo.
+
+### 17.8 Machine-enforced evidence policy
+
+The compliance registry defines the maximum evidence age for a control according to its severity: **critical 30 days, high 90 days, medium 180 days**. These are repository engineering defaults, not universal legal or industry standards. A project may revalidate earlier, but it must not extend the registry maximum without an approved registry change.
+
+Evidence explicitly classified as live_external_fact has a stricter maximum age of **24 hours**, consistent with the API/provider freshness rule above. A new advisory, incident, provider notice or breaking change invalidates affected evidence immediately; the time window is not a grace period.
+
+- A PASS or EXCEPTION_APPROVED control must have a timezone-aware checked_at and a future revalidate_by.
+- revalidate_by must not exceed the applicable severity maximum or the 24-hour live-fact maximum.
+- The exact expiry boundary is stale; revalidation is required when the current time reaches revalidate_by.
+- High/critical PASS requires a recorded independent human review with reviewer, role, timestamp and APPROVE decision. The reviewer identifier must differ from the control owner.
+- A machine validator can check structure, timestamps, identifiers, evidence hashes and policy bounds. It cannot establish that evidence is truthful, that a reviewer is a real human, or that the review was genuinely independent. Those remain governance and audit responsibilities.
+- Evidence hashes establish file identity, not source authenticity or factual correctness. HTTPS URL syntax does not prove that a URL is official; the reviewer must verify the source and claim.
+- The validator performs no network requests and never fetches URLs supplied in a manifest.
 
 ---
 ## 18. Implementation workflow and gates
