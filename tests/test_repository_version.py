@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from validate_repository_version import (
-    VersionValidationError, parse_semver, validate_manifest, validate_transition
+    VersionValidationError, compare_semver, parse_semver, validate_manifest, validate_transition
 )
 
 
@@ -21,6 +21,16 @@ class SemVerTests(unittest.TestCase):
         for value in ("4.1", "04.1.0", "4.01.0", "4.1.0.2", "4.1.0-01"):
             with self.subTest(value=value), self.assertRaises(VersionValidationError):
                 parse_semver(value)
+
+    def test_semver_prerelease_precedence(self):
+        self.assertLess(compare_semver("4.1.1-alpha.1", "4.1.1-alpha.2"), 0)
+        self.assertLess(compare_semver("4.1.1-alpha.2", "4.1.1-rc.1"), 0)
+        self.assertLess(compare_semver("4.1.1-rc.1", "4.1.1"), 0)
+        self.assertLess(compare_semver("4.1.1-alpha.2", "4.1.1-alpha.10"), 0)
+        self.assertLess(compare_semver("4.1.1-alpha", "4.1.1-alpha.1"), 0)
+
+    def test_build_metadata_does_not_change_precedence(self):
+        self.assertEqual(compare_semver("4.1.1+build.1", "4.1.1+build.2"), 0)
 
 
 class ManifestTests(unittest.TestCase):
@@ -60,6 +70,17 @@ class ManifestTests(unittest.TestCase):
 
     def test_manifest_passes(self):
         self.assertEqual(validate_manifest(self.root)["version"], "4.1.0")
+
+    def test_release_date_requires_exact_calendar_format(self):
+        manifest_path = self.root / "VERSION.json"
+        for value in ("20261214", "2026-W50-1", "2026-1-14", "2026-02-30"):
+            with self.subTest(value=value):
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                manifest["release_date"] = value
+                manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaises(VersionValidationError):
+                    validate_manifest(self.root)
+        self.write_manifest()
 
     def test_component_mismatch_fails(self):
         (self.root / "CATALOG.json").write_text('{"version":"2.3.1"}', encoding="utf-8")
@@ -129,6 +150,34 @@ class TransitionTests(unittest.TestCase):
         self.manifest("1.0.0")
         self.commit("introduce manifest")
         validate_transition(self.root, base)
+
+    def test_prerelease_increment_is_accepted(self):
+        self.manifest("4.1.1-alpha.1")
+        (self.root / "README.md").write_text("before", encoding="utf-8")
+        base = self.commit("prerelease baseline")
+        self.manifest("4.1.1-alpha.2")
+        (self.root / "README.md").write_text("after", encoding="utf-8")
+        self.commit("increment prerelease")
+        validate_transition(self.root, base)
+
+    def test_release_after_release_candidate_is_accepted(self):
+        self.manifest("4.1.1-rc.1")
+        (self.root / "README.md").write_text("before", encoding="utf-8")
+        base = self.commit("release candidate baseline")
+        self.manifest("4.1.1")
+        (self.root / "README.md").write_text("after", encoding="utf-8")
+        self.commit("stable release")
+        validate_transition(self.root, base)
+
+    def test_prerelease_after_stable_is_rejected(self):
+        self.manifest("4.1.1")
+        (self.root / "README.md").write_text("before", encoding="utf-8")
+        base = self.commit("stable baseline")
+        self.manifest("4.1.1-alpha.1")
+        (self.root / "README.md").write_text("after", encoding="utf-8")
+        self.commit("move backwards to prerelease")
+        with self.assertRaises(VersionValidationError):
+            validate_transition(self.root, base)
 
 
 if __name__ == "__main__":
