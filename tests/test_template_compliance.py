@@ -136,7 +136,7 @@ class TemplateComplianceTests(unittest.TestCase):
         self.assertTrue(any("evidence is stale" in e for e in self.report()["errors"]))
 
     def test_risk_freshness_and_live_fact_24h_limit(self):
-        x=self.item("ARCH-BASELINE"); checked=datetime.fromisoformat(x["checked_at"].replace("Z","+00:00"))
+        x=self.item("PUBLIC-PRIVATE-BOUNDARY"); checked=datetime.fromisoformat(x["checked_at"].replace("Z","+00:00"))
         x["revalidate_by"]=self.iso(checked+timedelta(days=31)); self.write()
         self.assertTrue(any("maximum age of 30 days" in e for e in self.report()["errors"]))
         api=self.item("API-LIFECYCLE"); api.update(self.make_control(self.definition("API-LIFECYCLE"),"PASS"))
