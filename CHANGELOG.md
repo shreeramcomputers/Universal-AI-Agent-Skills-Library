@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 4.1.1 — 2026-12-14
+
+- Removed SRC-specific package identity examples from the public Android extension template and Skill. Replaced them with a fictional documentation-only prefix and explicit owner-scoped prefix setup/retrieval rules; each owner stores and reuses only their own prefix. No catalogue entries or Java 11 baseline changed.
+
+## 4.1.0 — 2026-12-14
+
+- Introduced VERSION.json as the canonical repository-level SemVer manifest, separate from component versions.
+- Added mandatory AI repository version/SHA freshness checks, safe update/install guidance, rollback protection, and installation read-back verification.
+- Added automated CI enforcement and regression tests requiring every post-baseline repository change to increment the repository version.
+- Added a vendor-neutral Android extension engineering template requiring Java 11 source compatibility and immutable owner-defined package prefixes with class-derived lowercase package suffixes.
+- Routed Android extension tasks through the new template and aligned the Android extension Skill with the Java 11 and package identity rules.
+
 - Upgraded the Universal Secure Web System & Website Engineering Template from 3.1.0 to 3.2.0. Corrected the Section 2.5 manifest example and added machine-enforced freshness and review requirements in Section 17. Upgraded the compliance schema and registry to 1.1.0; added strict version checks, timezone/future-date validation, severity-based freshness (critical 30 days, high 90 days, medium 180 days), a 24-hour live-external-fact cap, high/critical independent-review metadata, empty/self-reference evidence rejection, and URL syntax checks without network access.
 - Added a non-destructive 1.0.0-to-1.1.0 manifest migration. Historical PASS and exception states become UNVERIFIED until current evidence and review are supplied; the original file is never overwritten. Added a Quick Start guide, expanded synthetic regression tests, and added CI version-alignment validation. No control IDs or Skill catalogue entries changed.
 

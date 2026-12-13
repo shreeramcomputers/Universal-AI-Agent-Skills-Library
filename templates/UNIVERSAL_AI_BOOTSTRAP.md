@@ -15,11 +15,17 @@ AUTHORIZATION
 
 INITIALIZATION
 5. Read private INDEX.md first, then AGENTS.md and memory/registry.json; load only relevant records.
-6. Read public INDEX.md, GLOBAL_RULES.md, SKILL_RULES.md and complete CATALOG.json. Record versions and live main commit SHA.
-7. Compare with any saved snapshot; inspect relevant diffs when SHA changes.
-8. Select the smallest task-matched Skill set. Read each complete SKILL.md and required references.
-9. Distinguish DISCOVERED, READ, IMPORTED, INSTALLED, ACTIVE, VALIDATED and CLIENT_TESTED. Never claim a later state without evidence.
-10. Detect capability limits before using tools, importing Skills, writing memory or claiming background sync.
+6. Read the live public main-branch INDEX.md, then VERSION.json. Record repository version, component versions, and live main commit SHA.
+7. Compare the live repository version and SHA with the last verified snapshot. If no snapshot exists, treat this as first initialization.
+8. If the repository version increased, read applicable CHANGELOG.md entries and inspect changed files. Update installed repository-managed Skills/shared files using the client's supported installation/update method.
+9. Preserve user-owned files and local modifications. Inspect conflicts and backups. Never silently overwrite local changes or force-replace them without owner approval.
+10. Read back and verify installed versions. Save the new repository version and SHA only after successful verification.
+11. If installation is unavailable, use latest live files and report READ / NOT INSTALLED. Never claim installation without evidence.
+12. If the current version is lower than the saved version, verify a possible rollback; do not automatically downgrade.
+13. If the version is unchanged but SHA changed, inspect commits and diffs.
+14. Read GLOBAL_RULES.md, SKILL_RULES.md, complete CATALOG.json, and required instructions. Select the smallest task-matched Skill set and read each selected SKILL.md completely.
+15. Distinguish DISCOVERED, READ, IMPORTED, INSTALLED, UPDATED, ACTIVE, VALIDATED and CLIENT_TESTED. Never claim a later state without evidence.
+16. Detect capability limits before using tools, importing Skills, writing memory or claiming background synchronization.
 
 NEVER-ABANDON / GRACEFUL DEGRADATION
 11. If native install/update fails, try authorized direct read, portable Markdown, separate references or manual current-conversation execution.
