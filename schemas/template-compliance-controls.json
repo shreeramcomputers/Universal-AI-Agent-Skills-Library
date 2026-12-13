@@ -1,31 +1,164 @@
 {
-  "registry_version": "1.0.0",
-  "template_version": "3.1.0",
+  "registry_version": "1.1.0",
+  "template_version": "3.2.0",
   "controls": [
-    {"id":"ARCH-BASELINE","title":"Architecture and existing-system baseline","applicability":"always","severity":"high"},
-    {"id":"PUBLIC-PRIVATE-BOUNDARY","title":"Public/private filesystem boundary","applicability":"always","severity":"critical"},
-    {"id":"AUTHZ-TENANT-ISOLATION","title":"Server-side authorization and tenant isolation","applicability":"always","severity":"critical"},
-    {"id":"APP-SECURITY-BASELINE","title":"Application security baseline","applicability":"always","severity":"critical"},
-    {"id":"SECRETS-KEYS","title":"Secrets and cryptographic key protection","applicability":"always","severity":"critical"},
-    {"id":"DEPENDENCY-SDLC","title":"Secure SDLC and dependency governance","applicability":"always","severity":"high"},
-    {"id":"DATA-GOVERNANCE","title":"Data inventory, classification and lifecycle","applicability":"always","severity":"high"},
-    {"id":"ACCESSIBILITY-WCAG","title":"Accessibility assessment","applicability":"always","severity":"high"},
-    {"id":"BROWSER-COMPATIBILITY","title":"Supported browser/device compatibility","applicability":"always","severity":"medium"},
-    {"id":"I18N-LOCALIZATION","title":"Unicode and localization readiness","applicability":"conditional","severity":"medium"},
-    {"id":"OBSERVABILITY-INCIDENTS","title":"Observability and incident response","applicability":"always","severity":"high"},
-    {"id":"BACKUP-DR-RESTORE","title":"Backup, restore and disaster recovery","applicability":"always","severity":"critical"},
-    {"id":"DB-MIGRATION-RECOVERY","title":"Database migration and recovery safety","applicability":"conditional","severity":"high"},
-    {"id":"API-LIFECYCLE","title":"API lifecycle and compatibility","applicability":"conditional","severity":"high"},
-    {"id":"FEATURE-FLAGS","title":"Feature flag governance","applicability":"conditional","severity":"medium"},
-    {"id":"COST-GOVERNANCE","title":"Cost and resource budget controls","applicability":"always","severity":"medium"},
-    {"id":"TECHNICAL-DOCUMENTATION","title":"Architecture and operational documentation","applicability":"always","severity":"medium"},
-    {"id":"OPERATIONS-OWNERSHIP","title":"Operations and service ownership","applicability":"always","severity":"high"},
-    {"id":"USER-DATA-RIGHTS","title":"User data access, correction, export and deletion","applicability":"always","severity":"high"},
-    {"id":"DEPLOYMENT-ROLLBACK","title":"Deployment approval and rollback/recovery","applicability":"always","severity":"critical"},
-    {"id":"API-AI-SECURITY","title":"AI, agent and third-party integration safeguards","applicability":"conditional","severity":"high"},
-    {"id":"SEO-INDEXABILITY","title":"Technical SEO and search indexability","applicability":"conditional","severity":"medium"},
-    {"id":"AI-SEARCH-OPTIMIZATION","title":"AI search crawler, content and citation readiness","applicability":"conditional","severity":"medium"},
-    {"id":"STRUCTURED-DATA","title":"Structured data accuracy and eligibility","applicability":"conditional","severity":"medium"},
-    {"id":"LOCAL-ENTITY-ACCURACY","title":"Local business and entity data accuracy","applicability":"conditional","severity":"medium"}
-  ]
+    {
+      "id": "ARCH-BASELINE",
+      "title": "Architecture and existing-system baseline",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "PUBLIC-PRIVATE-BOUNDARY",
+      "title": "Public/private filesystem boundary",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "AUTHZ-TENANT-ISOLATION",
+      "title": "Server-side authorization and tenant isolation",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "APP-SECURITY-BASELINE",
+      "title": "Application security baseline",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "SECRETS-KEYS",
+      "title": "Secrets and cryptographic key protection",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "DEPENDENCY-SDLC",
+      "title": "Secure SDLC and dependency governance",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "DATA-GOVERNANCE",
+      "title": "Data inventory, classification and lifecycle",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "ACCESSIBILITY-WCAG",
+      "title": "Accessibility assessment",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "BROWSER-COMPATIBILITY",
+      "title": "Supported browser/device compatibility",
+      "applicability": "always",
+      "severity": "medium"
+    },
+    {
+      "id": "I18N-LOCALIZATION",
+      "title": "Unicode and localization readiness",
+      "applicability": "conditional",
+      "severity": "medium"
+    },
+    {
+      "id": "OBSERVABILITY-INCIDENTS",
+      "title": "Observability and incident response",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "BACKUP-DR-RESTORE",
+      "title": "Backup, restore and disaster recovery",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "DB-MIGRATION-RECOVERY",
+      "title": "Database migration and recovery safety",
+      "applicability": "conditional",
+      "severity": "high"
+    },
+    {
+      "id": "API-LIFECYCLE",
+      "title": "API lifecycle and compatibility",
+      "applicability": "conditional",
+      "severity": "high"
+    },
+    {
+      "id": "FEATURE-FLAGS",
+      "title": "Feature flag governance",
+      "applicability": "conditional",
+      "severity": "medium"
+    },
+    {
+      "id": "COST-GOVERNANCE",
+      "title": "Cost and resource budget controls",
+      "applicability": "always",
+      "severity": "medium"
+    },
+    {
+      "id": "TECHNICAL-DOCUMENTATION",
+      "title": "Architecture and operational documentation",
+      "applicability": "always",
+      "severity": "medium"
+    },
+    {
+      "id": "OPERATIONS-OWNERSHIP",
+      "title": "Operations and service ownership",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "USER-DATA-RIGHTS",
+      "title": "User data access, correction, export and deletion",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "DEPLOYMENT-ROLLBACK",
+      "title": "Deployment approval and rollback/recovery",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "API-AI-SECURITY",
+      "title": "AI, agent and third-party integration safeguards",
+      "applicability": "conditional",
+      "severity": "high"
+    },
+    {
+      "id": "SEO-INDEXABILITY",
+      "title": "Technical SEO and search indexability",
+      "applicability": "conditional",
+      "severity": "medium"
+    },
+    {
+      "id": "AI-SEARCH-OPTIMIZATION",
+      "title": "AI search crawler, content and citation readiness",
+      "applicability": "conditional",
+      "severity": "medium"
+    },
+    {
+      "id": "STRUCTURED-DATA",
+      "title": "Structured data accuracy and eligibility",
+      "applicability": "conditional",
+      "severity": "medium"
+    },
+    {
+      "id": "LOCAL-ENTITY-ACCURACY",
+      "title": "Local business and entity data accuracy",
+      "applicability": "conditional",
+      "severity": "medium"
+    }
+  ],
+  "freshness_policy": {
+    "severity_max_age_days": {
+      "critical": 30,
+      "high": 90,
+      "medium": 180
+    },
+    "live_external_fact_max_age_hours": 24
+  }
 }

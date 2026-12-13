@@ -25,8 +25,9 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
 - [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
 - [Universal AI Search & Answer Engine Optimization Standard](docs/AI_SEARCH_OPTIMIZATION.md)
-- [Universal Secure Web System Template 3.1.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
+- [Universal Secure Web System Template 3.2.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
 - [Universal Template Compliance Engine](docs/TEMPLATE_COMPLIANCE_ENGINE.md)
+- [Universal Template Compliance Quick Start](docs/TEMPLATE_COMPLIANCE_QUICK_START.md)
 - [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
 
 ## Universal AI compatibility and Skill management
@@ -87,14 +88,14 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
-- A pinned YAML/JSON-Schema-based Skill validator, a Universal Template compliance manifest/evidence validator, and unit tests.
+- A pinned YAML/JSON-Schema-based Skill validator, a Universal Template compliance manifest/evidence validator, a non-destructive schema migration tool, and unit tests.
 - A vendor-neutral AI Search Optimization standard covering Google, Bing/Copilot, ChatGPT Search, crawler governance, content trust and AI visibility measurement.
 - GitHub Actions validation plus separate instruction/credential and ClamAV security scans.
 - Security policy, incident response, scanning guidance, client compatibility matrix, support, code-of-conduct, changelog, and roadmap documents.
 
 ## Universal web engineering and compliance
 
-The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for website/browser-system work. Version 3.1.0 adds risk-based live technology/API verification, evidence freshness and revalidation, project-specific server profiles, and a verification ledger. Version 3.0.0 added AI Search Optimization, disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser compatibility, localization, observability, release/rollback, API lifecycle, feature flags, cost governance, documentation, operations, user data rights and a reusable compliance evidence engine. The engine validates a project's manifest and evidence integrity; it does not certify runtime compliance.
+The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for website/browser-system work. Version 3.2.0 adds machine-enforced evidence freshness, strict schema/template/registry version alignment, independent review metadata for high/critical PASS claims, and a safe migration path. Version 3.1.0 added risk-based live technology/API verification, project-specific server profiles, and a verification ledger. Version 3.0.0 added AI Search Optimization, disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser compatibility, localization, observability, release/rollback, API lifecycle, feature flags, cost governance, documentation, operations, user data rights and a reusable compliance evidence engine. The engine validates a project's manifest and evidence integrity; it does not certify runtime compliance.
 
 ## Skill catalogue
 

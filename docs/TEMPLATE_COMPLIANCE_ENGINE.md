@@ -1,78 +1,140 @@
 # Universal Template Compliance Engine
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Prepared:** 14 December 2026  
-**Purpose:** Validate a project's template manifest, control coverage and evidence integrity.  
-**Status:** Reference implementation; not a security certification or runtime audit.
+**Purpose:** Validate a project's template manifest, control coverage, evidence integrity, evidence freshness and review metadata.  
+**Status:** Reference validator; not a security certification or runtime audit.
 
 ## 1. Files
 
-- schemas/template-compliance.schema.json — strict manifest shape.
-- schemas/template-compliance-controls.json — stable control IDs, applicability and severity.
-- architecture/template-compliance.example.yml — illustrative manifest with controls NOT_RUN or justified NOT_APPLICABLE.
-- scripts/validate_template_compliance.py — YAML/schema/control/evidence validator.
+- schemas/template-compliance.schema.json — strict schema 1.1.0.
+- schemas/template-compliance-controls.json — registry 1.1.0, unchanged stable control IDs, applicability/severity and freshness policy.
+- architecture/template-compliance.example.yml — synthetic starter with all controls NOT_RUN or justified NOT_APPLICABLE.
+- scripts/validate_template_compliance.py — YAML/schema/control/evidence/version/freshness validator.
+- scripts/migrate_template_compliance.py — non-destructive schema 1.0.0 migration.
 - tests/test_template_compliance.py — synthetic positive and negative tests.
+- docs/TEMPLATE_COMPLIANCE_QUICK_START.md — adoption and migration guide.
 
 ## 2. Manifest contract
 
-Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). It records schema/template version, project identifier and source revision, assessment date and assessor role, every control ID exactly once, status, applicability, owner, check date, evidence and exception metadata.
+Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). The manifest must use the exact schema, template and registry versions shipped together.
+
+Required top-level fields:
+- schema_version: 1.1.0
+- template_version: 3.2.0
+- registry_version: 1.1.0
+- project: project id and exact source revision
+- assessment: timezone-aware assessed_at and assessor_role
+- controls: every registry control exactly once
+
+Every control records id, status, owner, timezone-aware checked_at, revalidate_by and evidence. Optional fields include reason, expires_at, approved_by and human_review.
 
 Allowed statuses:
-- PASS: implemented and supported by evidence that is present, readable and hash-matched.
+- PASS: implemented and supported by current evidence whose file is present, readable, non-empty and hash-matched; freshness and review gates must also pass.
 - FAIL: a verified control failure exists.
 - NOT_RUN: assessment has not been performed.
 - BLOCKED: check could not be completed.
-- UNVERIFIED: available information is insufficient.
+- UNVERIFIED: available information is insufficient or requires revalidation.
 - NOT_APPLICABLE: only a conditional control, with a specific reason.
-- EXCEPTION_APPROVED: only a non-critical control, with approving role, reason, evidence and future expiry.
+- EXCEPTION_APPROVED: only a non-critical control, with approver, reason, supporting evidence and future expiry. It cannot bypass evidence freshness.
 
-A PASS without evidence is invalid. Missing controls never default to PASS. An exception does not erase the underlying risk and must be reviewed before expiry.
+A PASS without evidence is invalid. Missing controls never default to PASS. Historical PASS assertions are not automatically carried forward by migration.
 
-## 3. Evidence integrity
+## 3. Freshness policy
+
+The registry defines these maximum evidence ages:
+| Control severity | Maximum age |
+|---|---:|
+| Critical | 30 days |
+| High | 90 days |
+| Medium | 180 days |
+
+These are repository engineering defaults, not universal legal, regulatory or industry standards. Projects may revalidate earlier; they may not extend the registry maximum without an approved registry change.
+
+Evidence with evidence_type live_external_fact has a stricter maximum age of 24 hours, regardless of control severity. This applies to changing API/provider/runtime facts where the current external contract is material. A new advisory, incident, provider notice or breaking change invalidates affected evidence immediately.
+
+For PASS and EXCEPTION_APPROVED:
+- checked_at and revalidate_by must be timezone-aware.
+- checked_at cannot be in the future.
+- revalidate_by must be in the future; the exact expiry boundary is stale.
+- revalidate_by cannot exceed the severity policy or the live external-fact limit.
+- An exception's expires_at cannot exceed its evidence freshness deadline.
+
+## 4. Independent review
+
+A PASS on a high- or critical-severity control requires:
+- reviewer identifier and reviewer role;
+- timezone-aware reviewed_at at or after checked_at and not in the future;
+- decision APPROVE;
+- reviewer identifier different from the control owner.
+
+The validator can compare supplied identifiers and check timestamps. It cannot prove that the reviewer is a real human, that the person has the claimed role, or that the review was genuinely independent. Those require organizational controls and audit.
+
+## 5. Evidence integrity and URL boundaries
 
 - Evidence paths are relative to the project root and must resolve inside it.
-- Absolute paths, parent traversal, symlink components, missing files and unreadable files are rejected.
-- Each evidence item records a SHA-256 digest and a short claim describing what it proves.
-- Evidence should be safe, redacted and free of secrets/customer data. The validator never prints evidence contents.
-- A checksum proves file identity, not that evidence is truthful or sufficient. A human reviewer must assess claim and scope.
-- Tie the manifest to the exact source commit and tested artifact. Refresh evidence when relevant inputs change.
+- Absolute paths, parent traversal, symlink components, missing, empty, unreadable and oversized files are rejected.
+- A manifest cannot be used as its own evidence.
+- Each evidence item records SHA-256, a short claim and evidence_type.
+- URL/live_external_fact evidence requires a syntactically valid HTTPS source_url.
+- The validator does not perform network requests. HTTPS syntax does not prove that a source is official or that its claim is true; a human reviewer must verify source authority and scope.
+- Evidence must be safely redacted and free of secrets/customer data. The validator never prints evidence contents.
+- A checksum proves file identity, not truth, sufficiency or authenticity.
 
-## 4. Control applicability and strict mode
+## 6. Strict versions and commands
 
-The control registry labels each control always or conditional, with severity critical, high or medium.
+Version mismatches are errors, not warnings. Schema, template, registry and manifest must target the same versions.
 
-- All controls must appear exactly once in the manifest.
-- Conditional controls may be NOT_APPLICABLE only with a reason.
-- Always-applicable controls cannot be marked NOT_APPLICABLE.
-- Critical controls cannot use EXCEPTION_APPROVED.
-- Normal mode validates manifest structure and evidence integrity and reports status counts. It does not claim compliance merely because the manifest is valid.
-- With --require-compliant, all always-applicable controls must be PASS. Conditional controls must be PASS or justified NOT_APPLICABLE. A valid exception is allowed only for non-critical controls. FAIL returns exit code 1; incomplete/blocked states return exit code 2.
-- Use strict mode in an adopting project's CI only after the project maintains a complete manifest and evidence. Do not run strict mode against the illustrative example.
+~~~bash
+# Check the template/schema/registry/migration/example version matrix.
+python3 scripts/validate_template_compliance.py --check-versions
 
-## 5. Example commands
+# Validate the synthetic starter (valid structure, intentionally not compliant).
+python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.example.yml --json
 
-    python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.example.yml
-    python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.example.yml --json
-    python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.yml --require-compliant
-    python3 -m unittest discover -s tests -p 'test_template_compliance.py' -v
+# Validate an adopting project's manifest.
+python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.yml
 
-The script uses the repository's existing pinned PyYAML and jsonschema dependencies. It does not add a new dependency.
+# Use strict mode only for a real project manifest with current evidence.
+python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.yml --require-compliant
 
-## 6. Security boundaries and limitations
+# Run compliance regression tests.
+python3 -m unittest discover -s tests -p 'test_template_compliance.py' -v
+~~~
+
+Normal mode validates shape, coverage, integrity, freshness and review metadata and reports status counts. It does not claim compliance merely because the manifest is valid. With --require-compliant, incomplete/blocked/unverified states return exit code 2; validation errors and FAIL return exit code 1.
+
+## 7. Migration from schema 1.0.0
+
+Run the migration from the project root:
+
+~~~bash
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.1.yml
+~~~
+
+The migration:
+- supports schema 1.0.0 only;
+- writes a separate output and refuses to overwrite either the input or an existing output;
+- preserves the original file;
+- updates schema/template/registry version markers;
+- preserves FAIL and justified NOT_APPLICABLE states;
+- changes historical PASS and EXCEPTION_APPROVED to UNVERIFIED because the old manifest does not establish the new freshness and independent-review requirements;
+- adds evidence_type=file to existing file evidence;
+- sets revalidate_by to the historical checked_at, deliberately making prior evidence immediately due for revalidation rather than inventing a new validity period;
+- never creates human-review metadata or declares compliance.
+
+Review the generated file, refresh evidence, set real revalidation deadlines and obtain required reviews before restoring any PASS state. The migration is a structural aid, not a compliance assessment.
+
+## 8. Security boundaries and limitations
 
 - The manifest is an assertion by the adopting project, not proof by itself.
-- The validator checks schema, control completeness, evidence file integrity and exception shape/expiry. It does not independently test live security, crawlability, WCAG conformance, backup restoration, data deletion, deployment or business logic.
-- It is not a replacement for SAST, DAST, dependency scanning, penetration testing, accessibility testing, disaster recovery drills or independent review.
+- The validator does not independently test live security, accessibility, crawler behavior, backup restoration, data deletion, deployment or business logic.
+- It is not a replacement for SAST, DAST, dependency scanning, penetration testing, accessibility testing, disaster-recovery drills or independent review.
+- The validator performs no outbound network requests and must run in trusted CI with read-only repository permissions.
 - Never store real secrets, private customer data, identity records or production database dumps in evidence.
-- Run in a trusted CI environment with read-only repository permissions. Do not grant the validator deployment or production credentials.
 
-## 7. Acceptance tests
+## 9. Acceptance coverage
 
-- Valid manifest and matching evidence pass structural validation.
-- Missing, duplicate or unknown control IDs are rejected.
-- PASS without evidence is rejected.
-- Missing evidence, absolute/traversal paths, symlink escape and checksum mismatch are rejected.
-- NOT_APPLICABLE without reason and on always-applicable controls is rejected.
-- Critical-control exception is rejected; expired exception is rejected.
-- FAIL causes exit code 1; incomplete strict assessment causes exit code 2.
-- JSON output is deterministic and contains no evidence file contents.
+Automated tests cover valid synthetic manifests; missing/duplicate/unknown controls; strict version mismatch; stale and exact-expiry boundaries; future, malformed and timezone-less timestamps; severity and 24-hour live-fact freshness caps; high/critical review requirements and owner/reviewer separation; evidence absence, emptiness, hash mismatch, self-reference, path traversal and symlinks; conditional N/A; exception expiry and freshness; YAML aliases/duplicate keys; migration preservation and no-overwrite behavior.
+
+The validator does not certify real-world source authenticity or human independence.
