@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.5.0  
+**Version:** 5.6.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -239,7 +239,7 @@ All Skills apply `GLOBAL_RULES.md`. The following sections are additional domain
 | contract-first-project-planning | 8, 9, 14 |
 | digital-service-center-operations | 1, 5, 7, 15 |
 | financial-data-governance | 5, 7, 16 |
-| github-delivery | 11, 12, 17 |
+| github-delivery | 11, 12, 17, 22 |
 | mariadb-database-engineering | 3, 4, 5, 6 |
 | mcp-and-api-integration | 4, 6, 11, 12 |
 | memory-governance-and-source-control | 5, 12, 16, 17 |
@@ -253,14 +253,14 @@ All Skills apply `GLOBAL_RULES.md`. The following sections are additional domain
 | security-audit | 3, 4, 6, 9, 10, 11, 12 |
 | universal-skill-creator | 10, 11, 14, 17 |
 | upi-payment-integrity | 4, 5, 6, 7 |
-| website-seo-and-local-search | 1, 2, 15 |
+| website-seo-and-local-search | 1, 2, 15, 21 |
 | youtube-channel-operations | 4, 6, 11, 12, 14, 15, 17 |
 | youtube-content-and-trust-safety | 11, 14, 15 |
 | image-document-photo-preparation | 5, 14, 17, 20 |
-| incremental-verification-and-evidence-ledger | 3, 5, 8, 12, 14, 17 |
+| incremental-verification-and-evidence-ledger | 3, 5, 8, 12, 14, 17, 22 |
 | accessibility-engineering | 1, 2, 14 |
 | browser-testing-and-automation | 1, 2, 4, 10, 11 |
-| ci-cd-and-release-engineering | 4, 10, 12, 13 |
+| ci-cd-and-release-engineering | 4, 10, 12, 13, 22 |
 | cloud-architecture-and-cost-optimization | 3, 4, 5, 12, 13 |
 | code-review-and-quality | 3, 8, 9, 10, 12, 17 |
 | data-analysis-and-visualization | 5, 14, 16 |
@@ -296,3 +296,32 @@ Applies to image restoration, portrait enhancement, and photographs prepared for
 - Verify the actual issuing authority, jurisdiction, document type, dimensions, crop, background, file format, file-size limit, and other applicable requirements from current official sources. Do not assume passport, visa, and ID-photo specifications are universal.
 - Inspect the exported image and report which requirements were actually checked. A visually improved photograph is not automatically officially compliant.
 - Verify the available image-processing tool and its actual behavior. Do not claim deterministic editing, metadata removal, or successful export unless the operation was supported and verified.
+
+
+## 21. AI search, answer engines and generative search optimization
+
+Applies to website SEO, public knowledge pages, publishers, local businesses and any product seeking discovery or citation in AI-powered search.
+
+- Follow the dedicated [AI Search Optimization Standard](docs/AI_SEARCH_OPTIMIZATION.md) and the active website template's Section 23.
+- Optimize for crawlability, indexability, factual accuracy, original value, source attribution, clear entities and useful page structure—not secret ranking formulas.
+- Treat Google Search, Bing/Copilot, ChatGPT Search and other providers as separate products with provider-specific documentation and crawler identities.
+- Keep search discovery, model training and user-triggered retrieval permissions separate. An allow decision for one purpose is not permission for another.
+- Verify crawlers through current official IP/DNS verification methods where relevant; User-Agent alone is not identity proof.
+- Never use robots.txt as access control. Protect private routes and data with server-side authentication and authorization.
+- Use structured data only when accurate, visible-content-aligned and policy-eligible. No schema, llms.txt, AI meta tag or citation technique guarantees ranking or inclusion.
+- Require original, people-first content, verifiable authorship, current primary sources and clear jurisdiction/date context for consequential claims.
+- Separate indexing, organic impressions/clicks, AI citations, AI referrals and conversions. Treat provider citation data as sampled/aggregated when documented and do not infer causality.
+- Do not create doorway pages, near-duplicate query pages, fabricated reviews/citations, hidden prompts or content designed to manipulate AI systems.
+
+## 22. Universal template compliance manifests and evidence
+
+Applies when an adopting project uses the Universal Template Compliance Engine.
+
+- Read [TEMPLATE_COMPLIANCE_ENGINE.md](docs/TEMPLATE_COMPLIANCE_ENGINE.md) and use the published schema and control registry from the same template release.
+- Maintain a manifest tied to the exact project source revision and template version. Include every registered control exactly once.
+- A PASS requires readable, in-root evidence with a matching SHA-256 digest and a clear claim. Hash integrity does not prove that evidence is truthful or sufficient; human review remains required.
+- Reject absolute paths, traversal, symlink escapes, missing files, duplicate/unknown/missing control IDs and expired exceptions.
+- NOT_APPLICABLE is allowed only for conditional controls and requires a reason. Critical controls cannot be excepted.
+- Missing, NOT_RUN, BLOCKED, UNVERIFIED and FAIL states must never be silently promoted to PASS.
+- Use strict CI mode only when a project has a complete, current manifest and evidence. The public example manifest is illustrative and intentionally not compliant.
+- The engine is an evidence/manifest validator, not a substitute for live security tests, accessibility assessment, restore drills, crawler tests or independent review.

@@ -37,5 +37,8 @@ jobs:
       - name: Check shared Skill boilerplate matches canonical text
         run: python3 scripts/sync_skill_boilerplate.py --check
 
+      - name: Validate Universal Template compliance example manifest
+        run: python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.example.yml --json
+
       - name: Run validator unit tests
         run: python3 -m unittest discover -s tests -v

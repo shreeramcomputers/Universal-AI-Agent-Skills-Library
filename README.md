@@ -24,6 +24,9 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [Website/software legal and project page standard](docs/WEBSITE_PROJECT_PAGE_STANDARD.md)
 - [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
 - [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
+- [Universal AI Search & Answer Engine Optimization Standard](docs/AI_SEARCH_OPTIMIZATION.md)
+- [Universal Secure Web System Template 3.0.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
+- [Universal Template Compliance Engine](docs/TEMPLATE_COMPLIANCE_ENGINE.md)
 - [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
 
 ## Universal AI compatibility and Skill management
@@ -84,9 +87,14 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
-- A pinned YAML-based Python validator and unit tests.
+- A pinned YAML/JSON-Schema-based Skill validator, a Universal Template compliance manifest/evidence validator, and unit tests.
+- A vendor-neutral AI Search Optimization standard covering Google, Bing/Copilot, ChatGPT Search, crawler governance, content trust and AI visibility measurement.
 - GitHub Actions validation plus separate instruction/credential and ClamAV security scans.
 - Security policy, incident response, scanning guidance, client compatibility matrix, support, code-of-conduct, changelog, and roadmap documents.
+
+## Universal web engineering and compliance
+
+The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for website/browser-system work. Version 3.0.0 adds AI Search Optimization, disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser compatibility, localization, observability, release/rollback, API lifecycle, feature flags, cost governance, documentation, operations, user data rights and a reusable compliance evidence engine. The engine validates a project's manifest and evidence integrity; it does not certify runtime compliance.
 
 ## Skill catalogue
 
@@ -134,7 +142,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 | `test-driven-development` | Red-green-refactor implementation and regression testing |
 | `universal-skill-creator` | Creating, upgrading, reviewing, and validating portable skills |
 | `upi-payment-integrity` | UPI intent/QR integrity and server-side payment verification |
-| `website-seo-and-local-search` | Technical SEO, local search, structured data, and evidence-based listings |
+| `website-seo-and-local-search` | Technical SEO, local search, structured data, AI search visibility, and content trust |
 | `workflow-automation-and-process-design` | Safe, observable, approval-aware workflow automation |
 | `youtube-channel-operations` | End-to-end YouTube channel planning, publishing, community, and analytics operations |
 | `youtube-content-and-trust-safety` | Accurate YouTube content and platform/trust review |

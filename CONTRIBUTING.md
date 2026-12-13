@@ -14,7 +14,7 @@ Thank you for helping improve the Universal AI Agent Skills Library.
 3. Keep SKILL.md focused and under 500 lines where practical. Move detailed reference material to references/.
 4. Include activation/use cases, a clear workflow, safety boundaries, failure paths, and an expected output.
 5. Use portable instructions. Avoid one person's defaults, private URLs, private data, and unverified runtime assumptions.
-6. Link to GLOBAL_RULES.md, relevant SKILL_RULES.md sections, and PROJECT_CONFIG.md.
+6. Link to GLOBAL_RULES.md, relevant SKILL_RULES.md sections, and AI_CONTEXT.md.
 7. Update CATALOG.json, README.md, SKILL_RULES.md, CHANGELOG.md, and installation/migration docs when relevant.
 8. Add or update tests when scripts, validation, or machine-readable behavior changes.
 
