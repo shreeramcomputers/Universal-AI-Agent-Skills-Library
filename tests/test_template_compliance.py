@@ -36,7 +36,7 @@ class TemplateComplianceTests(unittest.TestCase):
                                              reason="Not part of this synthetic fixture."))
         self.manifest = {
             "schema_version": "1.0.0",
-            "template_version": "3.0.0",
+            "template_version": "3.1.0",
             "project": {"id": "synthetic-test", "source_revision": "a" * 40, "environment": "test"},
             "assessment": {"assessed_at": "2026-12-14T00:00:00Z", "assessor_role": "test"},
             "controls": controls,
