@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "template_version": "3.0.0",
+  "template_version": "3.1.0",
   "controls": [
     {"id":"ARCH-BASELINE","title":"Architecture and existing-system baseline","applicability":"always","severity":"high"},
     {"id":"PUBLIC-PRIVATE-BOUNDARY","title":"Public/private filesystem boundary","applicability":"always","severity":"critical"},

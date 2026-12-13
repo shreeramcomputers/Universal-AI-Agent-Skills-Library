@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.0.0  
+**Version:** 3.1.0  
 **Prepared:** 14 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -1158,54 +1158,104 @@ A linter, static scan, successful build or screenshot alone does not prove runti
 
 ## 17. Date-of-work technology and API freshness protocol
 
-**Ye requirement har implementation session ke liye mandatory hai.** Document ki preparation date future tasks ki version guarantee nahi deti.
+**Purpose:** Technology, API, dependency aur hosting se jude decisions usi samay ke verified facts par based hone chahiye. Document ki preparation date ya purani memory current compatibility ka proof nahi hai.
 
-### 17.1 Freshness gate — implementation ke har din
+### 17.1 Applicability and work scope
 
-Before choosing or upgrading a technology/API/tool:
+- Yeh protocol un decisions par apply hoga jo changing external information par depend karte hain: runtime/framework versions, dependencies, APIs, authentication, quotas, pricing, deprecations, security advisories, legal requirements, OS/server support aur deployment compatibility.
+- Har chhote text, CSS ya documentation edit ke liye unrelated technologies ki poori jaanch zaroori nahi hai.
+- Jaanch ka scope task ke actual risk aur affected components ke hisaab se tay karo.
+- Work shuru karte waqt ISO 8601 date-time aur timezone record karo, example: `2026-12-14T10:30:00+05:30`.
 
-1. Write the current work date and timezone.
-2. Identify exact runtime, framework, package, SDK, API and provider that the task needs.
-3. Open the official documentation/release notes/security advisories; do not rely only on search snippets, blogs or old notes.
-4. Check latest stable release, supported branch, end-of-life date, security support, breaking changes and deprecations.
-5. Check the exact host/account/OS/PHP-FPM/Web-SAPI/browser/build tool supports it.
-6. Check all installed dependencies and their compatibility/lockfile constraints.
-7. Check current API version, endpoint, authentication, scopes, quotas, rate limits, payload contracts, SDK support and sunset notices.
-8. Check vendor privacy/retention/training/data residency/pricing/terms when sending data to an external provider.
-9. Record official URLs, release/last-updated date, checked date, version selected and reason.
-10. Pin production versions/lockfiles; do not configure production to silently track a floating `latest` tag.
-11. Run compatibility and regression tests in an isolated environment before any production rollout.
+### 17.2 Live verification rule
 
-### 17.2 Version selection rule
+Kisi badal sakne wale technical fact par dependent decision lene se pehle:
 
-- **Latest stable is a candidate, not automatic approval.** Select the newest stable, security-supported release compatible with the actual host and application.
-- Do not use alpha, beta, preview, nightly, release-candidate or end-of-life builds in production unless the owner explicitly approves a documented isolated experiment; never describe those as production stable.
-- A newer runtime that the host does not support must not be forced onto a shared-hosting account.
-- Never upgrade dependencies only to satisfy a scanner or version-number preference without reviewing compatibility, migration and rollback.
-- APIs should be version-pinned and migrated deliberately; do not assume the provider's unversioned endpoint is stable.
-- Re-check high-risk dependencies and provider advisories at release time, not only at project kickoff.
+1. Exact technology, provider, product, API, runtime aur target environment identify karo.
+2. Related official documentation, release notes, support policy aur security advisories kholo.
+3. Current stable release, supported branches, end-of-life, security support, deprecations aur breaking changes check karo.
+4. API ke liye current endpoint/version, authentication, scopes, request/response contract, quotas, rate limits, pricing, sunset notices aur SDK support check karo.
+5. External provider ko data bhejne par privacy, retention, training use, data residency, terms aur pricing check karo.
+6. Actual target environment mein compatibility check karo; sirf local ya CLI version ko production Web-SAPI/runtime ka proof mat mano.
+7. Official source URL, publication/update date (agar available ho), checked timestamp, verified version aur decision record karo.
+8. Search snippets, blogs, old notes ya AI memory ko official verification ka replacement mat mano.
 
-### 17.3 Hosting and runtime compatibility — project-specific, never assumed
+**Source priority:** Official government/regulator, official standards/specification, official vendor documentation/release notes/security advisory, aur phir authoritative project repository. Conflicting sources hon to conflict record karo aur bina resolution ke verified claim mat karo.
 
-Every project must record its actual environment. Do not copy another project's server baseline as though it applied here.
+### 17.3 Freshness and revalidation
 
-For each deployment:
+Freshness limits maximum allowed age hain, guaranteed safety period nahi. Nayi advisory, provider notice, incident ya breaking change aane par prescribed period complete hone ka wait mat karo.
 
-- Verify the real hosting provider, OS/container/runtime, web server, PHP-FPM/Web-SAPI or equivalent application runtime, database engine/version, extensions/drivers, file permissions, document root and account limits.
-- Verify selectable runtime versions with the provider and test the actual web request path; CLI output is not proof of Web-SAPI behavior.
-- Confirm the selected stable version is security-supported and compatible with application code, packages, native extensions, database drivers and build artifacts.
-- Test in staging or an isolated environment; keep production on its known-good version until an approved migration and recovery path exist.
-- Record `UNVERIFIED` when the provider does not expose a capability or there is no evidence. Never assume root, Redis, Docker, daemons, shell access, cron behavior or an extension/service.
-- A different project may legitimately use a different stack. This template standardizes engineering and security outcomes, not one mandatory language or hosting vendor.
+| Information type | Default freshness requirement | Recheck trigger |
+|---|---|---|
+| Active security incident, critical advisory, release/deployment decision | Action se just pehle live check | Nayi advisory ya incident par turant |
+| API endpoint, authentication, scopes, quotas, rate limits, pricing, provider contract | Task start aur integration/release se pehle; maximum 24 hours purana evidence | Provider change, error, deprecation ya contract notice |
+| Runtime, framework, dependency support, EOL aur host compatibility | Upgrade task start karte waqt aur upgrade/release se pehle | Session 24 hours se zyada chale, naya advisory aaye ya environment badle |
+| General stable-version reference | Current task/session mein verify | Session lamba ho, naya release/advisory aaye ya decision dobara liya jaye |
 
-### 17.4 Daily technology ledger
+- High-risk action se just pehle required checks repeat karo, chahe pehli jaanch freshness window ke andar ho.
+- Purana evidence naye release, advisory ya provider notice ke baad automatically invalid maana jayega.
+- Agar source ki publication date available nahi hai, checked timestamp record karo aur uncertainty batao.
 
-| Check date/time | Technology/API/tool | Previous version | Current official stable | Host/provider support | Advisories/EOL checked | Selected version + reason | Official source |
+### 17.4 Stable version selection
+
+- Latest stable ek candidate hai, automatic approval nahi.
+- Chuna gaya version sabse naya aisa production release hona chahiye jo security-supported ho, target platform par supported ho, application/dependency constraints se compatible ho aur required tests pass kare.
+- Sirf version number bada hone ke karan upgrade mat karo. Migration risk, breaking changes, extension/driver compatibility, support window aur rollback bhi dekho.
+- Alpha, beta, preview, nightly aur release-candidate builds production ke liye acceptable nahi hain. Isolated experiment ke liye explicit owner approval aur clear labeling zaroori hai.
+- End-of-life version ko naya production baseline mat banao. Agar migration turant possible na ho, risk, compensating controls, owner aur migration deadline record karo.
+- Production dependencies ko lockfile, exact version, image digest ya platform-appropriate pinning se control karo. Floating `latest` tag par production depend na ho.
+- Version pinning ka tareeka ecosystem ke hisaab se chuno; lockfile aur package-manager constraints ka respect karo.
+- Upgrade se pehle isolated/staging test, regression test aur recovery/rollback plan taiyar karo.
+
+### 17.5 Project-specific Server Profile
+
+Har project apne actual environment ka profile rakhe. Kisi doosre project ka server profile copy karke applicable mat mano.
+
+Profile mein, jahan relevant ho, ye details hon:
+
+- Hosting model/provider aur deployment region/data-residency scope.
+- OS/container aur version; web server/reverse proxy.
+- Runtime, version aur SAPI (example: PHP-FPM vs CLI).
+- Framework, package manager aur dependency lockfile.
+- Database engine/version aur required drivers/extensions.
+- Root/admin/shell access ki actual situation.
+- Network egress, firewall aur required external services.
+- Actual document root, public/private storage boundary aur symlink behavior.
+- Secrets/private configuration storage ka secure type aur access boundary.
+- Backup/restore capability, retention aur recovery evidence.
+- Memory, CPU, execution time, upload, request-size aur other hosting limits.
+- Timezone, scheduled-job/cron capability aur monitoring access.
+- Verification timestamp, evidence/source, verifier aur profile scope.
+
+**Privacy and accuracy:**
+- Profile project-internal aur access-controlled hona chahiye.
+- Public repository mein credentials, tokens, customer data, exact sensitive filesystem paths ya private infrastructure identifiers mat rakho.
+- Jahan exact value share karna safe na ho, wahan capability/status ya redacted reference record karo.
+- `UNVERIFIED` ko verified capability ki tarah present mat karo.
+- CLI configuration ko Web-SAPI configuration ka proof mat mano.
+- `.htaccess` ya kisi ek web-server feature ko universal security boundary mat mano. Provider/server configuration aur actual HTTP behavior se protection verify karo.
+
+### 17.6 Verification ledger
+
+Task ki complexity aur risk ke hisaab se short ya detailed ledger rakho. Consequential upgrade, integration, security decision aur release mein evidence record karna mandatory hai.
+
+| Checked at (ISO 8601) | Technology/API | Existing version | Official stable/support status | Target environment support | Advisory/EOL result | Selected version + reason | Official source |
 |---|---|---|---|---|---|---|---|
-| `[DATE + TZ]` | `[NAME]` | `[VERSION]` | `[VERSION]` | `[YES/NO/UNVERIFIED]` | `[RESULT]` | `[PINNED VERSION + REASON]` | `[OFFICIAL URL]` |
+| `[TIMESTAMP + TZ]` | `[NAME]` | `[VERSION]` | `[VERSION / STATUS]` | `[VERIFIED / UNVERIFIED]` | `[RESULT]` | `[DECISION + REASON]` | `[OFFICIAL URL]` |
+
+Ledger mein sirf wahi claims `VERIFIED` likho jinke support mein current evidence available hai. Estimates, user-provided values aur historical values ko alag label karo.
+
+### 17.7 Unavailable evidence and safe continuation
+
+- Official source, provider confirmation ya runtime evidence available na ho to related claim ko `UNVERIFIED` likho.
+- Jis upgrade, integration, security decision ya deployment ki safety us missing evidence par depend karti hai, use roko aur required information/approval maango.
+- Missing evidence se unrelated safe research, documentation ya reversible work continue ho sakta hai.
+- Guess karke version, server capability, API behavior ya legal compliance declare mat karo.
+- Final report mein `VERIFIED`, `USER-CONFIRMED`, `UNVERIFIED` aur `RECOMMENDATION` ko clearly separate dikhao.
+- Release/deployment se pehle compatibility, security, regression, backup/recovery aur rollback evidence dobara check karo.
 
 ---
-
 ## 18. Implementation workflow and gates
 
 ### Phase -1 — Mandatory template read

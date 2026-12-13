@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgraded the Universal Secure Web System & Website Engineering Template from 3.0.0 to 3.1.0. Reworked Section 17 into a risk-based live verification protocol with freshness/revalidation windows, stable-version selection, project-specific server profiles, privacy boundaries, evidence ledger and safe handling of unverified facts. Updated the compliance example/registry and test fixture to target template 3.1.0; no compliance control IDs or schema structure changed.
+
 - Upgraded the Universal Secure Web System & Website Engineering Template from 2.0.0 to 3.0.0. Added AI Search/AEO/GEO requirements and 15 additional engineering domains covering disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser/device compatibility, localization, observability, staged deployment/rollback, database recovery, API lifecycle, feature flags, cost governance, technical documentation, operations ownership and user data rights.
 - Added the Universal AI Search & Answer Engine Optimization Standard with current provider-specific crawler governance, Google/Bing/ChatGPT Search guidance, people-first content, entity/structured-data integrity, local/multilingual discovery, citation measurement and explicit no-guarantee safeguards.
 - Added the Universal Template Compliance Engine: JSON Schema, stable control registry, example YAML manifest, evidence SHA-256/path validation, strict compliance gate, synthetic tests and CI validation. It validates manifests/evidence; it does not claim live security or runtime certification.
