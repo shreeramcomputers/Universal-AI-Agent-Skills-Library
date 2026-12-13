@@ -142,7 +142,7 @@ The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMP
 | `test-driven-development` | Red-green-refactor implementation and regression testing |
 | `universal-skill-creator` | Creating, upgrading, reviewing, and validating portable skills |
 | `upi-payment-integrity` | UPI intent/QR integrity and server-side payment verification |
-| `website-seo-and-local-search` | Technical SEO, local search, structured data, and evidence-based listings |
+| `website-seo-and-local-search` | Technical SEO, local search, structured data, AI search visibility, and content trust |
 | `workflow-automation-and-process-design` | Safe, observable, approval-aware workflow automation |
 | `youtube-channel-operations` | End-to-end YouTube channel planning, publishing, community, and analytics operations |
 | `youtube-content-and-trust-safety` | Accurate YouTube content and platform/trust review |

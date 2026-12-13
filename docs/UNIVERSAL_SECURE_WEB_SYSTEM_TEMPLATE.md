@@ -1093,17 +1093,19 @@ Prompt filters, special delimiters, system prompts and keyword blocklists are he
 
 ---
 
-## 15. SEO, content and metadata (public-facing sites)
+## 15. SEO, content, metadata and AI search discoverability
 
-- Use accurate page titles, descriptions, canonical URLs, language and structured data only when claims are verified.
-- `robots.txt` and `sitemap.xml` must exclude login/private/admin routes and avoid exposing internal paths.
-- Do not index customer pages, previews, staging or authenticated documents.
-- Keep business name, address, service details, contact details and hours verified; no fabricated reviews/testimonials/metrics/certifications.
-- Respect image/font licensing and image alt text; decorative images should not add noise to screen readers.
-- Avoid keyword stuffing and misleading metadata.
+Apply the complete [Universal AI Search & Answer Engine Optimization Standard](AI_SEARCH_OPTIMIZATION.md) to public-facing, indexable content. It covers conventional search, AI-powered search, answer engines, local discovery and citation measurement; it does not promise rankings or AI citations.
 
----
-
+- Use accurate titles, descriptions, headings, canonical URLs, language annotations and structured data only when claims are visible and verified.
+- Maintain one authoritative route registry and sitemap source. Exclude login/private/admin routes, previews, staging, customer records and authenticated documents from public indexing.
+- Publish original, useful, people-first content with clear authorship, evidence, update history and appropriate expert review.
+- Make important page content available as crawlable HTML; do not rely solely on client-side rendering, hidden tabs, images of text or user interaction.
+- Maintain accurate organization, product, person and local-business facts; never fabricate reviews, locations, awards, metrics, certifications or affiliations.
+- Manage search and AI crawler permissions separately by documented business choice. Verify crawler identity using current provider guidance; never trust User-Agent alone.
+- Use Schema.org vocabulary only when appropriate, supported by visible page content and current search-provider policies. Structured data does not guarantee rich results, ranking or citation.
+- Do not add llms.txt, AI-only schema, keyword blocks, hidden content or large numbers of near-duplicate pages as supposed ranking shortcuts. Optional conventions require a documented consumer/use case.
+- Measure indexing, search traffic, AI citations, referral traffic and conversions as separate metrics. Distinguish observed correlation from causal impact.
 ## 16. Testing and quality assurance matrix
 
 All relevant tests must be recorded against the exact source commit and environment.
