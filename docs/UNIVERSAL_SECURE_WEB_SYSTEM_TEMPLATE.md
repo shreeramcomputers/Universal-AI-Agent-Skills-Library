@@ -1790,7 +1790,7 @@ The reusable reference implementation is in [TEMPLATE_COMPLIANCE_ENGINE.md](TEMP
 
 - Validate YAML safely, reject duplicate keys/unsafe tags, validate JSON Schema, detect duplicate/unknown/missing control IDs and check evidence paths/hashes.
 - Reject absolute paths, parent traversal, symlink escapes, unreadable evidence, hash mismatches and expired exceptions.
-- Produce deterministic JSON and human-readable Markdown summaries with counts, control status and remediation hints; redact evidence contents.
+- Produce deterministic JSON and human-readable console summaries with counts, control status and remediation hints; redact evidence contents.
 - Default mode validates manifest and evidence integrity without claiming project compliance. --require-compliant fails closed unless all required applicable controls are PASS or have a valid allowed exception.
 - CI should run validator on relevant changes. Use strict mode only after a complete manifest and evidence are maintained; the library's illustrative NOT_RUN example is not compliance.
 - The engine validates supplied evidence and configured controls; it is not a full vulnerability scanner, live crawler, WCAG certification, restore test or runtime compliance proof.

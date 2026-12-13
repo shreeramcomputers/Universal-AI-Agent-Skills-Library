@@ -71,7 +71,7 @@ def safe_project_file(root: Path, relative: str) -> tuple[Path | None, str | Non
     windows = PureWindowsPath(relative)
     if posix.is_absolute() or windows.is_absolute() or windows.drive:
         return None, "absolute evidence paths are forbidden"
-    if any(part in ("..", ".") for part in posix.parts):
+    if any(part in ("..", ".") for part in (*posix.parts, *windows.parts)):
         return None, "parent/current-directory path components are forbidden"
     candidate = root
     for part in posix.parts:

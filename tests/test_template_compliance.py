@@ -126,6 +126,10 @@ class TemplateComplianceTests(unittest.TestCase):
         self.write_manifest()
         report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
         self.assertTrue(any("absolute evidence paths" in error for error in report["errors"]))
+        self.manifest["controls"][0]["evidence"][0]["path"] = r"..\\outside\\evidence.txt"
+        self.write_manifest()
+        report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
+        self.assertTrue(any("parent/current-directory" in error for error in report["errors"]))
 
     def test_symlink_evidence_is_rejected(self):
         target = self.root / "external.txt"
