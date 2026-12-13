@@ -1,4 +1,5 @@
 """Synthetic tests for the Universal Template compliance validator."""
+import copy
 import hashlib
 import json
 import shutil
@@ -87,7 +88,7 @@ class TemplateComplianceTests(unittest.TestCase):
         self.assertTrue(any("required registry control is missing" in error for error in report["errors"]))
 
     def test_duplicate_control_is_rejected(self):
-        self.manifest["controls"].append(dict(self.manifest["controls"][0]))
+        self.manifest["controls"].append(copy.deepcopy(self.manifest["controls"][0]))
         self.write_manifest()
         report = validate_manifest(self.root, Path("architecture/template-compliance.yml"))
         self.assertTrue(any("duplicate control ID" in error for error in report["errors"]))
@@ -154,7 +155,7 @@ class TemplateComplianceTests(unittest.TestCase):
         self.assertTrue(any("only for conditional controls" in error for error in report["errors"]))
 
     def test_critical_control_cannot_be_excepted(self):
-        item = self.manifest["controls"][0]
+        item = next(item for item in self.manifest["controls"] if item["id"] == "PUBLIC-PRIVATE-BOUNDARY")
         item.update({
             "status": "EXCEPTION_APPROVED",
             "reason": "synthetic exception",
