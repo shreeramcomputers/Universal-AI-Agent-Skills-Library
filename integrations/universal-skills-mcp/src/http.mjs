@@ -17,7 +17,7 @@ if (allowedHosts.some(v => !/^(?:[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?|\[[0-9a-f:]+\]
   throw new Error('MCP_ALLOWED_HOSTS contains an invalid host. Wildcards are not allowed.');
 }
 
-const app = createMcpExpressApp({ host, allowedHosts: loopback ? undefined : allowedHosts, jsonLimit: '256kb' });
+const app = createMcpExpressApp({ host, allowedHosts: allowedHosts.length ? allowedHosts : undefined, jsonLimit: '256kb' });
 app.disable('x-powered-by');
 app.use((_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
 const nodeHandler = toNodeHandler(createMcpHandler(() => createSkillsMcpServer()));
@@ -65,7 +65,17 @@ app.get('/healthz', (_req, res) => res.json({
   service: 'universal-ai-agent-skills-library-mcp',
   mode: 'read-only'
 }));
-app.all('/mcp', rateLimit, authenticate, (req, res) => { void nodeHandler(req, res, req.body); });
+app.all('/mcp', rateLimit, authenticate, (req, res, next) => {
+  try {
+    Promise.resolve(nodeHandler(req, res, req.body)).catch(next);
+  } catch (error) {
+    next(error);
+  }
+});
+app.use((error, _req, res, next) => {
+  if (res.headersSent) return next(error);
+  return res.status(500).json({ error: 'MCP request failed.' });
+});
 app.use((_req, res) => res.status(404).json({ error: 'Not found.' }));
 
 app.listen(port, host, () => {
