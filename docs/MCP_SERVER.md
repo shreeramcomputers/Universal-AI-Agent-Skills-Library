@@ -95,14 +95,14 @@ For network binding, set all of the following before starting the process:
 Example (use your own secret; do not copy a literal token into files):
 
 ```bash
-MCP_HOST=127.0.0.1
+MCP_HOST=0.0.0.0
 MCP_PORT=3333
 MCP_ALLOWED_HOSTS=mcp.example.com
 export MCP_HTTP_BEARER_TOKEN="REPLACE_WITH_64_RANDOM_HEX_CHARACTERS"
 npm run start:http
 ```
 
-The sample binds to loopback. For a real remote deployment, put it behind a correctly configured TLS reverse proxy/gateway, route only the intended MCP path, enforce authentication and rate limiting at the edge, restrict network access, rotate credentials, monitor abuse and keep the application process unprivileged. Do not expose the port directly to the public internet.
+Binding to `0.0.0.0` is only for a controlled server/container network. Put the endpoint behind a correctly configured TLS reverse proxy/gateway, route only the intended MCP path, enforce authentication and rate limiting at the edge, restrict inbound network access with a firewall/security group, rotate credentials, monitor abuse and keep the process unprivileged. Do not expose the application port directly to the public internet. For a same-machine reverse proxy, a loopback listener is preferable; set `MCP_HOST=127.0.0.1` and configure the exact `MCP_ALLOWED_HOSTS` value as well.
 
 The bearer token is a narrow shared-secret gate, **not OAuth** and not per-user identity. The in-process limiter is a basic per-process safeguard, not a replacement for gateway-level rate limiting or a multi-instance quota service. Do not forward untrusted `X-Forwarded-For` headers as identity without trusted-proxy configuration.
 
