@@ -3,7 +3,7 @@ import * as z from 'zod/v4';
 import { DOCS, createLibrary } from './library.mjs';
 
 const library = createLibrary();
-const readOnly = Object.freeze({ readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+const readOnly = Object.freeze({ readOnlyHint: true, destructiveHint: false, openWorldHint: true });
 
 function result(value) {
   return { content: [{ type: 'text', text: JSON.stringify(value, null, 2) }] };
