@@ -123,7 +123,7 @@ test('reports upstream errors without silently substituting stale content', asyn
   const library = createLibrary({ fetcher, ttl: 0 });
   await library.status();
   fail = true;
-  await assert.rejects(library.status(), /rate limit\/access restriction/);
+  await assert.rejects(library.status(), /rate limit or access restriction/);
 });
 
 test('uses a fixed commit and does not resolve moving main', async () => {
