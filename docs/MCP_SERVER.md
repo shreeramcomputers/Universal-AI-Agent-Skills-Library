@@ -98,7 +98,7 @@ Example (use your own secret; do not copy a literal token into files):
 MCP_HOST=127.0.0.1
 MCP_PORT=3333
 MCP_ALLOWED_HOSTS=mcp.example.com
-MCP_HTTP_BEARER_TOKEN=<inject-a-random-secret-of-at-least-32-characters>
+export MCP_HTTP_BEARER_TOKEN="REPLACE_WITH_64_RANDOM_HEX_CHARACTERS"
 npm run start:http
 ```
 
