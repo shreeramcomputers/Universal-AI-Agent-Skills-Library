@@ -2,7 +2,7 @@
 
 Read-only Model Context Protocol server for the public Universal AI Agent Skills Library.
 
-Full setup, generic client configuration, optional HTTP hosting, security limits and validation status: [MCP Server Guide](../../../docs/MCP_SERVER.md).
+Full setup, generic client configuration, optional HTTP hosting, security limits and validation status: [MCP Server Guide](../../docs/MCP_SERVER.md).
 
 ## Quick start
 
