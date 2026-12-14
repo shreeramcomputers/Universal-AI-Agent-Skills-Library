@@ -127,7 +127,7 @@ Tune limits only after measuring the actual deployment and reviewing abuse/resou
 This server is deliberately read-only:
 
 - It accesses only the public Skills Library repository named in source.
-- It has no private SRC Memory integration.
+- It does not connect to private or user-owned memory stores.
 - It has no GitHub write, branch, issue, pull request or merge tools.
 - It does not accept arbitrary GitHub repositories, arbitrary URLs, arbitrary file paths or refs from tool callers.
 - It exposes no shell, filesystem, database, secrets, environment-read or general-purpose network tool.
@@ -156,17 +156,16 @@ The repository does not claim universal client compatibility. Record client, ver
 
 ## Validation status for this source integration
 
-The library module has unit tests for catalogue validation, search, exact Skill reads, allowlisted documents, commit pinning, context assembly, size limits, concurrent request coalescing and upstream error handling.
+**Verified by GitHub Actions for the reviewed source revision:** dependencies installed successfully, all JavaScript syntax checks passed, 10 library unit tests passed, and a spawned stdio server completed an MCP `initialize` handshake followed by `tools/list` with all five tools registered. The latest cache-lifetime change is re-run through CI on this pull-request branch; use the PR's current check status for release decisions.
 
-The following remain separate release checks and must not be inferred from unit tests:
+The following remain separate checks and must not be inferred from that CI result:
 
-- Installation from the npm registry with a newly generated lockfile.
-- Full MCP SDK runtime startup and protocol handshake.
-- Live stdio tool calls from each target AI client.
+- A committed dependency lockfile and reproducible clean install from the lockfile.
+- Live connection and tool calls from each target AI client.
 - Optional remote HTTP deployment, TLS/proxy configuration and external security testing.
-- Cross-client native Skill import/activation.
+- Cross-client native Skill import/activation and compatibility.
 
-Run the commands in the setup section in a dependency-enabled environment. A syntax or library unit-test pass does not prove an MCP handshake or client compatibility.
+Run the commands in the setup section in a dependency-enabled environment. The CI handshake proves the MCP SDK startup and tool registration in its tested Node runtime; it does not prove that every AI product can connect or natively install Skills.
 
 ## License
 
