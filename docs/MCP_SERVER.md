@@ -113,7 +113,7 @@ The HTTP process provides `/healthz` and `/mcp`; other paths return 404. It disa
 - Repository files are read from the fixed public repository only.
 - A single fetched text file is limited to 512 KiB.
 - Fetch timeout is 10 seconds.
-- Successful content and metadata are cached in process for up to 60 seconds by default; identical concurrent requests are coalesced.
+- Successful content and metadata are cached in process for up to 5 minutes by default; identical concurrent requests are coalesced.
 - Search returns at most 30 entries per page.
 - Task context accepts at most 8 Skills and 4 additional documents.
 - Task context is limited to 100,000 characters by default. Oversized results fail with a clear error; they are never silently truncated.
