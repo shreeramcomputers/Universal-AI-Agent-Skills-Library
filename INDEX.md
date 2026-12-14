@@ -1,6 +1,6 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.1.1 | **AI Repository Context Version:** 1.16.0 | **Context updated:** 2026-12-14  
+**Repository version:** 4.2.0 | **AI Repository Context Version:** 1.17.0 | **Context updated:** 2026-12-15  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
 **GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.6.0
 
@@ -65,14 +65,18 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-Repository version: 4.1.0
-AI Repository Context Version: 1.15.0
+Repository version: 4.2.0
+AI Repository Context Version: 1.17.0
 Catalogue version: 4.5.3
 Skill count: 48
 GLOBAL_RULES version: 5.0.0
 SKILL_RULES version: 5.6.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
+
+## Public MCP integration
+
+A read-only MCP server is available at [`integrations/universal-skills-mcp/`](integrations/universal-skills-mcp/), with setup and security documentation in [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md). It exposes public catalogue discovery, complete Skill/document reads, and commit-pinned task-context assembly. It does not provide private-memory access, GitHub writes, native Skill activation, background synchronization, or a hosted endpoint. Verify each MCP client separately.
 
 ## AI initialization guide
 
