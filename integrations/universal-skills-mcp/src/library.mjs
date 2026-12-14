@@ -111,7 +111,7 @@ async function readBoundedText(response, maxBytes) {
 export function createLibrary({
   fetcher = globalThis.fetch,
   now = Date.now,
-  ttl = 60_000,
+  ttl = 300_000,
   maxBytes = 512 * 1024,
   maxChars = 100_000,
   pinnedSha = process.env.LIBRARY_COMMIT_SHA || ''
