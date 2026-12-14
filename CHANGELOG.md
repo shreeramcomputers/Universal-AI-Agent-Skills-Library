@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 4.2.0 — 2026-12-15
+
+- Added a read-only MCP server integration for the public Skills Library. It exposes bounded catalogue search, complete Skill/document reads, repository status, and commit-pinned task-context assembly over stdio or optional self-hosted Streamable HTTP.
+- Added security boundaries for fixed-repository access, allowlisted document IDs, bounded response sizes, short process-local caching, optional reviewed commit pinning, and no-silent-truncation context assembly.
+- Added setup, self-hosting, privacy, compatibility and verification documentation. No client-native installation/activation, private-memory access, GitHub write operations, background synchronization, or hosted public endpoint is claimed.
+- Updated AI Repository Context version to 1.17.0. Catalogue and Skill count remain unchanged.
+
 ## 4.1.1 — 2026-12-14
 
 - Removed SRC-specific package identity examples from the public Android extension template and Skill. Replaced them with a fictional documentation-only prefix and explicit owner-scoped prefix setup/retrieval rules; each owner stores and reuses only their own prefix. No catalogue entries or Java 11 baseline changed.
