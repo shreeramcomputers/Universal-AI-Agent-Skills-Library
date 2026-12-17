@@ -180,7 +180,7 @@ The CI gate can validate metadata and automated checks; human review and runtime
 
 Use the canonical machine-readable manifest contract; do not use a hand-written legacy structure. Copy the complete synthetic starter from architecture/template-compliance.example.yml, then fill the actual project ID, exact source revision, assessment and all 31 registry controls. The example is intentionally NOT_RUN/NOT_APPLICABLE and is not a compliance claim.
 
-For schema 1.2.0 / template 3.3.0 / registry 1.2.0, each control records checked_at and revalidate_by. Evidence records its evidence_type; URL-based/live external facts include an HTTPS source_url. High/critical PASS claims require a different human reviewer from the control owner. The validator checks identity strings and review metadata; it cannot prove that the reviewer is a real or genuinely independent person.
+For schema 1.2.0 / template 3.3.0 / registry 1.2.0, every control records an owner, status and evidence. PASS/EXCEPTION_APPROVED require timezone-aware checked_at and revalidate_by; NOT_APPLICABLE, BLOCKED, UNVERIFIED, STALE and INVALIDATED require a specific reason. URL-based/live external facts include an HTTPS source_url. High/critical PASS claims require a different human reviewer from the control owner. The validator checks identity strings and review metadata; it cannot prove that the reviewer is a real or genuinely independent person.
 
 Validate the manifest with the exact schema and registry shipped for the same template version:
 
@@ -189,7 +189,7 @@ python3 scripts/validate_template_compliance.py --root . --manifest architecture
 python3 scripts/validate_template_compliance.py --check-versions
 ~~~
 
-For an existing schema 1.0.0 manifest, use the non-destructive migration command in the compliance engine guide. Migration writes a new file, never overwrites the source, and downgrades historical PASS/exception assertions to UNVERIFIED until current evidence is rechecked.
+For an existing schema 1.0.0 or 1.1.0 manifest, use the non-destructive migration command in the compliance engine guide. Migration writes a new file, never overwrites the source, downgrades historical PASS/exception assertions to UNVERIFIED, and adds any missing 3.3.0 controls as UNVERIFIED until current evidence is rechecked.
 
 An exception entry must identify the exact requirement, affected component, business/technical reason, risk, compensating control, accountable approver, evidence, approval date and expiry/review date. Do not use a blanket permanent exception. Critical security failures, known exploitable paths or unprotected sensitive data are not feature-development exceptions.
 
