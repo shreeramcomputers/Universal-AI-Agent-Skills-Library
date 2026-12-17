@@ -108,7 +108,7 @@ def append_entry(root: Path, ledger_relative: str, entry: dict[str, Any], action
         entry = dict(entry)
         entry.setdefault("entry_id", uuid.uuid4().hex)
         now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-        entry.setdefault("recorded_at", now)
+        entry["recorded_at"] = now
 
         schema = load_json(root / "schemas/project-verification-ledger.schema.json", 1024 * 1024)
         entry_validator = Draft202012Validator(schema["$defs"]["checkEntry"], format_checker=FormatChecker())
