@@ -12,6 +12,10 @@ Copy these files into your project while preserving their paths:
 - scripts/validate_template_compliance.py
 - scripts/migrate_template_compliance.py
 - architecture/template-compliance.example.yml
+- schemas/project-verification-ledger.schema.json
+- architecture/project-verification-ledger.example.json
+- scripts/validate_project_verification_ledger.py
+- scripts/update_project_verification_ledger.py
 
 Install the repository's pinned development requirements if the validator dependencies are not already available:
 
@@ -45,18 +49,18 @@ High/critical PASS requires a distinct human reviewer, reviewer role, reviewed_a
 python3 scripts/validate_template_compliance.py --check-versions
 python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.yml --json
 python3 scripts/validate_template_compliance.py --root . --manifest architecture/template-compliance.yml --require-compliant
-python3 -m unittest discover -s tests -p 'test_template_compliance.py' -v
+python3 -m unittest discover -s tests -v
 ~~~
 
 A structurally valid manifest can still be incomplete. Only strict mode checks whether all applicable controls are currently in an accepted state.
 
-## 5. Migrate an existing 1.0.0 manifest
+## 5. Migrate an existing 1.0.0 or 1.1.0 manifest
 
 ~~~bash
-python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.1.yml
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.2.yml
 ~~~
 
-The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts old PASS and EXCEPTION_APPROVED to UNVERIFIED. Old evidence is assigned its historical checked_at as revalidate_by, so it must be refreshed. No missing reviewer, deadline or proof is invented.
+The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls as UNVERIFIED, and never invents fresh evidence or approvals. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
 
 Inspect the generated file, update actual evidence and dates, then validate it. Do not delete the original until the owner has reviewed and accepted the migrated manifest.
 
@@ -80,7 +84,7 @@ A read-only connector or unsupported native memory capability cannot perform the
 
 ## 7. CI integration
 
-Run the version check, example validation and compliance unit tests in CI with read-only permissions. Do not use the illustrative example as a strict-compliance gate. Keep merge, release and production deployment approvals separate.
+Run the version check, compliance example validator, synthetic project-ledger validator and all unit tests in CI with read-only permissions. The example ledger is structurally valid but intentionally contains no verified checks. Do not use the illustrative example as a strict-compliance gate. Keep merge, release and production deployment approvals separate.
 
 ## 8. Important limits
 
