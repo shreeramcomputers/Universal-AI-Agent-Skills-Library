@@ -1,7 +1,7 @@
 # Universal Template Compliance Engine
 
 **Version:** 1.2.0  
-**Prepared:** 14 December 2026  
+**Prepared:** 17 December 2026  
 **Purpose:** Validate a project's template manifest, control coverage, evidence integrity, evidence freshness and review metadata.  
 **Status:** Reference validator; not a security certification or runtime audit.
 
@@ -15,7 +15,8 @@
 - scripts/validate_project_verification_ledger.py — ledger schema, evidence freshness/hash and event-chain validator.
 - scripts/update_project_verification_ledger.py — owner-authorized append-only local ledger writer.
 - scripts/validate_template_compliance.py — YAML/schema/control/evidence/version/freshness validator.
-- scripts/migrate_template_compliance.py — non-destructive schema 1.0.0 migration.
+- scripts/migrate_template_compliance.py — non-destructive schema 1.0.0/1.1.0 migration to 1.2.0.
+- tests/test_project_verification_ledger.py — evidence hash, event-chain and append-only writer tests.
 - tests/test_template_compliance.py — synthetic positive and negative tests.
 - docs/TEMPLATE_COMPLIANCE_QUICK_START.md — adoption and migration guide.
 
@@ -33,7 +34,7 @@ Required top-level fields:
 - assessment: timezone-aware assessed_at and assessor_role
 - controls: every registry control exactly once
 
-Every control records id, status, owner, timezone-aware checked_at, revalidate_by and evidence. Optional fields include reason, expires_at, approved_by and human_review.
+Every control records id, status, owner and evidence. `checked_at` and `revalidate_by` are mandatory for PASS/EXCEPTION_APPROVED; NOT_APPLICABLE requires a reason; BLOCKED, UNVERIFIED, STALE and INVALIDATED require a reason. Optional fields include expires_at, approved_by and human_review.
 
 Allowed statuses:
 - PASS: implemented and supported by current evidence whose file is present, readable, non-empty and hash-matched; freshness and review gates must also pass.
@@ -42,6 +43,8 @@ Allowed statuses:
 - BLOCKED: check could not be completed.
 - UNVERIFIED: available information is insufficient or requires revalidation.
 - NOT_APPLICABLE: only a conditional control, with a specific reason.
+- STALE: prior evidence reached its revalidation deadline; preserve the old record and append a new state.
+- INVALIDATED: a relevant dependency, runtime, incident or external fact changed; preserve prior evidence and append a new state.
 - EXCEPTION_APPROVED: only a non-critical control, with approver, reason, supporting evidence and future expiry. It cannot bypass evidence freshness.
 
 A PASS without evidence is invalid. Missing controls never default to PASS. Historical PASS assertions are not automatically carried forward by migration.
@@ -133,17 +136,18 @@ Normal mode validates shape, coverage, integrity, freshness and review metadata 
 Run the migration from the project root:
 
 ~~~bash
-python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.1.yml
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.2.yml
 ~~~
 
 The migration:
-- supports schema 1.0.0 only;
+- supports schema 1.0.0 and 1.1.0;
 - writes a separate output and refuses to overwrite either the input or an existing output;
 - preserves the original file;
 - updates schema/template/registry version markers;
 - preserves FAIL and justified NOT_APPLICABLE states;
 - changes historical PASS and EXCEPTION_APPROVED to UNVERIFIED because the old manifest does not establish the new freshness and independent-review requirements;
 - adds evidence_type=file to existing file evidence;
+- adds the six 3.3.0 controls as UNVERIFIED with explicit reasons when absent;
 - sets revalidate_by to the historical checked_at, deliberately making prior evidence immediately due for revalidation rather than inventing a new validity period;
 - never creates human-review metadata or declares compliance.
 
@@ -159,6 +163,6 @@ Review the generated file, refresh evidence, set real revalidation deadlines and
 
 ## 10. Acceptance coverage
 
-Automated tests cover valid synthetic manifests; missing/duplicate/unknown controls; strict version mismatch; stale and exact-expiry boundaries; future, malformed and timezone-less timestamps; severity and 24-hour live-fact freshness caps; high/critical review requirements and owner/reviewer separation; evidence absence, emptiness, hash mismatch, self-reference, path traversal and symlinks; conditional N/A; exception expiry and freshness; YAML aliases/duplicate keys; migration preservation and no-overwrite behavior.
+Automated tests cover valid synthetic manifests and project-ledger event integrity, evidence hashes, path traversal, secret-like field rejection and append-only stale transitions;  missing/duplicate/unknown controls; strict version mismatch; stale and exact-expiry boundaries; future, malformed and timezone-less timestamps; severity and 24-hour live-fact freshness caps; high/critical review requirements and owner/reviewer separation; evidence absence, emptiness, hash mismatch, self-reference, path traversal and symlinks; conditional N/A; exception expiry and freshness; YAML aliases/duplicate keys; migration preservation and no-overwrite behavior.
 
 The validator does not certify real-world source authenticity or human independence.
