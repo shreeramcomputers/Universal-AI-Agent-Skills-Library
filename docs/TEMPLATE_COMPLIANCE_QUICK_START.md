@@ -1,6 +1,6 @@
 # Universal Template Compliance — Quick Start
 
-Use this guide when adopting Universal Secure Web System Template 3.2.0.
+Use this guide when adopting Universal Secure Web System Template 3.3.0.
 
 ## 1. Copy the starter files
 
@@ -60,14 +60,34 @@ The migration never overwrites the source or an existing output. It preserves FA
 
 Inspect the generated file, update actual evidence and dates, then validate it. Do not delete the original until the owner has reviewed and accepted the migrated manifest.
 
-## 6. CI integration
+## 6. Project memory and verification ledger
+
+When AI agents or repeated project checks are used, create a private ledger from `architecture/project-verification-ledger.example.json` and store it only in an owner-authorized project location. Append each verified result with source/dependency/toolchain/environment fingerprints and evidence; do not overwrite history or place secrets/customer records in the ledger.
+
+Validate it with:
+
+~~~bash
+python3 scripts/validate_project_verification_ledger.py --root . --ledger architecture/project-verification-ledger.json --json
+~~~
+
+Append a check only after the owner authorizes the destination:
+
+~~~bash
+python3 scripts/update_project_verification_ledger.py --root . --ledger architecture/project-verification-ledger.json --entry-file architecture/check-entry.json --action CHECK_RECORDED --actor project-agent
+~~~
+
+A read-only connector or unsupported native memory capability cannot perform the write. Report BLOCKED and provide a safe update payload. No background sync is implied.
+
+## 7. CI integration
 
 Run the version check, example validation and compliance unit tests in CI with read-only permissions. Do not use the illustrative example as a strict-compliance gate. Keep merge, release and production deployment approvals separate.
 
-## 7. Important limits
+## 8. Important limits
 
 - A SHA-256 hash proves file identity, not truth or adequacy.
 - HTTPS URL syntax does not prove source authority.
 - The validator does not fetch URLs or perform a live security audit.
 - Machine-checked reviewer identifiers do not prove the person is genuinely independent.
 - A green CI result is not runtime or production compliance certification.
+- Reusing evidence never guarantees that a test will not need to run again; changed dependencies, runtime, provider facts, expiry or incidents invalidate affected checks.
+- A project-ledger write does not update ChatGPT/another AI platform's native memory unless that provider exposes and confirms an authorized write.
