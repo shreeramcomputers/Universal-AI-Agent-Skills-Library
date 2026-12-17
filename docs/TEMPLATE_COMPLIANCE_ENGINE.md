@@ -1,15 +1,19 @@
 # Universal Template Compliance Engine
 
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Prepared:** 14 December 2026  
 **Purpose:** Validate a project's template manifest, control coverage, evidence integrity, evidence freshness and review metadata.  
 **Status:** Reference validator; not a security certification or runtime audit.
 
 ## 1. Files
 
-- schemas/template-compliance.schema.json — strict schema 1.1.0.
-- schemas/template-compliance-controls.json — registry 1.1.0, unchanged stable control IDs, applicability/severity and freshness policy.
+- schemas/template-compliance.schema.json — strict schema 1.2.0.
+- schemas/template-compliance-controls.json — registry 1.2.0, unchanged stable control IDs, applicability/severity and freshness policy.
 - architecture/template-compliance.example.yml — synthetic starter with all controls NOT_RUN or justified NOT_APPLICABLE.
+- schemas/project-verification-ledger.schema.json — project-scoped append-only check/evidence/event ledger schema 1.0.0.
+- architecture/project-verification-ledger.example.json — synthetic empty ledger, not a real verification claim.
+- scripts/validate_project_verification_ledger.py — ledger schema, evidence freshness/hash and event-chain validator.
+- scripts/update_project_verification_ledger.py — owner-authorized append-only local ledger writer.
 - scripts/validate_template_compliance.py — YAML/schema/control/evidence/version/freshness validator.
 - scripts/migrate_template_compliance.py — non-destructive schema 1.0.0 migration.
 - tests/test_template_compliance.py — synthetic positive and negative tests.
@@ -17,12 +21,14 @@
 
 ## 2. Manifest contract
 
+Template 3.3.0 adds six controls for dependency-first discovery, backend separation, server-managed runtime discovery, authorized project-memory continuity, incremental revalidation and conditional AI-memory privacy. The registry contains 31 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
+
 Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). The manifest must use the exact schema, template and registry versions shipped together.
 
 Required top-level fields:
-- schema_version: 1.1.0
-- template_version: 3.2.0
-- registry_version: 1.1.0
+- schema_version: 1.2.0
+- template_version: 3.3.0
+- registry_version: 1.2.0
 - project: project id and exact source revision
 - assessment: timezone-aware assessed_at and assessor_role
 - controls: every registry control exactly once
@@ -81,7 +87,25 @@ The validator can compare supplied identifiers and check timestamps. It cannot p
 - Evidence must be safely redacted and free of secrets/customer data. The validator never prints evidence contents.
 - A checksum proves file identity, not truth, sufficiency or authenticity.
 
-## 6. Strict versions and commands
+## 6. Project verification ledger
+
+The ledger is separate from the template compliance manifest. It retains individual check records and a SHA-256 linked append-only event history. Each record identifies project/source revision, relevant fingerprints, dependency scope, tool/environment identity, state, timestamps, evidence references and limitations. Do not store credentials, customer records or raw production rows.
+
+Validate an adopting project's ledger:
+
+~~~bash
+python3 scripts/validate_project_verification_ledger.py --root . --ledger architecture/project-verification-ledger.json --json
+~~~
+
+After the owner authorizes the destination, append a new check entry rather than replacing history:
+
+~~~bash
+python3 scripts/update_project_verification_ledger.py --root . --ledger architecture/project-verification-ledger.json --entry-file architecture/check-entry.json --action CHECK_RECORDED --actor project-agent
+~~~
+
+The helper writes only the specified local file. It does not access an AI provider's hidden memory or create background synchronization. If the AI has no authorized writable memory destination, it must report BLOCKED and provide a sanitized update payload.
+
+## 7. Strict versions and commands
 
 Version mismatches are errors, not warnings. Schema, template, registry and manifest must target the same versions.
 
@@ -104,7 +128,7 @@ python3 -m unittest discover -s tests -p 'test_template_compliance.py' -v
 
 Normal mode validates shape, coverage, integrity, freshness and review metadata and reports status counts. It does not claim compliance merely because the manifest is valid. With --require-compliant, incomplete/blocked/unverified states return exit code 2; validation errors and FAIL return exit code 1.
 
-## 7. Migration from schema 1.0.0
+## 8. Migration from schema 1.0.0 or 1.1.0
 
 Run the migration from the project root:
 
@@ -125,7 +149,7 @@ The migration:
 
 Review the generated file, refresh evidence, set real revalidation deadlines and obtain required reviews before restoring any PASS state. The migration is a structural aid, not a compliance assessment.
 
-## 8. Security boundaries and limitations
+## 9. Security boundaries and limitations
 
 - The manifest is an assertion by the adopting project, not proof by itself.
 - The validator does not independently test live security, accessibility, crawler behavior, backup restoration, data deletion, deployment or business logic.
@@ -133,7 +157,7 @@ Review the generated file, refresh evidence, set real revalidation deadlines and
 - The validator performs no outbound network requests and must run in trusted CI with read-only repository permissions.
 - Never store real secrets, private customer data, identity records or production database dumps in evidence.
 
-## 9. Acceptance coverage
+## 10. Acceptance coverage
 
 Automated tests cover valid synthetic manifests; missing/duplicate/unknown controls; strict version mismatch; stale and exact-expiry boundaries; future, malformed and timezone-less timestamps; severity and 24-hour live-fact freshness caps; high/critical review requirements and owner/reviewer separation; evidence absence, emptiness, hash mismatch, self-reference, path traversal and symlinks; conditional N/A; exception expiry and freshness; YAML aliases/duplicate keys; migration preservation and no-overwrite behavior.
 
