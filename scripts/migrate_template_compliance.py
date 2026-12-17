@@ -1,33 +1,53 @@
 #!/usr/bin/env python3
-"""Safely migrate a v1.0.0 compliance manifest to schema 1.1.0."""
+"""Safely migrate schema 1.0.0 or 1.1.0 compliance manifests to schema 1.2.0."""
 from __future__ import annotations
-import argparse, copy, sys
+
+import argparse
+import copy
+import sys
 from pathlib import Path
+
 import yaml
 from yaml.tokens import AliasToken, AnchorToken, TagToken
+
 from validate_template_compliance import UniqueKeyLoader
 
-SCHEMA_VERSION = "1.1.0"
-TEMPLATE_VERSION = "3.2.0"
-REGISTRY_VERSION = "1.1.0"
-SOURCE_SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.2.0"
+TEMPLATE_VERSION = "3.3.0"
+REGISTRY_VERSION = "1.2.0"
+SOURCE_SCHEMA_VERSIONS = {"1.0.0", "1.1.0"}
+NEW_CONTROLS = [
+    "DEPENDENCY-FIRST-DISCOVERY",
+    "BACKEND-OUTSIDE-DOCUMENT-ROOT",
+    "SERVER-RUNTIME-CONFIG-DISCOVERY",
+    "PROJECT-MEMORY-CONTINUITY",
+    "INCREMENTAL-REVALIDATION",
+    "AI-MEMORY-PRIVACY",
+]
+
 
 def migrate_manifest(old: dict) -> dict:
-    if not isinstance(old, dict) or old.get("schema_version") != SOURCE_SCHEMA_VERSION:
-        raise ValueError("only schema_version 1.0.0 manifests are supported")
+    if not isinstance(old, dict) or old.get("schema_version") not in SOURCE_SCHEMA_VERSIONS:
+        raise ValueError("only schema_version 1.0.0 or 1.1.0 manifests are supported")
     result = copy.deepcopy(old)
     result["schema_version"] = SCHEMA_VERSION
     result["template_version"] = TEMPLATE_VERSION
     result["registry_version"] = REGISTRY_VERSION
     if not isinstance(result.get("controls"), list):
         raise ValueError("manifest controls must be a list")
+
+    seen: set[str] = set()
     for control in result["controls"]:
         if not isinstance(control, dict):
             raise ValueError("every control must be a mapping")
+        control_id = control.get("id")
+        if not isinstance(control_id, str) or not control_id or control_id in seen:
+            raise ValueError("every existing control needs a unique non-empty id")
+        seen.add(control_id)
         checked_at = control.get("checked_at")
-        if not isinstance(checked_at, str) or not checked_at.strip():
-            raise ValueError("each control needs its original checked_at; migration will not invent it")
-        control["revalidate_by"] = checked_at
+        if isinstance(checked_at, str) and checked_at.strip():
+            # Historical evidence is never silently promoted to current evidence.
+            control["revalidate_by"] = checked_at
         evidence = control.get("evidence", [])
         if not isinstance(evidence, list):
             raise ValueError("control evidence must be a list")
@@ -38,14 +58,25 @@ def migrate_manifest(old: dict) -> dict:
         status = control.get("status")
         if status == "PASS":
             control["status"] = "UNVERIFIED"
-            control["reason"] = "Migrated from historical PASS. Re-run the check and supply current freshness evidence plus independent human review before marking PASS."
+            control["reason"] = "Migrated historical PASS. Re-run the check and attach current evidence before marking PASS."
         elif status == "EXCEPTION_APPROVED":
             control["status"] = "UNVERIFIED"
-            control["reason"] = "Migrated from historical exception. Reassess risk, approval, evidence freshness and expiry before requesting a new exception."
+            control["reason"] = "Migrated historical exception. Reassess risk, approval, evidence freshness and expiry."
         elif status == "NOT_APPLICABLE" and not str(control.get("reason", "")).strip():
             control["status"] = "UNVERIFIED"
             control["reason"] = "Historical NOT_APPLICABLE had no reason; reassess applicability."
+
+    for control_id in NEW_CONTROLS:
+        if control_id not in seen:
+            result["controls"].append({
+                "id": control_id,
+                "status": "UNVERIFIED",
+                "owner": "unassigned",
+                "reason": "New mandatory/conditional control in template 3.3.0; assess the actual project before assigning a result.",
+                "evidence": [],
+            })
     return result
+
 
 def migrate_file(input_path: Path, output_path: Path) -> dict:
     source = input_path.resolve(strict=True)
@@ -64,9 +95,10 @@ def migrate_file(input_path: Path, output_path: Path) -> dict:
         yaml.safe_dump(migrated, handle, sort_keys=False, allow_unicode=True)
     return migrated
 
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, help="Existing schema 1.0.0 manifest")
+    parser.add_argument("--input", required=True, help="Existing schema 1.0.0 or 1.1.0 manifest")
     parser.add_argument("--output", required=True, help="New output path; must not already exist")
     args = parser.parse_args(argv)
     try:
@@ -74,13 +106,15 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
         print(f"MIGRATION FAILED: {exc}", file=sys.stderr)
         return 1
-    counts = {}
+    counts: dict[str, int] = {}
     for item in migrated["controls"]:
-        counts[item.get("status", "UNKNOWN")] = counts.get(item.get("status", "UNKNOWN"), 0) + 1
+        status = item.get("status", "UNKNOWN")
+        counts[status] = counts.get(status, 0) + 1
     print("Migration file created; source manifest preserved.")
-    print("Statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
-    print("No historical PASS or exception was automatically approved.")
+    print("Statuses: " + ", ".join(f"{key}={value}" for key, value in sorted(counts.items())))
+    print("Historical PASS/exception states were not automatically approved.")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

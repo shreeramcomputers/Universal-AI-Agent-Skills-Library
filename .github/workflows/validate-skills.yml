@@ -68,5 +68,8 @@ jobs:
       - name: Check Universal Template version alignment
         run: python3 scripts/validate_template_compliance.py --check-versions
 
+      - name: Validate synthetic project verification ledger schema and event chain
+        run: python3 scripts/validate_project_verification_ledger.py --root . --ledger architecture/project-verification-ledger.example.json --json
+
       - name: Run validator unit tests
         run: python3 -m unittest discover -s tests -v

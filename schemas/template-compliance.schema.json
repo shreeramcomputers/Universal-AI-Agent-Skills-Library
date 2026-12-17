@@ -14,13 +14,13 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "template_version": {
-      "const": "3.2.0"
+      "const": "3.3.0"
     },
     "registry_version": {
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "project": {
       "type": "object",
@@ -75,8 +75,6 @@
           "id",
           "status",
           "owner",
-          "checked_at",
-          "revalidate_by",
           "evidence"
         ],
         "properties": {
@@ -92,7 +90,9 @@
               "BLOCKED",
               "UNVERIFIED",
               "NOT_APPLICABLE",
-              "EXCEPTION_APPROVED"
+              "EXCEPTION_APPROVED",
+              "STALE",
+              "INVALIDATED"
             ]
           },
           "owner": {
@@ -196,7 +196,69 @@
               }
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "EXCEPTION_APPROVED"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "checked_at",
+                "revalidate_by"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "NOT_APPLICABLE"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "STALE",
+                    "INVALIDATED",
+                    "BLOCKED",
+                    "UNVERIFIED"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        ]
       }
     }
   }

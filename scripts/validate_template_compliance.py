@@ -25,9 +25,9 @@ from yaml.tokens import AliasToken, AnchorToken, TagToken
 MAX_MANIFEST_BYTES = 1_000_000
 MAX_REGISTRY_BYTES = 500_000
 MAX_EVIDENCE_BYTES = 10 * 1024 * 1024
-EXPECTED_SCHEMA_VERSION = "1.1.0"
-EXPECTED_TEMPLATE_VERSION = "3.2.0"
-EXPECTED_REGISTRY_VERSION = "1.1.0"
+EXPECTED_SCHEMA_VERSION = "1.2.0"
+EXPECTED_TEMPLATE_VERSION = "3.3.0"
+EXPECTED_REGISTRY_VERSION = "1.2.0"
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -110,10 +110,19 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
 def load_json(path: Path, max_bytes: int) -> Any:
     if path.stat().st_size > max_bytes:
         raise ValueError(f"{path.name} exceeds the size limit")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_json_keys)
 
 
 def is_https_url(value: str) -> bool:
@@ -142,6 +151,8 @@ def check_versions(root: Path) -> list[str]:
         template_text = (root / "docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md").read_text(encoding="utf-8")
         engine_text = (root / "docs/TEMPLATE_COMPLIANCE_ENGINE.md").read_text(encoding="utf-8")
         migration_text = (root / "scripts/migrate_template_compliance.py").read_text(encoding="utf-8")
+        ledger_schema = load_json(root / "schemas/project-verification-ledger.schema.json", MAX_REGISTRY_BYTES)
+        ledger_example = load_json(root / "architecture/project-verification-ledger.example.json", MAX_REGISTRY_BYTES)
     except (OSError, UnicodeError, json.JSONDecodeError, yaml.YAMLError, ValueError) as exc:
         return [f"VERSION CHECK: cannot read required version source: {exc}"]
 
@@ -164,6 +175,8 @@ def check_versions(root: Path) -> list[str]:
     }
     expected["template.document_version"] = (template_match.group(1) if template_match else None, EXPECTED_TEMPLATE_VERSION)
     expected["engine.document_version"] = (engine_match.group(1) if engine_match else None, EXPECTED_REGISTRY_VERSION)
+    expected["project_ledger_schema.version"] = (ledger_schema.get("properties", {}).get("schema_version", {}).get("const"), "1.0.0")
+    expected["project_ledger_example.version"] = (ledger_example.get("schema_version"), "1.0.0")
     for name, (actual, wanted) in expected.items():
         if actual != wanted:
             errors.append(f"{name}: expected {wanted}, found {actual!r}")
@@ -345,6 +358,9 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
                         control_errors.append("human review must occur at or after checked_at")
                 if review.get("decision") != "APPROVE":
                     control_errors.append("high/critical PASS requires human_review decision APPROVE")
+
+        if status in ("STALE", "INVALIDATED", "BLOCKED", "UNVERIFIED") and not reason:
+            control_errors.append(f"{status} requires a specific reason")
 
         if status == "NOT_APPLICABLE":
             if applicability != "conditional":
