@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.1.0",
-  "template_version": "3.2.0",
+  "registry_version": "1.2.0",
+  "template_version": "3.3.0",
   "controls": [
     {
       "id": "ARCH-BASELINE",
@@ -151,6 +151,42 @@
       "title": "Local business and entity data accuracy",
       "applicability": "conditional",
       "severity": "medium"
+    },
+    {
+      "id": "DEPENDENCY-FIRST-DISCOVERY",
+      "title": "Existing dependency graph and workflow-first discovery",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "BACKEND-OUTSIDE-DOCUMENT-ROOT",
+      "title": "Verified backend separation from actual document root",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "SERVER-RUNTIME-CONFIG-DISCOVERY",
+      "title": "Server-managed runtime/configuration discovery",
+      "applicability": "always",
+      "severity": "high"
+    },
+    {
+      "id": "PROJECT-MEMORY-CONTINUITY",
+      "title": "Authorized project memory and verification ledger continuity",
+      "applicability": "conditional",
+      "severity": "high"
+    },
+    {
+      "id": "INCREMENTAL-REVALIDATION",
+      "title": "Fingerprint-based evidence reuse and selective revalidation",
+      "applicability": "conditional",
+      "severity": "high"
+    },
+    {
+      "id": "AI-MEMORY-PRIVACY",
+      "title": "Project/tenant isolation and memory poisoning protection",
+      "applicability": "conditional",
+      "severity": "critical"
     }
   ],
   "freshness_policy": {
