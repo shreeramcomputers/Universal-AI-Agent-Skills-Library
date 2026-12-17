@@ -111,7 +111,13 @@ def append_entry(root: Path, ledger_relative: str, entry: dict[str, Any], action
         entry["recorded_at"] = now
 
         schema = load_json(root / "schemas/project-verification-ledger.schema.json", 1024 * 1024)
-        entry_validator = Draft202012Validator(schema["$defs"]["checkEntry"], format_checker=FormatChecker())
+        entry_schema = {
+            "$schema": schema["$schema"],
+            "$defs": schema["$defs"],
+            **schema["$defs"]["checkEntry"],
+        }
+        Draft202012Validator.check_schema(entry_schema)
+        entry_validator = Draft202012Validator(entry_schema, format_checker=FormatChecker())
         entry_errors = sorted(entry_validator.iter_errors(entry), key=lambda issue: list(issue.path))
         if entry_errors:
             raise ValueError("invalid check entry: " + "; ".join(issue.message for issue in entry_errors))
