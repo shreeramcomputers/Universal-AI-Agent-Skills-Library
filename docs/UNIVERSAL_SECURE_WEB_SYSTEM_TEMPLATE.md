@@ -1,8 +1,8 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.3.0  
-**Prepared:** 17 December 2026  
+**Version:** 3.4.0  
+**Prepared:** 20 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
 **Status:** Architecture template — not a deployed implementation, security certification, or production-ready code package
@@ -123,7 +123,7 @@ Use this minimum assessment worksheet and add rows for every project-specific ro
 | Frontend | HTML semantics, CSS organization, JS safety, responsive UX | `[STATUS]` | `[EVIDENCE]` |
 | Accessibility | Keyboard, focus, labels, contrast, zoom, screen readers | `[STATUS]` | `[EVIDENCE]` |
 | Backend/data | Validation, transactions, database permissions, integrity | `[STATUS]` | `[EVIDENCE]` |
-| Authentication | Identity, MFA, recovery, session lifecycle, logout | `[STATUS]` | `[EVIDENCE]` |
+| Authentication & bot defense | Factor assurance, privileged MFA, recovery, step-up, adaptive CAPTCHA and abuse monitoring | `[STATUS]` | `[EVIDENCE]` |
 | Authorization | Route/action/object/tenant checks and default deny | `[STATUS]` | `[EVIDENCE]` |
 | Web security | Injection, XSS, CSRF, SSRF, uploads, headers, CORS, rate limits | `[STATUS]` | `[EVIDENCE]` |
 | AI/ingestion | Prompt injection, file parsing, retrieval isolation, tool scope | `[STATUS/N.A.]` | `[EVIDENCE]` |
@@ -791,6 +791,19 @@ Only implement factors actually required by the approved application policy.
 - TOTP secrets/recovery codes must be protected; recovery must not be weaker than the normal account security model.
 - An app-specific step-up challenge remains separate from central IdP authentication and must follow that app's policy.
 
+### 11.4.1 Minimum authentication assurance policy
+
+Classify accounts, routes and actions by impact before choosing the required factor. Apply at least these rules:
+
+- **Mandatory MFA:** Require MFA at every sign-in for platform/system administrators, privileged support/operators, production/security/configuration administrators, permission or identity managers, and people who can approve payments, refunds, settlements or access/export sensitive identity, financial or bulk customer data. A central SSO login must not bypass a relying application's stronger factor.
+- **Factor strength:** Prefer phishing-resistant WebAuthn/FIDO2 passkeys or security keys for privileged and high-impact access. TOTP from a reputable authenticator is an acceptable fallback where phishing-resistant factors are unavailable. Email/SMS OTP alone is not a high-assurance factor for privileged or high-impact access; it may remain a supplemental or recovery channel under a separate verified policy.
+- **Existing app-specific factors:** Preserve stricter owner-approved app-specific step-up factors as additive controls. Do not silently replace, merge or skip an application's Email OTP/TOTP requirement because a central MFA flag is true.
+- **Step-up authentication:** Require fresh re-authentication or step-up MFA before changing passwords, verified contact/recovery channels or MFA devices; creating/revoking API credentials; changing roles, grants or security settings; initiating privileged impersonation; exporting/deleting sensitive data; or approving material financial actions. Bind the proof to the subject, app/audience, action/purpose, session generation and relevant transaction details.
+- **Proof and session state:** Enforce factor completion on the server for every direct page, API, bootstrap, deep-link and refresh path. Keep a password-only or partially challenged session in a restricted state; grant the full session only after every required factor passes. Rotate session identifiers after authentication/step-up and revoke stale or compromised sessions.
+- **Enrollment and recovery:** Require recent strong authentication to enroll, replace, disable or reset factors. Notify the account owner, invalidate the old factor only after the new factor is verified (except a documented emergency recovery procedure), use one-time recovery codes stored as secure verifiers, rate-limit recovery, and revoke relevant sessions/devices. Recovery must not be weaker than the normal sign-in policy.
+- **Lower-risk accounts:** Offer MFA broadly and require it when access or action risk increases. Do not impose repeated MFA challenges on every low-risk page transition; use documented freshness windows and step-up events.
+- **Break-glass:** Permit an emergency privileged path only when explicitly approved, time-limited, strongly authenticated, alerted, fully audited and followed by an independent review. It must not become a routine MFA bypass.
+
 ### 11.5 One-time cross-app handoff fallback
 
 Use a standard OIDC/OAuth flow first. Only when it cannot satisfy a documented requirement, consider a custom one-time handoff with:
@@ -893,6 +906,17 @@ For browser apps authenticated by cookies:
 - Prevent OTP resend floods, credential stuffing, token guessing and resource exhaustion.
 - Use bot controls only where justified; do not block broad ISPs/ASNs from weak evidence.
 - Alert on meaningful abuse patterns; do not store raw credentials or tokens in monitoring.
+
+#### 12.8.1 Risk-adaptive CAPTCHA and bot defense
+
+- Keep server-side rate limits, quotas, abuse detection and account protection active whether or not a CAPTCHA is shown. CAPTCHA is an additional bot-friction signal, not authentication, authorization, rate limiting or proof of identity.
+- Use an adaptive challenge on **human-facing** flows when risk signals justify it: suspicious login/credential-stuffing activity, registration bursts, password-reset or account-recovery abuse, OTP send/verify abuse, repeated public-form abuse, or expensive anonymous search/AI operations. Do not challenge every visitor or every request by default.
+- Verify the challenge token on the server through the provider's documented verification endpoint. Validate the expected action and hostname/site key, expiry, one-time-use/replay status and provider score/reason fields where available. Reject missing, malformed, expired, wrong-action, wrong-host, replayed or unverifiable tokens. Never trust a browser-side success flag or a token by itself.
+- Keep provider secrets server-side; apply strict timeouts, response-size limits and safe error handling. Never log raw challenge tokens or send them to analytics. Minimize provider data disclosure and verify current privacy/retention terms before adoption.
+- Provide an accessible alternative for users who cannot complete an interactive challenge. Avoid challenges as a blanket accessibility barrier; test keyboard, screen-reader, zoom and low-bandwidth paths.
+- Define provider-outage behavior by action risk: high-risk actions must fail closed or use a separately approved accessible fallback; lower-risk flows may use tighter rate limits and reduced functionality. Never silently bypass verification.
+- **Machine-to-machine APIs, signed webhooks and service clients must not use browser CAPTCHA.** Protect them with scoped OAuth/client credentials, request signatures or mutual TLS where supported, audience/scope checks, timestamp/replay protection, per-client quotas and server-side rate limits.
+- Do not use broad ISP/ASN blocking, User-Agent-only identity decisions or invasive fingerprinting as a substitute for evidence-based abuse controls.
 
 ### 12.9 Security headers and transport
 
@@ -1136,6 +1160,10 @@ All relevant tests must be recorded against the exact source commit and environm
 - Invalid upload extension, spoofed MIME, signature mismatch, oversized/decompression-heavy file.
 - Duplicate webhook/payment/action, race condition and partial failure.
 - Expired/reused OTP, too many sends/attempts and failed email delivery.
+- Privileged sign-in without the required MFA factor; partial-session access to protected routes; MFA downgrade or bypass through SSO, bootstrap, API, deep-link or refresh paths.
+- MFA factor enrollment/replacement/disable/recovery without recent authentication, owner notification, one-time recovery protection or required session/device revocation.
+- CAPTCHA missing, forged, expired, replayed, wrong-action, wrong-host or provider-verification-timeout tokens; client-side success flag bypass.
+- CAPTCHA provider outage, accessible alternative, low-bandwidth path and false-positive handling; ensure machine clients/webhooks are not challenged with browser CAPTCHA.
 - AI prompt injection through user text, file content, retrieval result and tool response.
 - Provider timeout, API quota, database unavailable and storage permission failure.
 
@@ -1416,6 +1444,10 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 - [ ] Upload validation, private storage, ownership and download checks tested.
 - [ ] IDOR/BOLA and tenant isolation tests run.
 - [ ] Rate limits, OTP abuse controls and replay protections reviewed.
+- [ ] Privileged accounts and high-impact actions enforce the documented MFA assurance and step-up matrix.
+- [ ] MFA enrollment, factor replacement, recovery, session rotation and revocation paths are protected and tested.
+- [ ] Risk-adaptive CAPTCHA is server-verified on relevant human abuse paths; no blanket CAPTCHA is imposed on every user/request.
+- [ ] Machine-to-machine APIs/webhooks use client authentication, signatures/scopes, quotas and replay controls—not browser CAPTCHA.
 - [ ] Cookies, TLS, security headers, CORS and cache controls tested.
 - [ ] Secrets and encryption keys protected; no values in logs/prompts/browser.
 - [ ] Dependencies, advisories, lockfiles and licenses reviewed.
