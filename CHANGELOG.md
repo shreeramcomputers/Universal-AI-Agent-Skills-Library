@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 4.2.0 — 2026-12-20
+
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.4.0 with mandatory risk-tiered MFA assurance for privileged/high-impact access, action-bound step-up, safer factor recovery and adaptive CAPTCHA/bot defence for suspicious human-facing flows.
+- Added the critical conditional `AUTH-ASSURANCE-BOT-DEFENSE` compliance control; upgraded registry to 1.3.0 and retained schema 1.2.0. Extended migration, version-alignment validation and tests so existing schema 1.2.0 manifests can be upgraded without overwriting source files.
+- Updated authentication, security-audit and central-identity Skills plus shared authentication rules. CAPTCHA remains adaptive, accessible and server-verified; machine APIs/webhooks use client credentials/signatures and quotas, not browser CAPTCHA.
+
 ## 4.1.2 — 2026-12-17
 
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.3.0 with dependency-first discovery, existing-route connectivity verification, backend-outside-document-root migration gates, server-managed runtime discovery, project-scoped persistent memory, append-only evidence continuity, fingerprint-based reuse and selective revalidation.
