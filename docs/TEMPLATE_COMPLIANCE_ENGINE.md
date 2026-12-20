@@ -1,7 +1,7 @@
 # Universal Template Compliance Engine
 
-**Version:** 1.2.0  
-**Prepared:** 17 December 2026  
+**Version:** 1.3.0  
+**Prepared:** 20 December 2026  
 **Purpose:** Validate a project's template manifest, control coverage, evidence integrity, evidence freshness and review metadata.  
 **Status:** Reference validator; not a security certification or runtime audit.
 
@@ -22,14 +22,14 @@
 
 ## 2. Manifest contract
 
-Template 3.3.0 adds six controls for dependency-first discovery, backend separation, server-managed runtime discovery, authorized project-memory continuity, incremental revalidation and conditional AI-memory privacy. The registry contains 31 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
+Template 3.3.0 added six controls for dependency-first discovery, backend separation, server-managed runtime discovery, authorized project-memory continuity, incremental revalidation and conditional AI-memory privacy. Template 3.4.0 adds the critical conditional `AUTH-ASSURANCE-BOT-DEFENSE` control for privileged MFA assurance, step-up/recovery and adaptive CAPTCHA/bot protection. The registry now contains 32 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
 
 Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). The manifest must use the exact schema, template and registry versions shipped together.
 
 Required top-level fields:
 - schema_version: 1.2.0
-- template_version: 3.3.0
-- registry_version: 1.2.0
+- template_version: 3.4.0
+- registry_version: 1.3.0
 - project: project id and exact source revision
 - assessment: timezone-aware assessed_at and assessor_role
 - controls: every registry control exactly once
@@ -131,23 +131,23 @@ python3 -m unittest discover -s tests -p 'test_template_compliance.py' -v
 
 Normal mode validates shape, coverage, integrity, freshness and review metadata and reports status counts. It does not claim compliance merely because the manifest is valid. With --require-compliant, incomplete/blocked/unverified states return exit code 2; validation errors and FAIL return exit code 1.
 
-## 8. Migration from schema 1.0.0 or 1.1.0
+## 8. Migration from schema 1.0.0, 1.1.0 or 1.2.0
 
 Run the migration from the project root:
 
 ~~~bash
-python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.2.yml
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.3.yml
 ~~~
 
 The migration:
-- supports schema 1.0.0 and 1.1.0;
+- supports schema 1.0.0, 1.1.0 and 1.2.0;
 - writes a separate output and refuses to overwrite either the input or an existing output;
 - preserves the original file;
-- updates schema/template/registry version markers;
+- updates schema/template/registry version markers to schema 1.2.0, template 3.4.0 and registry 1.3.0;
 - preserves FAIL and justified NOT_APPLICABLE states;
 - changes historical PASS and EXCEPTION_APPROVED to UNVERIFIED because the old manifest does not establish the new freshness and independent-review requirements;
 - adds evidence_type=file to existing file evidence;
-- adds the six 3.3.0 controls as UNVERIFIED with explicit reasons when absent;
+- adds any missing 3.3.0 controls and the 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control as UNVERIFIED with explicit reasons;
 - sets revalidate_by to the historical checked_at, deliberately making prior evidence immediately due for revalidation rather than inventing a new validity period;
 - never creates human-review metadata or declares compliance.
 
