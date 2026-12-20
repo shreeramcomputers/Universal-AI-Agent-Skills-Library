@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.1.2 | **AI Repository Context Version:** 1.17.0 | **Context updated:** 2026-12-17  
+**Repository version:** 4.2.0 | **AI Repository Context Version:** 1.18.0 | **Context updated:** 2026-12-20  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.7.0
+**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.8.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -20,6 +20,10 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 - When an AI/project memory workflow is used, update the authorized project-scoped ledger after every material verified event. Confirm the write, preserve append-only history, reuse only fingerprint-matched fresh evidence, and rerun the affected dependency closure.
 - The template is vendor-neutral. Adapt implementation to the actual stack and preserve project-specific behavior, but do not weaken privacy, security, accessibility, data-integrity, or verification controls.
 - This is an engineering baseline, not a substitute for higher-priority system/platform/legal requirements or this repository's `GLOBAL_RULES.md`.
+
+## Mandatory authentication assurance and anti-automation gate
+
+For any web system with accounts, privileged routes, sensitive data or state-changing operations, apply Universal Template 3.4.0 Sections 11.4–11.5 and 12.8.1 before feature work. Privileged and high-impact access requires risk-appropriate MFA and fresh step-up; phishing-resistant factors are preferred. CAPTCHA is adaptive friction for suspicious human-facing flows only, not a universal gate and never a control for machine APIs/webhooks. Server-side rate limits, authentication, authorization, replay protection, recovery safeguards and audit evidence remain mandatory. Read the full `authentication-and-session-security` and `security-audit` Skills; add `central-identity-and-access-management` when multiple apps share identities.
 
 ## Mandatory Android extension engineering first-read gate
 
