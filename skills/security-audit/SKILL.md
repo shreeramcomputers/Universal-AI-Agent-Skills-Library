@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.6.0"
+  version: "3.7.0"
 ---
 ## Mandatory interaction contract
 
@@ -56,6 +56,10 @@ For application-builder or hosted workspace audits, use the shared [Application 
 For CRM, billing, inventory, and other role-based business systems, include these checks when the features exist:
 
 - **Secret transport:** MFA/TOTP provisioning secrets must not appear in URL paths or query strings, browser history, referrers, analytics, proxy logs, or application logs. Verify the complete enrollment flow, not only QR rendering.
+- **Privileged MFA assurance:** verify mandatory MFA for privileged/admin, production, identity/permission, finance approval and sensitive-data administration roles; prefer phishing-resistant factors; test missing-factor, downgrade, stale/replayed proof, SSO/API/deep-link bypass and partial-session access.
+- **Factor lifecycle and recovery:** test enrollment, replacement, disablement, password reset, recovery codes, lost devices, owner notifications and session/device revocation. Recovery must not be weaker than normal authentication.
+- **Adaptive CAPTCHA integrity:** test missing, forged, expired, wrong-host, wrong-action, replayed and unverifiable challenges; verify only server-side provider responses are trusted and that rate limits remain active when CAPTCHA is absent or unavailable.
+- **Human/API separation:** verify CAPTCHA is only used on risk-triggered human-facing routes, accessible alternatives exist, and service APIs, signed webhooks and machine clients use scoped credentials/signatures/quotas rather than browser CAPTCHA.
 - **Public lookup tokens:** status, receipt, tracking, and share links must use cryptographically secure, sufficiently unpredictable tokens; apply expiry, revocation, rate limits, and minimal data disclosure appropriate to the use case.
 - **Server-side financial authority:** recalculate or verify product cost, sale price, discounts, tax, fees, balances, and payment state on the server. Treat browser-supplied totals as untrusted input.
 - **Record-level correction access:** test authorization for each target record and action. A role-level permission or hidden UI button is not proof that a user may correct that specific record.
