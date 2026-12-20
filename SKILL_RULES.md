@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.7.0  
+**Version:** 5.8.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -95,7 +95,11 @@ Verify product-wide UI consistency, responsive behavior, accessibility basics, s
 - Protect passwords, OTPs, recovery secrets, API tokens, signing keys, and session identifiers; never log or expose them.
 - Use secure password hashing, session rotation, expiry, revocation, CSRF defenses, secure cookie attributes, rate limiting and refresh-token rotation or sender-constraining as appropriate.
 - Avoid account enumeration and unsafe recovery flows. Apply risk-based, phishing-resistant step-up authentication to high-impact actions where supported.
-- Test privilege escalation, IDOR/object-level access, session fixation, replay, brute force, wrong audience/scope, stale grants, revocation, account disablement and cross-application access.
+- Require MFA at every sign-in for privileged/admin, production/security/identity administration, financial approval and sensitive-data administration roles. Prefer WebAuthn/FIDO2 passkeys or security keys; use TOTP as a fallback. Email/SMS OTP alone is not high-assurance MFA for privileged access.
+- Define fresh, action-bound step-up authentication for factor/recovery changes, role/grant changes, secret/API credential management, sensitive exports/deletion, impersonation and material financial approvals. A central SSO success or generic MFA flag must not bypass a relying application's stronger policy.
+- Protect factor enrollment/replacement/recovery with recent strong authentication, one-time recovery verifiers, notifications, throttling and session/device revocation. Recovery must not be weaker than sign-in.
+- Keep CAPTCHA adaptive and limited to suspicious human-facing login, registration, recovery, OTP or abused public/expensive flows. Always retain server-side rate limits and monitoring; verify challenge tokens server-side with action/host/expiry/replay checks and accessible fallback. Never impose CAPTCHA on every request or on machine APIs/webhooks; protect those with scoped credentials, signatures, replay checks and quotas.
+- Test privilege escalation, IDOR/object-level access, session fixation, replay, brute force, wrong audience/scope, stale grants, revocation, account disablement and cross-application access; also test MFA downgrade/SSO bypass, factor recovery, CAPTCHA server-verification and machine/API separation.
 
 ## 7. Payments, UPI, and financial ledgers
 
@@ -131,6 +135,7 @@ Verify product-wide UI consistency, responsive behavior, accessibility basics, s
 - Establish scope, authorization, assets, environment, test windows, exclusions, and permitted techniques before testing.
 - Prefer non-destructive verification. Do not exploit, exfiltrate, persist, disrupt, or access third-party data without explicit authorization and a valid scope.
 - Validate findings with reproducible evidence and explain impact, preconditions, severity rationale, and remediation.
+- For authentication surfaces, explicitly assess privileged MFA coverage, step-up/recovery bypasses, adaptive CAPTCHA token verification, provider failure, accessibility and non-interactive API behavior.
 - Separate confirmed vulnerabilities from observations, hypotheses, scanner output, and false positives.
 - Do not expose secrets or personal data in reports; redact evidence while retaining enough detail to reproduce safely.
 - Malware handling: quarantine first; do not execute suspicious files; scanner errors, unavailable engines, outdated signatures, or incomplete scans cannot be reported as clean PASS. Review false positives before removal.
