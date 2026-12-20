@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.2.0",
-  "template_version": "3.3.0",
+  "registry_version": "1.3.0",
+  "template_version": "3.4.0",
   "controls": [
     {
       "id": "ARCH-BASELINE",
@@ -18,6 +18,12 @@
       "id": "AUTHZ-TENANT-ISOLATION",
       "title": "Server-side authorization and tenant isolation",
       "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "AUTH-ASSURANCE-BOT-DEFENSE",
+      "title": "Authentication assurance, factor recovery and adaptive human bot defense",
+      "applicability": "conditional",
       "severity": "critical"
     },
     {
