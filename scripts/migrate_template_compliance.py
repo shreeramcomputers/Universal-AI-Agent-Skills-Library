@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely migrate schema 1.0.0 or 1.1.0 compliance manifests to schema 1.2.0."""
+"""Safely migrate schema 1.0.0, 1.1.0 or 1.2.0 manifests to template 3.4.0."""
 from __future__ import annotations
 
 import argparse
@@ -13,9 +13,9 @@ from yaml.tokens import AliasToken, AnchorToken, TagToken
 from validate_template_compliance import UniqueKeyLoader
 
 SCHEMA_VERSION = "1.2.0"
-TEMPLATE_VERSION = "3.3.0"
-REGISTRY_VERSION = "1.2.0"
-SOURCE_SCHEMA_VERSIONS = {"1.0.0", "1.1.0"}
+TEMPLATE_VERSION = "3.4.0"
+REGISTRY_VERSION = "1.3.0"
+SOURCE_SCHEMA_VERSIONS = {"1.0.0", "1.1.0", "1.2.0"}
 NEW_CONTROLS = [
     "DEPENDENCY-FIRST-DISCOVERY",
     "BACKEND-OUTSIDE-DOCUMENT-ROOT",
@@ -23,6 +23,7 @@ NEW_CONTROLS = [
     "PROJECT-MEMORY-CONTINUITY",
     "INCREMENTAL-REVALIDATION",
     "AI-MEMORY-PRIVACY",
+    "AUTH-ASSURANCE-BOT-DEFENSE",
 ]
 
 
@@ -72,7 +73,7 @@ def migrate_manifest(old: dict) -> dict:
                 "id": control_id,
                 "status": "UNVERIFIED",
                 "owner": "unassigned",
-                "reason": "New mandatory/conditional control in template 3.3.0; assess the actual project before assigning a result.",
+                "reason": "Control absent from the source manifest; assess the actual project under template 3.4.0 before assigning a result.",
                 "evidence": [],
             })
     return result
@@ -98,7 +99,7 @@ def migrate_file(input_path: Path, output_path: Path) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, help="Existing schema 1.0.0 or 1.1.0 manifest")
+    parser.add_argument("--input", required=True, help="Existing schema 1.0.0, 1.1.0 or 1.2.0 manifest")
     parser.add_argument("--output", required=True, help="New output path; must not already exist")
     args = parser.parse_args(argv)
     try:
