@@ -27,6 +27,11 @@ controls:
     checked_at: "2026-12-13T00:00:00Z"
     revalidate_by: "2026-12-13T00:00:00Z"
     evidence: []
+  - id: "AUTH-ASSURANCE-BOT-DEFENSE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Assess whether human accounts, privileged routes or sensitive actions exist; verify MFA assurance, factor recovery, step-up and adaptive anti-automation controls."
+    evidence: []
   - id: "APP-SECURITY-BASELINE"
     status: "NOT_RUN"
     owner: "unassigned"
