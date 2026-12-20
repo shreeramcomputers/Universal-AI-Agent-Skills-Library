@@ -1,6 +1,6 @@
 # Universal Template Compliance — Quick Start
 
-Use this guide when adopting Universal Secure Web System Template 3.3.0.
+Use this guide when adopting Universal Secure Web System Template 3.4.0.
 
 ## 1. Copy the starter files
 
@@ -54,13 +54,13 @@ python3 -m unittest discover -s tests -v
 
 A structurally valid manifest can still be incomplete. Only strict mode checks whether all applicable controls are currently in an accepted state.
 
-## 5. Migrate an existing 1.0.0 or 1.1.0 manifest
+## 5. Migrate an existing 1.0.0, 1.1.0 or 1.2.0 manifest
 
 ~~~bash
-python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.2.yml
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.3.yml
 ~~~
 
-The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls as UNVERIFIED, and never invents fresh evidence or approvals. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
+The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls and the new 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control as UNVERIFIED until assessed. It accepts schema 1.0.0, 1.1.0 and 1.2.0 source manifests. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
 
 Inspect the generated file, update actual evidence and dates, then validate it. Do not delete the original until the owner has reviewed and accepted the migrated manifest.
 
