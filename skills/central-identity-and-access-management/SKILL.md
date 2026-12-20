@@ -3,7 +3,7 @@ name: central-identity-and-access-management
 description: Design one central identity provider and SSO system for multiple applications with distinct access policies, approvals, resource grants, uniform or differentiated permission models, secure handoff, step-up authentication, and machine identities.
 license: CC-BY-4.0
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -126,10 +126,22 @@ Use this only when the verified platform cannot support a maintained standards-b
 - Test normal login, SSO to every app, wrong client/audience, invalid redirect, expired/replayed code, PKCE failure, disabled user, pending/rejected/expired/revoked grant, local role denial, global-admin access, step-up MFA, logout, and API machine-client revocation.
 - Distinguish design review, code review, staging tests, production rollout, and production verification.
 
+## Authentication assurance and anti-automation policy
+
+- Require MFA at every sign-in for platform administrators, privileged operators, production/security/identity administrators, financial approvers and users who manage or bulk-export sensitive identity/financial/customer data.
+- Prefer phishing-resistant WebAuthn/FIDO2 passkeys or security keys; allow TOTP as a fallback where required. Do not treat email/SMS OTP alone as high-assurance authentication.
+- Keep central IdP assurance separate from relying-party step-up. Each app declares required factor, issuer, audience, purpose/action, freshness, session binding, enrollment/recovery owner and revocation behavior. An application must enforce its stronger factor even after successful SSO.
+- Use fresh step-up authentication before role/grant changes, credential/secret changes, sensitive exports/deletion, impersonation and material financial approvals. Verify account, grant and role state immediately before privileged session creation and each high-impact action.
+- CAPTCHA is an adaptive control only for suspicious human entry/recovery/OTP/public-abuse flows. The server validates provider response, hostname/action, expiry and replay state. Keep rate limits and abuse monitoring regardless.
+- Never add browser CAPTCHA to machine-to-machine APIs or signed webhooks. Use scoped client identity, token/signature validation, quotas and replay protection.
+
 ## Acceptance tests
 
 - A custom handoff proof with wrong audience/purpose/state/session, expiry, revocation or replay is rejected; two simultaneous redemptions produce at most one successful consumption.
 - One application's session cookie or session identifier cannot authenticate another relying application.
+- Privileged sign-in and each relying-party step-up fail closed when the required factor is missing, stale, wrong-purpose, wrong-audience or replayed.
+- Central SSO or a global administrator role cannot skip a stricter app-specific factor or sensitive-action re-authentication.
+- CAPTCHA is server-verified only on suspicious human flows; wrong-action/host, expired, replayed and unavailable-provider cases follow the documented risk policy; machine clients are never sent browser CAPTCHA.
 - Applications with a uniform permission profile give every approved user the same action bundle while still enforcing object ownership, tenant/data boundaries and business invariants.
 
 ## Output
