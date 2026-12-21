@@ -130,7 +130,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn('version: "3.5.0"', php)
         for phrase in (
             "## API front controllers, connectors and route integrity",
-            "preserve the complete request contract",
+            "Preserve the complete request contract",
             "multipart",
             "actual target Web-SAPI/PHP-FPM handler",
             "connector implementation filenames",
