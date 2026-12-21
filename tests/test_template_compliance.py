@@ -28,7 +28,7 @@ class TemplateComplianceTests(unittest.TestCase):
             controls.append(self.make_control(definition, status,
                 "Not part of this synthetic fixture." if status == "NOT_APPLICABLE" else None))
         self.manifest = {
-            "schema_version": "1.2.0", "template_version": "3.3.0", "registry_version": "1.2.0",
+            "schema_version": "1.2.0", "template_version": "3.4.0", "registry_version": "1.2.0",
             "project": {"id": "synthetic-test", "source_revision": "a" * 40, "environment": "test"},
             "assessment": {"assessed_at": self.iso(self.now - timedelta(minutes=10)), "assessor_role": "test"},
             "controls": controls,
@@ -190,7 +190,7 @@ class TemplateComplianceTests(unittest.TestCase):
             for e in c["evidence"]: e.pop("evidence_type",None)
         old["controls"][0]["status"]="PASS"; old["controls"][1]["status"]="FAIL"; old["controls"][1]["evidence"]=[]
         m=migrate_manifest(old)
-        self.assertEqual((m["schema_version"],m["template_version"],m["registry_version"]),("1.2.0","3.3.0","1.2.0"))
+        self.assertEqual((m["schema_version"],m["template_version"],m["registry_version"]),("1.2.0","3.4.0","1.2.0"))
         self.assertEqual(m["controls"][0]["status"],"UNVERIFIED"); self.assertEqual(m["controls"][1]["status"],"FAIL")
         self.assertEqual(m["controls"][9]["status"],"NOT_APPLICABLE")
         self.assertEqual(m["controls"][0]["revalidate_by"],m["controls"][0]["checked_at"])
