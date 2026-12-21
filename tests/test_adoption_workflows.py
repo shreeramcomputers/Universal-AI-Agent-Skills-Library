@@ -109,7 +109,6 @@ class AdoptionWorkflowTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
 
-    def test_central_identity_skill_and_architecture_guide_exist(self):
     def test_api_route_connector_contract_is_mandatory(self):
         template = (ROOT / "docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md").read_text(encoding="utf-8")
         php = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
