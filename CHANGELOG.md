@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 4.4.0 — 2026-12-22
+
+- Extended Universal Template to 3.6.0 with separate AI crawler, autonomous-agent and training-crawler controls; model-training crawlers are denied unless explicitly owner-approved, while search/fetch/agent permissions remain separate.
+- Added advanced LLM/agent threat containment for prompt and goal hijack, sensitive-data disclosure, excessive agency/tool misuse, identity/privilege abuse, memory/RAG poisoning, supply-chain risks, unsafe output handling, bounded consumption and cascading failures.
+- Added always-applicable `BOT-AUTOMATION-DEFENSE` and raised conditional `API-AI-SECURITY` to critical; compliance registry 1.5.0 now has 34 controls. Schema stays 1.2.0; migration, validator, examples and regression tests updated.
+- Updated Security Audit Skill to 3.9.0 and SKILL_RULES to 5.10.0. These are policy/template changes only; no live WAF, domain or production application was configured or deployed.
+
 ## 4.3.0 — 2026-12-22
 
 - Extended Universal Template to 3.5.0: system-wide and every-page/route/entry-point security is mandatory across public and private pages, mobile/desktop surfaces, APIs, forms, files, webhooks, callbacks, workers and scheduled jobs.
