@@ -1,6 +1,6 @@
 schema_version: "1.2.0"
-template_version: "3.5.0"
-registry_version: "1.4.0"
+template_version: "3.6.0"
+registry_version: "1.5.0"
 project:
   id: "example-project"
   source_revision: "REPLACE_WITH_EXACT_COMMIT"
@@ -36,6 +36,11 @@ controls:
     status: "NOT_RUN"
     owner: "unassigned"
     reason: "Inventory and verify every page, screen, route, method, API, form, file operation, webhook, callback and background entry point with an explicit security profile, owner and test evidence."
+    evidence: []
+  - id: "BOT-AUTOMATION-DEFENSE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Classify search, AI search, user-triggered fetch, autonomous-agent, model-training and unknown automation; document owner decisions, verify identity, route scope, limits and origin/application enforcement."
     evidence: []
   - id: "APP-SECURITY-BASELINE"
     status: "NOT_RUN"
