@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.8.0  
+**Version:** 5.9.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -37,6 +37,22 @@ Applies to websites, web apps, admin panels, customer portals, browser tools, an
 
 ### 1.3 Website release gate
 Verify product-wide UI consistency, responsive behavior, accessibility basics, server-side authorization, frontend/backend separation, absence of secrets in public assets, private-file location, direct URL denial, safe headers/cookies/CSRF, validation, error/empty states, performance, browser console/network errors, backup/recovery, and owner approval.
+
+### 1.4 Every-page and every-entry-point security
+
+Security applies to the whole website/product, not just Admin, login or visible navigation. Inventory and assign a security profile to every public/private page, screen, route, method, API/AJAX call, form action, upload/download, static/private file, webhook/callback, queue consumer, scheduled job and internal service entry point.
+
+For every surface, record its stable ID, public/authenticated/privileged/machine/internal exposure, data classification, allowed actors/actions, authentication requirement, server-side authorization and object/tenant scope, validation/size limits, output encoding/content type, CSRF or request-signature rule, TLS/security headers, CORS/cache policy, file ownership, abuse/rate/quota policy, safe error/log behavior, owner and regression evidence.
+
+- Use a trusted shared bootstrap/middleware where the stack supports it, but verify each direct/legacy/alternate route and method so no endpoint bypasses the policy.
+- Public/read-only pages still need safe output, content types, headers, cache rules, bounded requests and no private-data/secret leakage; do not add login/CAPTCHA where public access is intended.
+- Protected data and mutations require server-side identity, authorization, ownership and tenant checks on every direct request. UI visibility is not enforcement.
+- Apply MFA/step-up to privileged or high-impact identities/actions and adaptive CAPTCHA to suspicious human-facing abuse paths; do not impose either indiscriminately on every request or machine API.
+- Missing inventory, missing policy or missing test evidence is UNVERIFIED/BLOCKED, never PASS. Reconcile the inventory against actual routes and external entry points on every route/schema/integration change.
+
+### 1.5 Website release gate — route coverage
+
+Confirm that every inventory row maps to a real route/entry point and a test/evidence reference; test direct access, alternate methods, hidden/legacy endpoints, AJAX/API, file URLs, public/private cache separation and denial paths. Do not claim complete security from a homepage scan or Admin-panel audit.
 
 ## 2. Frontend, UI/UX, and accessibility
 
@@ -133,6 +149,7 @@ Verify product-wide UI consistency, responsive behavior, accessibility basics, s
 ## 10. Security audit and vulnerability testing
 
 - Establish scope, authorization, assets, environment, test windows, exclusions, and permitted techniques before testing.
+- Reconcile a complete page/surface inventory against live source and direct-entry behavior. Include public pages, authenticated screens, admin routes, APIs/AJAX, forms, uploads/downloads, webhooks/callbacks, scheduled jobs and internal service entry points; report every untested or missing route as a coverage gap.
 - Prefer non-destructive verification. Do not exploit, exfiltrate, persist, disrupt, or access third-party data without explicit authorization and a valid scope.
 - Validate findings with reproducible evidence and explain impact, preconditions, severity rationale, and remediation.
 - For authentication surfaces, explicitly assess privileged MFA coverage, step-up/recovery bypasses, adaptive CAPTCHA token verification, provider failure, accessibility and non-interactive API behavior.
