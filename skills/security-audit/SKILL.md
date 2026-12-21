@@ -45,8 +45,6 @@ For application-builder or hosted workspace audits, use the shared [Application 
 9. For Android/mobile, inspect manifests, permissions, exported components, intents, WebView, providers, services, storage, local databases, secrets, TLS, IPC, reflection, dynamic loading, lifecycle, and threading.
 10. Use static analysis, dependency checks, configuration review, and active tests only when authorized and technically appropriate.
 
-## Complete surface coverage matrix
-
 ## AI crawler, agent and automated-traffic defense
 
 For websites, APIs, apps, browser-use products and public content, classify AI/bot traffic by purpose instead of treating every bot as equivalent.
@@ -78,6 +76,7 @@ For any AI, LLM, RAG, OCR, vector, MCP, tool-using or autonomous-agent capabilit
 Use synthetic accounts/data and isolated staging. Record each case as PASS/FAIL/NOT TESTED/BLOCKED/UNVERIFIED with source revision, model/tool/provider version and evidence. Repeat relevant tests when prompts, models, tools, connectors, indexes, embeddings, datasets or policy change. Prompt filtering is defense-in-depth, never the primary authorization boundary.
 
 ## Complete surface coverage matrix
+
 
 Before rating a system, build a route/entry-point inventory and reconcile it against source routing, rewrite rules, framework routers, direct scripts, API documentation, mobile/deep links, file handlers, webhooks, callbacks, message queues, workers, cron/scheduled tasks and service-to-service entry points.
 
