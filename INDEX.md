@@ -2,7 +2,7 @@
 
 **Repository version:** 4.4.0 | **AI Repository Context Version:** 1.20.0 | **Context updated:** 2026-12-22  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.9.0
+**GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.10.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
