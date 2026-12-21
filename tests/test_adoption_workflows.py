@@ -119,7 +119,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
             "### 33.1 API route and connector contract",
             "### 33.2 API connector acceptance and compatibility tests",
             "### 40.4 API routing and connector verification",
-            "frontend/API caller",
+            "frontend/API client",
             "target Web-SAPI",
             "Multipart uploads",
             "Direct requests to connector implementation filenames",
