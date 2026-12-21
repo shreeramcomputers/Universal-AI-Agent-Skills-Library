@@ -67,7 +67,7 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-Repository version: 4.1.2
+Repository version: 4.2.0
 AI Repository Context Version: 1.18.0
 Catalogue version: 4.5.3
 Skill count: 48
