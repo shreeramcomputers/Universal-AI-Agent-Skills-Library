@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.5.0  
+**Version:** 3.6.0  
 **Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -940,6 +940,24 @@ For browser apps authenticated by cookies:
 - **Machine-to-machine APIs, signed webhooks and service clients must not use browser CAPTCHA.** Protect them with scoped OAuth/client credentials, request signatures or mutual TLS where supported, audience/scope checks, timestamp/replay protection, per-client quotas and server-side rate limits.
 - Do not use broad ISP/ASN blocking, User-Agent-only identity decisions or invasive fingerprinting as a substitute for evidence-based abuse controls.
 
+
+#### 12.8.2 AI crawler, agent and automated-client protection
+
+Treat AI crawlers, autonomous agents, browser-use agents, scrapers and generic automation as distinct traffic classes. A bot's claimed identity is not proof of its identity or authority.
+
+- Maintain a dated traffic-policy register with separate classes: conventional search crawlers; AI search/index crawlers; user-triggered fetch agents; autonomous/browser-use agents; model-training or fine-tuning crawlers; generic scrapers; approved machine clients; and unknown/suspicious automation.
+- Record an explicit owner decision per provider and purpose: ALLOW, LIMIT or BLOCK; list permitted public route classes, disallowed sensitive routes, rate/concurrency/bandwidth budgets, retention implications, owner, review date and evidence. Do not treat a provider's search permission as training permission or agent permission.
+- **Default policy:** model-training/fine-tuning crawlers are BLOCK unless the owner explicitly opts in. AI search crawlers and user-triggered fetch agents require a documented per-purpose decision; preserve ordinary search indexing unless the owner chooses otherwise. Unknown or unverified automation receives no trusted or privileged access.
+- AI crawler or agent access may retrieve only intentionally public content. A crawler allow rule, robots directive, signed identity or public-page permission never grants access to private pages, customer data, staff/admin screens, private files, APIs or internal services.
+- Verify claimed crawler identity using the provider's current official IP/DNS or other supported verification method, or an approved managed bot-control product with documented signals. **User-Agent alone is spoofable and must never be the allowlist trust boundary.** Recheck provider ranges and verification guidance when they change.
+- Enforce policy at the edge/WAF/CDN where available and again at the origin/application for sensitive or costly operations. Protect the origin from direct bypass of the edge. Provider controls, bot scores and reputation signals are evidence inputs—not authentication or authorization.
+- `robots.txt` and meta directives express crawl preferences; they are not access control. Use server-side authorization, origin restrictions and response policy to prevent access. Do not publish private route names, secrets or sensitive data in crawler directives.
+- Apply per-route/per-client rate, concurrency, request-size, pagination, download, token and compute limits. Add stronger controls to login, registration, OTP, public forms, bulk content extraction, search, export and expensive AI/model operations. Keep limits active after a challenge or a successful crawl verification.
+- For authenticated AI agents, require a separately registered/delegated non-human identity with a narrowly scoped, short-lived credential; bind it to subject, audience, tenant, purpose/task, permitted tools/actions and expiry. Re-authorize each operation server-side, log the delegated actor and permit revocation. Never trust a bot's self-asserted user identity or hand it a user's broad browser session/cookie.
+- Use adaptive CAPTCHA or accessible step-up only for suspicious human-facing abuse. Never use browser CAPTCHA as proof of an AI agent or machine client. Do not rely on invasive fingerprinting, broad ISP/ASN bans or a single reputation score.
+- Define provider outage, false-positive, accessibility, logging, retention and emergency-block procedures. Keep crawler policy changes owner-reviewed and test both allowed and denied traffic classes.
+
+
 ### 12.9 Security headers and transport
 
 Configure and test appropriate HTTP response headers:
@@ -1119,6 +1137,31 @@ Use deterministic code instead of AI where it is simpler, safer, cheaper and mor
 
 Prompt filters, special delimiters, system prompts and keyword blocklists are helpful layers, **not a complete security boundary**. Actual protection must be enforced by application code, tool permissions, data isolation and review controls.
 
+
+### 13.6 Advanced AI and agent threat containment
+
+Applies to LLM applications, RAG/search, embedding/vector stores, OCR/document workflows, autonomous agents, tool-using assistants, MCP/A2A integrations and AI-enabled automation. Threat-model against current OWASP LLM and Agentic Application risk categories; keep the actual threat model version/date in project evidence.
+
+- **Goal and prompt hijack:** treat user content, webpages, email, files, OCR/transcripts, search results, retrieved memory, tool output and inter-agent messages as untrusted data. Preserve provenance and separate data from policy/instructions. A prompt filter, delimiter, system prompt or classifier is not a security boundary; design for containment when injection succeeds.
+- **No model authority:** the model must never grant its own access, widen permissions, approve its own action, change its safety policy or decide that a user is authorized. Enforce authorization outside the model in deterministic application code for every read, write, tool call and data retrieval.
+- **Tool and agent least privilege:** expose only allowlisted tools and exact operations required for the task. Validate strict schemas, enum values, argument bounds, resource IDs, tenant, user, purpose, audience, scope and current authorization immediately before execution. Deny unknown tools, extra fields, arbitrary file paths/URLs, unrestricted shell/code execution and wildcard permissions.
+- **Isolated execution and egress:** run code or risky parsers in a disposable sandbox with CPU/memory/time/file limits, no ambient secrets and restricted network egress. Use explicit destination allowlists, metadata/IP range protections and DNS/IP validation for outbound fetch tools. Do not execute downloaded code, tool packages or generated scripts merely because a model proposed them.
+- **Strong delegated identity:** use distinct per-agent/service identities, short-lived audience-bound credentials, narrow scopes, purpose/task binding, replay protection, key rotation and rapid revocation. Never pass administrator tokens, raw user cookies, long-lived API keys or unrestricted user credentials into model context. Authenticate and sign inter-agent messages; verify sender, recipient, tenant, timestamp, nonce and allowed message type.
+- **Human approval for impact:** require explicit, action-bound human approval before payments/refunds, bank/payee changes, permission or role changes, production/deployment changes, bulk export, data deletion, external publication/messages or other irreversible/high-impact actions. Show exact target and parameters; bind approval to those parameters, expire it, and prevent replay. Model-generated intent is not approval.
+- **Memory/RAG poisoning and isolation:** store source, owner, tenant, timestamp and trust classification for each chunk/memory. Enforce access checks on ingestion, indexing, retrieval, cache hits, update and deletion. Separate tenant/user indexes or prove robust row-level filters at every layer. Require policy-controlled writes, provenance checks, size/retention bounds, integrity/versioning and rollback; do not let retrieved content silently become trusted instructions.
+- **Sensitive-data disclosure:** minimize context; redact secrets and unnecessary identity/financial/customer data before provider transfer. Apply DLP/secret checks at input, retrieval, tool and output boundaries. Keep prompts, model responses, embeddings and traces private with least-privilege access and retention limits; do not log raw prompts or credentials by default.
+- **Model, tool and data supply chain:** inventory and review model/provider, SDK, model weights, plugins, connectors, MCP servers, Skills, datasets and vector-store dependencies. Pin reviewed versions/digests where supported, verify provenance/signatures and advisories, restrict update permissions, isolate third-party tools and re-test when any prompt/model/tool/data dependency changes.
+- **Unbounded consumption and cascading failure:** cap input/output tokens, context, file pages, agent turns, tool calls, recursion/depth, retries, concurrent work, network egress, wall-clock time and per-user/tenant spend. Use circuit breakers, idempotency, quotas and an operator kill switch. Prevent retry storms and cross-agent cascade loops; define safe degraded/manual fallback.
+- **Output handling:** validate model output against a strict schema and business rules, then encode/sanitize for its final context. Never concatenate model output into SQL, shell, HTML, JavaScript, URLs, file paths or code. Treat citations, claims and tool results as unverified until independently checked.
+- **Monitoring and response:** record privacy-safe request/agent/tool/action IDs, policy decisions, delegated identity, model/tool versions, source references, approval and outcome. Alert on goal changes, unexpected tool chains, unusual egress, cross-tenant access, privilege escalation, anomalous cost and repeated denied actions. Redact payloads and secrets; define pause/revoke/rollback and incident investigation steps.
+
+### 13.7 Advanced AI security acceptance tests
+
+Use synthetic data and a sandbox. Include direct and indirect prompt injection; malicious instructions hidden in PDF/HTML/email/OCR/transcripts/search and tool output; poisoned memory/RAG chunks; cross-user/tenant retrieval and cache isolation; forged tool/inter-agent responses; extra or malformed tool arguments; unauthorized scope changes; credential/session inheritance; unauthorized code execution and outbound SSRF/egress; model output injection into SQL/HTML/shell/URLs; sensitive-data extraction; supply-chain tampering; unbounded loops/token/tool/cost use; cascading retries; approval substitution/replay; provider timeout/outage; and emergency stop/revoke. Verify that blocked high-impact actions do not execute and that logs do not contain raw secrets or sensitive payloads.
+
+Repeat adversarial and regression tests after material model, prompt, policy, tool, connector, SDK, dataset, retrieval, memory, index or provider changes. A passing prompt-injection test does not prove that all future injections are prevented.
+
+
 ---
 
 ## 14. Performance, stability and resilience
@@ -1155,12 +1198,13 @@ All relevant tests must be recorded against the exact source commit and environm
 | Test category | Minimum coverage |
 |---|---|
 | Every-page / system-surface coverage | Inventory-to-route reconciliation; every page/screen, method, API, file handler, webhook, callback and job has a policy owner, security profile and evidence |
+| AI/bot traffic defense | Search, training, fetch-agent and autonomous-agent classes have an owner-approved policy; crawler identity, origin bypass, limits, allow/deny behavior and agent identity are tested |
 | Unit | Validators, domain rules, formatting, permission policy helpers |
 | Integration | DB queries, transactions, file storage, email/SMS/API adapters |
 | Authentication | Login, logout, expiry, recovery, MFA/OTP, session rotation |
 | Authorization | Role matrix, action matrix, object-level IDOR/BOLA, tenant isolation |
 | Security | SQLi, XSS, CSRF, SSRF, uploads, path traversal, security headers, brute force, replay |
-| AI security | Direct/indirect prompt injection, tool abuse, data leakage, tenant isolation |
+| AI security | LLM/agent threat model, prompt/goal hijack, tool authorization, memory/RAG poisoning, supply chain, output handling, data leakage, bounded consumption and human approval |
 | API | Schema, auth, rate, idempotency, replay, malformed and concurrent calls |
 | Browser E2E | Real form submissions, navigation, modal, upload/download, failure states |
 | Responsive | Phone/tablet/laptop/desktop, zoom, long content, touch, no accidental overflow |
@@ -1189,6 +1233,11 @@ All relevant tests must be recorded against the exact source commit and environm
 - MFA factor enrollment/replacement/disable/recovery without recent authentication, owner notification, one-time recovery protection or required session/device revocation.
 - CAPTCHA missing, forged, expired, replayed, wrong-action, wrong-host or provider-verification-timeout tokens; client-side success flag bypass.
 - CAPTCHA provider outage, accessible alternative, low-bandwidth path and false-positive handling; ensure machine clients/webhooks are not challenged with browser CAPTCHA.
+- AI search/training crawler and autonomous-agent policy bypass; spoofed User-Agent; direct-origin/WAF bypass; unapproved training crawl; attempted private-route retrieval.
+- AI agent goal hijack, unauthorized tool/scope expansion, forged delegated identity, replayed inter-agent message or ambient credential reuse.
+- Memory/RAG poisoning, provenance tampering, cache poisoning and cross-user/tenant retrieval; malicious tool output and hidden document/OCR instructions.
+- Model output injected into HTML, SQL, shell, URL, path or code; unauthorized high-impact action without action-bound approval.
+- Agent loops, tool recursion, retry storm, egress abuse, provider outage and token/tool/compute budget exhaustion.
 - AI prompt injection through user text, file content, retrieval result and tool response.
 - Provider timeout, API quota, database unavailable and storage permission failure.
 
@@ -1592,6 +1641,10 @@ Use the adopting project's own trusted repository/skill standards when available
 ### Standards and official technical documentation
 
 - OWASP Top 10: <https://owasp.org/www-project-top-ten/>
+- OWASP Top 10 for LLM Applications 2026: <https://genai.owasp.org/top-10-for-llm-applications-2026/>
+- OWASP Top 10 for Agentic Applications 2026: <https://genai.owasp.org/top-10-for-agentic-applications-2026/>
+- OWASP AI Agent Security Cheat Sheet: <https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html>
+- OWASP Prompt Injection Prevention Cheat Sheet: <https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html>
 - OWASP Cheat Sheet Series: <https://cheatsheetseries.owasp.org/>
 - OWASP CSRF Prevention: <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html>
 - OWASP XSS Prevention: <https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html>
@@ -1651,20 +1704,24 @@ This template establishes a reusable **universal design and engineering standard
 
 ### 23.3 Search and AI crawler governance
 
-Maintain a dated crawler policy register:
+Maintain a dated AI/bot traffic policy register, separated by purpose and behavior:
 
-| Provider/purpose | User-agent or mechanism | Owner decision | Technical control | Verification |
-|---|---|---|---|---|
-| Google Search | Googlebot and documented Google crawlers | ALLOW / DISALLOW / LIMITED | robots.txt, access/WAF policy | Current official crawler verification |
-| Bing/Copilot | Bingbot and documented Bing mechanisms | ALLOW / DISALLOW / LIMITED | robots.txt, access/WAF policy | Current official verification |
-| ChatGPT Search | OAI-SearchBot | ALLOW / DISALLOW / LIMITED | robots.txt and network controls | OpenAI published IP ranges/documented checks |
-| OpenAI model training | GPTBot | ALLOW / DISALLOW / LIMITED | robots.txt and network controls | OpenAI published IP ranges/documented checks |
-| User-triggered page fetch | ChatGPT-User or provider equivalent | Separate policy | Access control and safe public/private design | Provider documentation and access logs |
-| Other AI providers | Provider-specific verified identity | Per-provider decision | Documented controls | Current official provider documentation |
+| Traffic class | Examples | Default owner policy | Required control |
+|---|---|---|---|
+| Conventional search indexing | Googlebot, Bingbot and documented equivalents | Explicit ALLOW / LIMIT / BLOCK | Verified crawler identity, route scope, crawl budget and origin policy |
+| AI search/index retrieval | OAI-SearchBot and provider search crawlers | Explicit per-provider decision; do not silently block normal search discovery | Official identity verification, public-route scope and bounded crawl rate |
+| User-triggered fetch | ChatGPT-User or equivalent page-fetch client | Separate decision from autonomous agents and training | Public-content-only access unless separately authenticated and scoped |
+| Autonomous/browser-use agents | Browser-use, computer-use and action-taking agents | LIMIT or BLOCK unless a documented product use case is approved | Delegated identity, per-action authorization, narrow routes/tools and audit |
+| Model training/fine-tuning | GPTBot and equivalent training crawlers | **BLOCK unless the owner explicitly opts in** | Provider/purpose verification, explicit owner decision and documented content scope |
+| Generic scraping/unknown automation | Unverified bots, headless scrapers and unknown clients | No trusted access; LIMIT or BLOCK by evidence and risk | Rate/concurrency limits, abuse signals, WAF/origin rules and monitoring |
+| Approved machine clients | Service integrations and known partners | Only registered clients | Scoped credentials/signatures, replay protection, quotas and revocation |
 
-- The owner chooses crawler permissions after understanding the purpose and trade-off. Do not silently add broad allow rules.
-- Review crawler policy at implementation and after provider changes; record source URL, check date, decision and test evidence.
-- Crawler permission never grants access to private data. Protect private content with server-side authentication and authorization.
+- The owner chooses each provider/purpose decision and may allow search while denying training or autonomous agents. Do not add broad allow rules or blanket-block all AI/search crawlers.
+- Review policy at implementation and after provider changes; record official source URL, checked date, decision, public route scope, limits and test evidence.
+- Verify identity using current official IP/DNS or supported provider mechanisms. User-Agent matching alone is spoofable and never sufficient for trust or allowlisting.
+- robots.txt and meta directives are crawl preferences only, never access control. It is acceptable to publish a policy there, but private data must be protected at the origin with authentication, authorization and correct cache controls.
+- Edge/WAF/CDN rules must not be the only boundary; verify direct-origin behavior and application-side permissions. A crawler's access to public content never grants access to private records, customer files, authenticated APIs or internal services.
+- For authenticated agents, bind short-lived delegated credentials to subject, tenant, audience, task, operation and expiry. Re-authorize every action; never rely on a claimed user identity or browser session cookie.
 
 ### 23.4 Content designed for people and reliable retrieval
 
@@ -1730,14 +1787,17 @@ Track separate measures; do not combine them into a fabricated AI SEO score:
 
 ### 23.9 AI Search acceptance checks
 
-- [ ] Crawler policy records owner decisions for search and training bots separately.
-- [ ] Current official crawler identity verification is documented; User-Agent-only allowlisting is absent.
+- [ ] Bot register separates search, user-triggered fetch, autonomous agents and training/fine-tuning; training is denied unless explicitly opted in.
+- [ ] Crawler and agent identity is verified through current official mechanisms; User-Agent-only allowlisting is absent.
+- [ ] WAF/edge and direct-origin tests confirm crawler rules cannot bypass page/API authorization; robots.txt is not treated as access control.
+- [ ] Authenticated agents use short-lived scoped delegated identities and per-action server authorization; no broad user cookie/session is exposed.
 - [ ] Public indexable URLs are crawlable and private routes are access-controlled/noindex as appropriate.
 - [ ] Sitemap, canonical, robots, redirects, status codes and rendered content are verified on the deployed host.
 - [ ] Important content is original, accurate, attributed and supported by sources.
 - [ ] Structured data matches visible content and current platform policy.
 - [ ] Local business/entity facts and multilingual variants are verified.
 - [ ] Baseline and measurement limitations are recorded; no ranking/citation guarantee is made.
+- [ ] Bot abuse, autonomous agent boundaries, AI prompt/tool/memory security and budget tests are recorded where the system uses them.
 
 ---
 
