@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 4.3.0 — 2026-12-22
+
+- Extended Universal Template to 3.5.0: system-wide and every-page/route/entry-point security is mandatory across public and private pages, mobile/desktop surfaces, APIs, forms, files, webhooks, callbacks, workers and scheduled jobs.
+- Added a per-surface security inventory/matrix and release gate. Public content remains public when intended but must still have safe rendering, data boundaries, headers/cache/CORS policy and abuse controls; MFA/CAPTCHA stay risk-appropriate rather than blanket challenges.
+- Added the always-applicable critical `PAGE-SURFACE-SECURITY-COVERAGE` control. Compliance Registry is 1.4.0 with 33 controls; schema remains 1.2.0. Updated validator, migration and regression tests.
+- Upgraded GLOBAL_RULES to 5.1.0, SKILL_RULES to 5.9.0 and Security Audit Skill to 3.8.0. Repository version 4.3.0; AI Repository Context 1.19.0.
+
 ## 4.2.0 — 2026-12-20
 
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.4.0 with mandatory risk-tiered MFA assurance for privileged/high-impact access, action-bound step-up, safer factor recovery and adaptive CAPTCHA/bot defence for suspicious human-facing flows.
