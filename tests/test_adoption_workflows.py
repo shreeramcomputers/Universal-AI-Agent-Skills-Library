@@ -122,7 +122,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
     def test_privileged_relying_party_factor_is_distinct_from_central_mfa(self):
         auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
         guide = (ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.8.0"', auth)
+        self.assertIn('version: "3.9.0"', auth)
         for phrase in (
             "## Privileged relying-party factor requirements",
             "Only after that gate succeeds",
@@ -176,7 +176,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         php = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
         review = (ROOT / "skills/code-review-and-quality/SKILL.md").read_text(encoding="utf-8")
         tdd = (ROOT / "skills/test-driven-development/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "1.1.0"', ciam)
+        self.assertIn('version: "1.2.0"', ciam)
         self.assertIn("## Uniform application permission profile option", ciam)
         self.assertIn("## Custom one-time handoff fallback", ciam)
         self.assertIn("at most one successful consumption", ciam)

@@ -1,6 +1,6 @@
 # Universal Template Compliance — Quick Start
 
-Use this guide when adopting Universal Secure Web System Template 3.3.0.
+Use this guide when adopting Universal Secure Web System Template 3.6.0.
 
 ## 1. Copy the starter files
 
@@ -37,6 +37,10 @@ Do not mark controls PASS merely because a document exists. Evidence must suppor
 
 The example intentionally uses NOT_RUN and justified NOT_APPLICABLE states. It is a starter, not a compliant assessment.
 
+### Every-page security coverage
+
+Before marking a system compliant, inventory every page/screen, route/method, API/AJAX endpoint, form, upload/download, webhook/callback, worker/queue, scheduled job and internal entry point. Assign each a security profile, data classification, owner, server-side permissions, applicable request/response controls and test evidence. Public content remains public when intended; it still needs safe rendering, no private-data leakage, appropriate headers/cache/CORS and abuse limits. Do not apply MFA or CAPTCHA to every request indiscriminately: use MFA for privileged/high-impact identity/action requirements and CAPTCHA for suspicious human-facing abuse only. Maintain separate owner-approved policies for search bots, AI search, user-triggered fetch, autonomous agents and training crawlers; deny training crawlers unless explicitly opted in, verify bot identity beyond User-Agent, and keep robots.txt advisory rather than access control. If AI/agent features exist, assess prompt/goal hijack, tool authorization, memory/RAG poisoning, supply chain, output handling, sensitive-data leakage, approval gates and bounded use.
+
 ## 3. Freshness and independent review
 
 Registry defaults: critical 30 days, high 90 days, medium 180 days. Live external facts have a 24-hour maximum. These are repository policy defaults, not universal legal standards. Revalidate earlier when a new advisory, incident, provider notice or breaking change appears.
@@ -54,13 +58,13 @@ python3 -m unittest discover -s tests -v
 
 A structurally valid manifest can still be incomplete. Only strict mode checks whether all applicable controls are currently in an accepted state.
 
-## 5. Migrate an existing 1.0.0 or 1.1.0 manifest
+## 5. Migrate an existing 1.0.0, 1.1.0 or 1.2.0 manifest
 
 ~~~bash
-python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.2.yml
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.5.yml
 ~~~
 
-The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls as UNVERIFIED, and never invents fresh evidence or approvals. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
+The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls, the 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control and the 3.5.0 `PAGE-SURFACE-SECURITY-COVERAGE` and 3.6.0 `BOT-AUTOMATION-DEFENSE` controls as UNVERIFIED until assessed. AI/agent control `API-AI-SECURITY` is conditional critical and must be assessed whenever AI/agent features exist. It accepts schema 1.0.0, 1.1.0 and 1.2.0 source manifests. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
 
 Inspect the generated file, update actual evidence and dates, then validate it. Do not delete the original until the owner has reviewed and accepted the migrated manifest.
 

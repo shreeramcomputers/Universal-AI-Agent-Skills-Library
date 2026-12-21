@@ -2,8 +2,9 @@
 
 **Repository version:** 4.2.0 | **AI Repository Context Version:** 1.17.0 | **Context updated:** 2026-12-15  
 **Repository version:** 4.1.2 | **AI Repository Context Version:** 1.17.0 | **Context updated:** 2026-12-17  
+**Repository version:** 4.4.0 | **AI Repository Context Version:** 1.20.0 | **Context updated:** 2026-12-22  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.7.0
+**GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.10.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -21,6 +22,10 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 - When an AI/project memory workflow is used, update the authorized project-scoped ledger after every material verified event. Confirm the write, preserve append-only history, reuse only fingerprint-matched fresh evidence, and rerun the affected dependency closure.
 - The template is vendor-neutral. Adapt implementation to the actual stack and preserve project-specific behavior, but do not weaken privacy, security, accessibility, data-integrity, or verification controls.
 - This is an engineering baseline, not a substitute for higher-priority system/platform/legal requirements or this repository's `GLOBAL_RULES.md`.
+
+## Mandatory authentication assurance and anti-automation gate
+
+For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.1.0 and SKILL_RULES 5.10.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.6.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Keep search, fetch-agent, autonomous-agent and training-crawler permissions separate; deny training crawlers unless explicitly owner-approved, and never trust User-Agent or robots.txt as authorization. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Apply advanced LLM/agent containment (scoped tools, independent authorization, RAG/memory isolation, human approval, bounded use and adversarial testing) where AI features exist. Read the full `security-audit` Skill for complete coverage.
 
 ## Mandatory Android extension engineering first-read gate
 
@@ -73,7 +78,7 @@ Repository version: 4.1.2
 AI Repository Context Version: 1.17.0
 Catalogue version: 4.5.3
 Skill count: 48
-GLOBAL_RULES version: 5.0.0
+GLOBAL_RULES version: 5.1.0
 SKILL_RULES version: 5.7.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
