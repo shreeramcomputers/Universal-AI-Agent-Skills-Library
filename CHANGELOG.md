@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 4.2.0 — 2026-12-21
+
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.4.0 with explicit API route/connector contracts, frontend-to-private-handler mapping, request/response preservation, target-Web-SAPI staging verification, private-handler denial and compatibility gates. The existing API-LIFECYCLE control is strengthened; no control IDs or compliance schema/registry versions changed.
+- Upgraded the existing php-shared-hosting-engineering Skill to 3.5.0 with thin connector/front-controller boundaries, fixed private-handler resolution, HTTP and multipart preservation, direct-entry denial and PHP-FPM staging tests. No new Skill was added.
+- Updated shared SKILL_RULES.md to 5.8.0 and AI Repository Context to 1.18.0. Catalogue remains 4.5.3 with 48 Skills; Global Rules remains 5.0.0.
+- Added regression coverage for API route contracts and aligned the compliance example, validator, migration helper and quick-start documentation to Template 3.4.0. Compliance schema/registry remain 1.2.0 with 31 stable control IDs.
+
+
 ## 4.1.2 — 2026-12-17
 
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.3.0 with dependency-first discovery, existing-route connectivity verification, backend-outside-document-root migration gates, server-managed runtime discovery, project-scoped persistent memory, append-only evidence continuity, fingerprint-based reuse and selective revalidation.
