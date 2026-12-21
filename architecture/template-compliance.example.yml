@@ -1,6 +1,6 @@
 schema_version: "1.2.0"
-template_version: "3.6.0"
-registry_version: "1.5.0"
+template_version: "3.7.0"
+registry_version: "1.6.0"
 project:
   id: "example-project"
   source_revision: "REPLACE_WITH_EXACT_COMMIT"

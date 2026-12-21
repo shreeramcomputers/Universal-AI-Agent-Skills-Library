@@ -25,7 +25,7 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
 - [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
 - [Universal AI Search & Answer Engine Optimization Standard](docs/AI_SEARCH_OPTIMIZATION.md)
-- [Universal Secure Web System Template 3.2.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
+- [Universal Secure Web System Template 3.7.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
 - [Universal Template Compliance Engine](docs/TEMPLATE_COMPLIANCE_ENGINE.md)
 - [Universal Template Compliance Quick Start](docs/TEMPLATE_COMPLIANCE_QUICK_START.md)
 - [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
@@ -95,7 +95,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 
 ## Universal web engineering and compliance
 
-The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for website/browser-system work. Version 3.2.0 adds machine-enforced evidence freshness, strict schema/template/registry version alignment, independent review metadata for high/critical PASS claims, and a safe migration path. Version 3.1.0 added risk-based live technology/API verification, project-specific server profiles, and a verification ledger. Version 3.0.0 added AI Search Optimization, disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser compatibility, localization, observability, release/rollback, API lifecycle, feature flags, cost governance, documentation, operations, user data rights and a reusable compliance evidence engine. The engine validates a project's manifest and evidence integrity; it does not certify runtime compliance.
+The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for every website/browser-based system. Version 3.7.0 preserves the system-wide and every-page security baseline, risk-tiered MFA/adaptive CAPTCHA, AI crawler and agent defense, and advanced LLM/agent containment, and adds explicit API route/connector contracts with request/response preservation and target-Web-SAPI staging gates. The compliance engine validates manifest versions, control coverage and evidence integrity; it does not certify runtime or production compliance.
 
 ## Skill catalogue
 

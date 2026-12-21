@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.6.0  
+**Version:** 3.7.0  
 **Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -1920,6 +1920,35 @@ Track separate measures; do not combine them into a fabricated AI SEO score:
 - Never expose internal errors, credentials, stack traces or cross-tenant data through API responses.
 
 ## 34. Feature flags and controlled rollout
+### 33.1 API route and connector contract
+
+For every API consumed by a browser, native client, partner or server-to-server caller, maintain a route contract that is distinct from the business implementation:
+
+- Record the caller, HTTP method, logical/public URL, content type, authentication/session model, CSRF requirement, request schema and limits, response schema/status/headers, owner, version and lifecycle state.
+- Trace the complete route: frontend/API client → public URL → hosting rewrite/proxy/internal route → optional thin public connector → private handler/controller → service. Record each mapping and the actual target handler; a page loading successfully does not prove this route works.
+- Use one canonical dispatcher/controller for each API surface. Prefer a provider-supported internal route to a private handler where available. If the host requires a public connector, keep it thin and transport-only; do not duplicate business rules, module dispatch, validation or storage logic in the connector.
+- Resolve private handler paths from trusted configuration or fixed verified paths. Never derive include/require paths from query parameters, headers, URL segments or client-supplied file names. Verify canonical path containment and the actual DocumentRoot.
+- Preserve the request contract end to end: method, query parameters, body bytes, content type, authorization/CSRF headers, cookies and multipart files. Do not convert state-changing methods to GET, discard request bodies, or silently strip headers/files.
+- Preserve response semantics: HTTP status, JSON/error shape, content type, cache policy, download headers, binary streams and Content-Disposition. Do not redirect a browser to a private filesystem path or expose an internal handler URL as a workaround.
+- Allowlist supported methods, modules and actions at the private handler. Authenticate and authorize server-side; validate CSRF for cookie-authenticated mutations. A connector or rewrite rule is not an authorization boundary.
+- Prefer same-origin browser APIs. If cross-origin access is required, use an exact origin allowlist and explicit credentials policy; never combine wildcard origins with credentialed requests.
+- Keep legacy routes only when consumers have been inventoried and a compatibility plan exists. Test both old and new supported routes before deprecation or removal.
+
+### 33.2 API connector acceptance and compatibility tests
+
+For each applicable route, run deterministic contract tests and a staging test through the target Web-SAPI/handler:
+
+- Supported GET/HEAD and state-changing methods reach the intended private handler; unsupported methods return the documented 405/Allow response.
+- Query parameters, duplicate/empty values where supported, JSON bodies, form bodies, request headers, cookies and CSRF tokens arrive unchanged.
+- Multipart uploads preserve file metadata and uploaded bytes; configured request/file limits and malformed-content rejection are verified.
+- JSON responses preserve status, content type and schema; binary/download responses preserve bytes, disposition and cache headers.
+- Missing/invalid CSRF, authentication, authorization, malformed routes, unknown module/action, oversized bodies and handler failures return safe documented errors.
+- Direct requests to connector implementation filenames, private backend scripts, configuration, logs, backups and uploads are denied; the approved logical route remains functional.
+- Old supported consumers, redirects/rewrites and adjacent modules are regression-tested.
+- Record exact DocumentRoot, server handler and Web-SAPI, source revision, test environment, route mapping and evidence. CLI syntax or a different local handler is not a production/staging route test.
+- A missing mapping, 404/405 mismatch, HTML error page where JSON is required, dropped upload or altered response contract is FAIL/BLOCKED; never mark API-LIFECYCLE PASS on source inspection alone.
+
+## 34. Feature flags and controlled rollout
 
 - Keep feature flags separate from authorization. A hidden/disabled UI feature is not a security boundary.
 - Define flag key, owner, purpose, default, environments, audience/targeting, expiry/review date and rollback behavior.
@@ -2037,6 +2066,24 @@ This section applies to every existing website and browser-based system, regardl
 - If the required runtime or host evidence is unavailable, report `BLOCKED`/`UNVERIFIED`; do not infer CLI configuration, a historic profile or a sample as current Web-SAPI truth.
 
 ---
+
+## 41. Persistent project memory and incremental verification
+### 40.4 API routing and connector verification
+
+Apply this whenever a frontend calls an API or a private backend must be reached through a public URL.
+
+1. **Inventory the route.** Record frontend call sites and exact method/path, query/body/content type, headers/cookies, CSRF/auth model, payload limits and expected response (JSON, file, stream or redirect).
+2. **Resolve the complete mapping.** Identify the public URL, host rewrite/proxy/alias, any public connector, the private PHP-FPM script or application handler, and the canonical filesystem path. Verify the actual DocumentRoot and Web-SAPI rather than inferring them from archive layout or CLI configuration.
+3. **Choose one routing owner.** Prefer a provider-supported internal PHP-FPM route when available. Otherwise use one narrowly scoped public front controller/connector whose only job is safe request transport to the existing private dispatcher. Do not create a duplicate API implementation or copy business logic into the public connector.
+4. **Keep the connector constrained.** Match only the exact intended route; use a fixed, verified target path; reject symlink/path traversal escapes; allow only documented methods; keep private source/configuration outside DocumentRoot; and preserve the application's existing auth, session, CSRF, rate-limit and ownership boundaries.
+5. **Preserve request semantics.** Forward method, query string, raw body, content type, relevant headers, cookies and multipart uploads without lossy parsing or method conversion. Do not forward hop-by-hop headers or trust arbitrary client-supplied routing headers.
+6. **Preserve response semantics.** Return the handler's intended status, content type, safe headers and body, including binary/file streams and download disposition. Do not emit PHP warnings/notices into JSON or binary responses. Never expose private filesystem paths or redirect users to private handler URLs.
+7. **Deny alternate entry points.** Direct access to private handler scripts, connector implementation filenames (when the logical route is the only intended entry), config, logs, backups and private files must be denied. A .htaccess rule, hidden filename, symlink or 404 by itself is not a complete boundary; test the full routing and filesystem behavior.
+8. **Test the deployed handler in staging.** Exercise capabilities/health, GET and mutation methods, query/body/header/cookie/CSRF flow, multipart upload, JSON response, file download/stream, invalid method, invalid CSRF, unauthorized object, oversized payload and handler error using synthetic data.
+9. **Test compatibility.** Map every legacy/public caller and supported consumer. Keep a compatibility adapter only when needed; test old and new contracts and document deprecation before removal. Regression-test every module sharing the dispatcher.
+10. **Record and gate.** Store route-map and test evidence against the exact source revision, hosting configuration, DocumentRoot and Web-SAPI. A route is not verified by a page HTTP 200, local CLI test, or a different PHP handler. Missing route mapping or failed contract tests blocks release; record host restrictions as BLOCKED and residual risk explicitly.
+
+If cross-origin browser calls are required, separately test the exact origin allowlist, credential/cookie behavior, preflight and exposed headers. Do not add permissive CORS as a workaround for a missing same-origin route.
 
 ## 41. Persistent project memory and incremental verification
 

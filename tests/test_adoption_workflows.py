@@ -14,6 +14,7 @@ REQUIRED_SECTIONS = {
     ],
     "skills/php-shared-hosting-engineering/SKILL.md": [
         "Public entry points and private application structure",
+        "API front controllers, connectors and route integrity",
     ],
     "skills/secure-rest-api-engineering/SKILL.md": [
         "Existing-client compatibility audit",
@@ -93,7 +94,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
 
     def test_php_single_renderer_migration_and_archive_scope_rules(self):
         skill = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.4.0"', skill)
+        self.assertIn('version: "3.5.0"', skill)
         for phrase in (
             "## Single-renderer and modular backend migrations",
             "observable response contract",
@@ -107,6 +108,38 @@ class AdoptionWorkflowTests(unittest.TestCase):
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
+
+    def test_api_route_connector_contract_is_mandatory(self):
+        template = (ROOT / "docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md").read_text(encoding="utf-8")
+        php = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
+        rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
+        index = (ROOT / "INDEX.md").read_text(encoding="utf-8")
+        self.assertIn("**Version:** 3.7.0", template)
+        for phrase in (
+            "### 33.1 API route and connector contract",
+            "### 33.2 API connector acceptance and compatibility tests",
+            "### 40.4 API routing and connector verification",
+            "frontend/API client",
+            "target Web-SAPI",
+            "Multipart uploads",
+            "Direct requests to connector implementation filenames",
+            "API-LIFECYCLE",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, template)
+        self.assertIn('version: "3.5.0"', php)
+        for phrase in (
+            "## API front controllers, connectors and route integrity",
+            "Preserve the complete request contract",
+            "multipart",
+            "actual target Web-SAPI/PHP-FPM handler",
+            "connector implementation filenames",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, php)
+        self.assertIn("### 1.6 API routing and connector contracts", rules)
+        self.assertIn("host route/proxy", index)
+        self.assertIn("target Web-SAPI/PHP-FPM in staging", index)
 
     def test_central_identity_skill_and_architecture_guide_exist(self):
         skill = ROOT / "skills/central-identity-and-access-management/SKILL.md"
@@ -180,7 +213,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         self.assertIn("## Uniform application permission profile option", ciam)
         self.assertIn("## Custom one-time handoff fallback", ciam)
         self.assertIn("at most one successful consumption", ciam)
-        self.assertIn('version: "3.4.0"', php)
+        self.assertIn('version: "3.5.0"', php)
         self.assertIn("## Shared authentication helpers and workflow processors", php)
         self.assertIn("whole login processor", php)
         self.assertIn('version: "3.1.0"', review)

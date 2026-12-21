@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 4.5.0 — 2026-12-22
+
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.7.0 with explicit API caller → public route/proxy → optional thin connector → private handler contracts, request/response preservation, direct-entry denial, compatibility testing and target-Web-SAPI staging gates.
+- Extended the existing conditional-high `API-LIFECYCLE` control without adding control IDs; Compliance Registry 1.6.0 remains at 34 controls and schema 1.2.0. Updated example, validator, migration and regression tests.
+- Upgraded `php-shared-hosting-engineering` to 3.5.0 and shared SKILL_RULES to 5.11.0. Repository version 4.5.0; AI Repository Context 1.21.0; Catalogue remains 4.5.3 (48 Skills); GLOBAL_RULES remains 5.1.0.
+- Preserved the merged Template 3.6.0 every-surface, AI crawler and advanced LLM/agent protections. API route documentation is not proof of any live project's route or PHP-FPM deployment.
+
 ## 4.4.0 — 2026-12-22
 
 - Extended Universal Template to 3.6.0 with separate AI crawler, autonomous-agent and training-crawler controls; model-training crawlers are denied unless explicitly owner-approved, while search/fetch/agent permissions remain separate.

@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.10.0  
+**Version:** 5.11.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -53,6 +53,20 @@ For every surface, record its stable ID, public/authenticated/privileged/machine
 ### 1.5 Website release gate — route coverage
 
 Confirm that every inventory row maps to a real route/entry point and a test/evidence reference; test direct access, alternate methods, hidden/legacy endpoints, AJAX/API, file URLs, public/private cache separation and denial paths. Do not claim complete security from a homepage scan or Admin-panel audit.
+
+### 1.6 API routing and connector contracts
+
+Applies whenever a browser, app or external consumer calls an API-backed web application.
+
+- Maintain an explicit route map from each caller and method/path to the public URL, host routing/proxy rule, optional thin connector, private handler and owning service. A successful page load does not prove an API route is connected.
+- Prefer provider-supported internal routing to a private backend outside the actual DocumentRoot. When a public connector is required, keep one narrow transport-only entry point and retain a single canonical private dispatcher; do not duplicate controllers or business logic.
+- Resolve private handler paths from fixed trusted configuration and verify canonical containment outside DocumentRoot. Never derive include paths from request parameters or allow untrusted route segments to select PHP files.
+- Preserve supported HTTP method, query, body, content type, headers, cookies, CSRF and multipart upload data. Preserve response status, schema, content type, binary streams and download headers.
+- Keep authentication, authorization, CSRF, tenant/object ownership and rate limits enforced by the application handler. A route adapter, rewrite, CORS rule or hidden frontend control is not authorization.
+- Deny unintended direct access to connector source, private handler scripts, configuration, logs, backups and uploads. Do not weaken default-deny PHP rules or expose a private handler URL to work around routing.
+- Prefer same-origin APIs. Where cross-origin access is necessary, use an exact origin/credentials allowlist and verify preflight behavior.
+- Test the mapping in staging through the target Web-SAPI: GET/HEAD, mutations, JSON/form bodies, headers/cookies, CSRF success/failure, multipart uploads, downloads/streams, unsupported methods, malformed routes, direct-entry denial and old-consumer regressions.
+- Record source revision, actual DocumentRoot, PHP handler/SAPI, host route configuration and test evidence. A CLI check or local different handler is not a production route test; missing mapping or dropped request/response data blocks release.
 
 ## 2. Frontend, UI/UX, and accessibility
 
