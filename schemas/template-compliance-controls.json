@@ -1,6 +1,6 @@
 {
   "registry_version": "1.2.0",
-  "template_version": "3.3.0",
+  "template_version": "3.4.0",
   "controls": [
     {
       "id": "ARCH-BASELINE",
