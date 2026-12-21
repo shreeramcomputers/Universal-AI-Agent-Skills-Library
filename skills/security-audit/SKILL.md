@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.8.0"
+  version: "3.9.0"
 ---
 ## Mandatory interaction contract
 
@@ -44,6 +44,38 @@ For application-builder or hosted workspace audits, use the shared [Application 
 8. For PHP, inspect sessions, CSRF, password hashing, SQL construction, file/cURL operations, serialization, headers, error handling, authorization, transactions, and concurrency.
 9. For Android/mobile, inspect manifests, permissions, exported components, intents, WebView, providers, services, storage, local databases, secrets, TLS, IPC, reflection, dynamic loading, lifecycle, and threading.
 10. Use static analysis, dependency checks, configuration review, and active tests only when authorized and technically appropriate.
+
+## Complete surface coverage matrix
+
+## AI crawler, agent and automated-traffic defense
+
+For websites, APIs, apps, browser-use products and public content, classify AI/bot traffic by purpose instead of treating every bot as equivalent.
+
+- Inventory conventional search, AI search/index, user-triggered page fetch, autonomous/browser-use agents, model-training/fine-tuning crawlers, known machine clients, generic scrapers and unknown automation.
+- Verify claimed crawler identity using current official provider IP/DNS or supported identity mechanisms. User-Agent-only matching is spoofable and cannot justify trusted access.
+- Inspect robots.txt/meta directives as crawl preferences only; test server-side access controls, direct-origin bypass, WAF/CDN policy and private-route denial independently.
+- Verify owner decisions by provider/purpose (ALLOW/LIMIT/BLOCK), public route scope, training permissions, agent permissions, crawl budget, rate/concurrency, cache and data-retention implications. Model training is denied by default unless an owner explicitly opts in; search discovery must remain a separate decision.
+- Test anonymous and authenticated routes for scraping, bulk extraction, enumeration, bandwidth/resource exhaustion, credential stuffing, OTP floods and AI endpoint abuse. Confirm server-side per-account/session/client/route limits remain active after a successful challenge.
+- For authenticated agents, verify a distinct delegated identity, short-lived task/audience/tenant/action-scoped credentials, per-action authorization, audit trail and revocation. Reject ambient admin tokens, broad user cookies, self-asserted user identity and wildcard scopes.
+- Keep browser CAPTCHA off machine APIs and signed webhooks. Test adaptive challenges only on suspicious human-facing flows with server-side token verification, accessibility and provider-outage behavior.
+- Report plan/provider feature availability as UNVERIFIED until current official documentation and the exact connected account/domain settings are checked.
+
+## Advanced LLM and agent security assessment
+
+For any AI, LLM, RAG, OCR, vector, MCP, tool-using or autonomous-agent capability, assess current OWASP LLM and Agentic risk categories. Do not claim an AI system is immune to prompt injection; test how the application contains impact if a model is manipulated.
+
+- **Prompt/goal hijack:** direct and indirect instructions in user prompts, webpages, HTML, PDF, office files, image OCR, email, search, memory, tool results and cross-agent messages; hidden, encoded, multilingual and split-context payloads.
+- **Sensitive information disclosure:** test secret/customer/tenant data leakage through context construction, retrieval, completion, citations, traces, browser outputs, caches and analytics.
+- **Excessive agency/tool misuse:** inspect allowlists, least-privilege tool scopes, schema validation, per-action server-side authorization, object/tenant ownership, arbitrary URLs/paths, file access, command execution, SSRF and network egress.
+- **Identity and privilege abuse:** test forged user/agent claims, ambient session/cookie/key reuse, long-lived credentials, cross-tenant delegation, token audience/subject mismatch, stale/replayed proof, privilege escalation and revocation.
+- **Memory/context and vector weaknesses:** test poisoned records/chunks, provenance loss, ACL/filter bypass, cache contamination, cross-user retrieval, stale embedding references, unreviewed writes and deletion/retention mismatch.
+- **Supply chain and inter-agent trust:** inspect model/provider, SDK, weights, tools/plugins, MCP servers, Skills, datasets and connector versions/provenance; verify signatures/hashes where supported and authenticate/sign inter-agent requests.
+- **Unexpected code execution and output handling:** test unsafe use of model output in HTML, SQL, shell, JavaScript, path, URL, templates and executable files; require deterministic parsing, escaping and a sandbox for any approved execution.
+- **Human approval and goal drift:** verify action-bound human approvals for payment/refund, deletion, export, permission, deployment, publication and external messaging; approval must bind to exact parameters and resist replay.
+- **Unbounded consumption/cascades:** cap token/context/file size, tool calls, recursive depth, retries, concurrent agents, wall time, egress and per-tenant cost; test circuit breakers, idempotency and kill switch.
+- **Safe observability:** log decision and action metadata without storing raw prompts, secrets or unnecessary personal content; verify alerts, revoke/pause, incident triage and recovery.
+
+Use synthetic accounts/data and isolated staging. Record each case as PASS/FAIL/NOT TESTED/BLOCKED/UNVERIFIED with source revision, model/tool/provider version and evidence. Repeat relevant tests when prompts, models, tools, connectors, indexes, embeddings, datasets or policy change. Prompt filtering is defense-in-depth, never the primary authorization boundary.
 
 ## Complete surface coverage matrix
 
