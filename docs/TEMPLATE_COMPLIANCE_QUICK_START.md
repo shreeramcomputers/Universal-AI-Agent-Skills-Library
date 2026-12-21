@@ -64,7 +64,7 @@ A structurally valid manifest can still be incomplete. Only strict mode checks w
 python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.5.yml
 ~~~
 
-The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls, the 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control and the 3.6.0 `PAGE-SURFACE-SECURITY-COVERAGE` and `BOT-AUTOMATION-DEFENSE` controls as UNVERIFIED until assessed. AI/agent control `API-AI-SECURITY` is conditional critical and must be assessed whenever AI/agent features exist. It accepts schema 1.0.0, 1.1.0 and 1.2.0 source manifests. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
+The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls, the 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control and the 3.5.0 `PAGE-SURFACE-SECURITY-COVERAGE` and 3.6.0 `BOT-AUTOMATION-DEFENSE` controls as UNVERIFIED until assessed. AI/agent control `API-AI-SECURITY` is conditional critical and must be assessed whenever AI/agent features exist. It accepts schema 1.0.0, 1.1.0 and 1.2.0 source manifests. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
 
 Inspect the generated file, update actual evidence and dates, then validate it. Do not delete the original until the owner has reviewed and accepted the migrated manifest.
 
