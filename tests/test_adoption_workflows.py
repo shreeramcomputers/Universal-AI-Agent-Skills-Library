@@ -138,8 +138,8 @@ class AdoptionWorkflowTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, php)
         self.assertIn("### 1.6 API routing and connector contracts", rules)
-        self.assertIn("host route/connector", index)
-        self.assertIn("target Web-SAPI in staging", index)
+        self.assertIn("host route/proxy", index)
+        self.assertIn("target Web-SAPI/PHP-FPM in staging", index)
 
     def test_central_identity_skill_and_architecture_guide_exist(self):
         skill = ROOT / "skills/central-identity-and-access-management/SKILL.md"
