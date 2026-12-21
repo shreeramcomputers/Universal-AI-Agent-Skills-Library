@@ -75,7 +75,7 @@ def migrate_manifest(old: dict) -> dict:
                 "id": control_id,
                 "status": "UNVERIFIED",
                 "owner": "unassigned",
-                "reason": "Control absent from the source manifest; assess the actual project under template 3.6.0 before assigning a result.",
+                "reason": "Control absent from the source manifest; assess the actual project under template 3.7.0 before assigning a result.",
                 "evidence": [],
             })
     return result
