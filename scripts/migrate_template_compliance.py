@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely migrate schema 1.0.0, 1.1.0 or 1.2.0 manifests to template 3.4.0."""
+"""Safely migrate schema 1.0.0, 1.1.0 or 1.2.0 manifests to template 3.5.0."""
 from __future__ import annotations
 
 import argparse
@@ -13,8 +13,8 @@ from yaml.tokens import AliasToken, AnchorToken, TagToken
 from validate_template_compliance import UniqueKeyLoader
 
 SCHEMA_VERSION = "1.2.0"
-TEMPLATE_VERSION = "3.4.0"
-REGISTRY_VERSION = "1.3.0"
+TEMPLATE_VERSION = "3.5.0"
+REGISTRY_VERSION = "1.4.0"
 SOURCE_SCHEMA_VERSIONS = {"1.0.0", "1.1.0", "1.2.0"}
 NEW_CONTROLS = [
     "DEPENDENCY-FIRST-DISCOVERY",
@@ -24,12 +24,13 @@ NEW_CONTROLS = [
     "INCREMENTAL-REVALIDATION",
     "AI-MEMORY-PRIVACY",
     "AUTH-ASSURANCE-BOT-DEFENSE",
+    "PAGE-SURFACE-SECURITY-COVERAGE",
 ]
 
 
 def migrate_manifest(old: dict) -> dict:
     if not isinstance(old, dict) or old.get("schema_version") not in SOURCE_SCHEMA_VERSIONS:
-        raise ValueError("only schema_version 1.0.0 or 1.1.0 manifests are supported")
+        raise ValueError("only schema_version 1.0.0, 1.1.0 or 1.2.0 manifests are supported")
     result = copy.deepcopy(old)
     result["schema_version"] = SCHEMA_VERSION
     result["template_version"] = TEMPLATE_VERSION
@@ -73,7 +74,7 @@ def migrate_manifest(old: dict) -> dict:
                 "id": control_id,
                 "status": "UNVERIFIED",
                 "owner": "unassigned",
-                "reason": "Control absent from the source manifest; assess the actual project under template 3.4.0 before assigning a result.",
+                "reason": "Control absent from the source manifest; assess the actual project under template 3.5.0 before assigning a result.",
                 "evidence": [],
             })
     return result
