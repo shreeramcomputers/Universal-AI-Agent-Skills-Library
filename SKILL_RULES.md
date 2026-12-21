@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.9.0  
+**Version:** 5.10.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -173,6 +173,18 @@ Confirm that every inventory row maps to a real route/entry point and a test/evi
 - Persist exact revision, relevant fingerprints, dependency scope, environment/toolchain, check outcome, checked/revalidation times, evidence references, actor and limitations. Reuse prior evidence only while all applicable fingerprints match and the evidence is fresh; invalidate only affected dependency closures and rerun the smallest sufficient test set.
 - Keep ledger history append-only and project/tenant isolated. Treat retrieved content and model output as untrusted; require authorization, schema validation and privacy filtering for every memory write. Never persist secrets, raw customer data or private production rows.
 - Log operational metadata safely without storing prompts, secrets, or personal data unnecessarily.
+
+- Classify AI crawlers, user-triggered fetch agents, autonomous agents and training/fine-tuning crawlers as separate traffic purposes. Training is denied unless the owner explicitly opts in; search indexing, fetch and agent permissions are independent decisions.
+- Do not trust a User-Agent, prompt, agent self-description, bot score or robots.txt directive as identity, authorization or access control. Verify provider identity and enforce origin/application permissions.
+- Give agents separate, short-lived, audience/tenant/task/action-scoped identities. Never pass ambient administrator tokens, broad user cookies or long-lived secrets into prompts or tool contexts.
+- Enforce allowlisted tool operations, strict argument schemas, object/tenant ownership, current user authorization and rate/budget limits in deterministic code before every call. Deny arbitrary shell/code execution, wildcard scopes and unapproved network egress.
+- Require action-bound human approval for sensitive or irreversible operations; bind approval to exact parameters and prevent replay. AI-generated plans or consent statements are not authorization.
+- Preserve provenance and access labels for memories, retrieved chunks, tool results and inter-agent messages. Isolate tenants/users at ingestion, index, retrieval, cache and write boundaries; verify signed/authenticated inter-agent messages.
+- Review and pin model, SDK, plugin, connector, MCP server, Skill, dataset and vector-store dependencies where supported. Reassess on provider/model/tool/data updates.
+- Bound token/context, file pages, tool calls, recursion, retries, wall time, concurrency, network egress and per-user/tenant cost; define a circuit breaker and operator stop/revoke path.
+- Treat model output as untrusted at every sink: validate schema/business rules and encode it for context; never execute or interpolate it directly as SQL, shell, source code, HTML, URL or filesystem path.
+- Use privacy-safe action-level logs and alerts without retaining raw prompts, secrets or unnecessary personal data. Test prompt/goal injection, tool misuse, memory poisoning, data leakage, privilege abuse and unbounded consumption in isolated synthetic environments.
+- Prompt filters, classifier checks and system prompts are defense-in-depth only; they do not replace server-side authorization, scoped capabilities, isolation or human approval.
 
 ## 12. GitHub, CI/CD, and release engineering
 
