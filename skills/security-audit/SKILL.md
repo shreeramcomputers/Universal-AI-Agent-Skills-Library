@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.7.0"
+  version: "3.8.0"
 ---
 ## Mandatory interaction contract
 
@@ -44,6 +44,18 @@ For application-builder or hosted workspace audits, use the shared [Application 
 8. For PHP, inspect sessions, CSRF, password hashing, SQL construction, file/cURL operations, serialization, headers, error handling, authorization, transactions, and concurrency.
 9. For Android/mobile, inspect manifests, permissions, exported components, intents, WebView, providers, services, storage, local databases, secrets, TLS, IPC, reflection, dynamic loading, lifecycle, and threading.
 10. Use static analysis, dependency checks, configuration review, and active tests only when authorized and technically appropriate.
+
+## Complete surface coverage matrix
+
+Before rating a system, build a route/entry-point inventory and reconcile it against source routing, rewrite rules, framework routers, direct scripts, API documentation, mobile/deep links, file handlers, webhooks, callbacks, message queues, workers, cron/scheduled tasks and service-to-service entry points.
+
+For each surface record:
+- Stable ID, route/pattern or entry point, supported methods/protocol, system type and exposure class (public, authenticated, privileged, machine-to-machine or internal job).
+- Data classification, allowed actors/actions, authentication requirement, server-side authorization, object/tenant scope and owner.
+- Validation/size/time limits, output encoding/content type, CSRF or request signature, TLS/security headers, CORS/cache behavior, file access controls and rate/quota/abuse rules.
+- Positive and negative tests, direct-request/bypass checks, evidence revision and uncovered limitations.
+
+Do not assume a page is safe because it is absent from navigation or a service is safe because it has no visible UI. Public content must remain public when intended but must not disclose private data or secrets. 2FA/CAPTCHA are risk- and identity-dependent controls, not blanket substitutes for this per-surface baseline.
 
 ## Findings and remediation
 11. Each finding must include evidence, affected component/version, preconditions, impact, severity rationale, safe reproduction steps, remediation, regression test, and confidence.
