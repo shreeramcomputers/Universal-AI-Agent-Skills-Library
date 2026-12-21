@@ -3,7 +3,7 @@ name: php-shared-hosting-engineering
 description: Build, audit, secure, and optimize PHP on restricted hosting, including safe shared-code extraction, modular workflow boundaries, and runtime-aware deployment.
 license: CC-BY-4.0
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 ## Mandatory interaction contract
 
@@ -80,6 +80,35 @@ For restricted hosting, do not assume root access, Redis, Docker, daemons, shell
 - Record any hosting limitation that prevents the intended private/public separation.
 
 Do not claim private-file protection without direct-access tests.
+
+## API front controllers, connectors and route integrity
+
+Use this workflow whenever a browser/API URL must reach PHP code, especially when the actual handler is intentionally outside the document root.
+
+- Map each frontend/API caller to the exact public path, supported methods, query/body/content type, headers/cookies/CSRF, request-size limits and response contract. Trace the host rewrite/proxy/internal route and identify the actual PHP-FPM script/controller reached.
+- Prefer a hosting-supported internal route to a private handler. If the host requires a public PHP entry point, use one thin, route-specific connector/front controller that forwards transport to the existing private dispatcher. Do not duplicate module dispatch, business rules, validation, file processing or storage logic in the connector.
+- Resolve the private target through a fixed trusted configuration value or canonical path computed from a verified base. Never concatenate request input into a filesystem path, include/require target or handler name. Verify realpath containment, reject unexpected symlinks, and confirm the private target remains outside the actual DocumentRoot.
+- Allowlist exact routes, methods and actions. Preserve the application's existing authentication, authorization, session, CSRF, ownership, rate-limit and tenant boundaries. The connector itself is not authorization.
+- Preserve the complete request contract: HTTP method, query string, raw body, content type, relevant end-to-end headers, cookies and multipart uploaded-file data. Do not turn POST into GET, drop upload streams, parse-and-rebuild binary bodies unnecessarily, or trust client-supplied routing headers.
+- Preserve response status, content type, safe headers, JSON schema, binary bytes, stream behavior and download disposition. Do not leak internal paths, PHP warnings, stack traces or credentials. Do not redirect browsers to private filesystem or internal handler URLs.
+- Keep direct requests to private PHP handlers and connector implementation filenames denied unless they are the explicitly intended public route. Retain default-deny protection for other public PHP files. A rewrite, .htaccess, hidden filename or one 404 response is not a complete security boundary.
+- Prefer same-origin requests. If CORS is required, verify exact origins, credentials, cookies, preflight and exposed headers; never use wildcard origins with credentials.
+- Preserve old API routes only after mapping actual consumers. Use a narrow compatibility adapter when required, keep its status/response contract, and document a deprecation/removal window. Never break legacy callers silently.
+
+### Connector and API staging verification
+
+Run these checks through the actual target Web-SAPI/PHP-FPM handler, not only CLI or a different local PHP handler:
+
+1. Health/capabilities and each supported method reach the intended private handler.
+2. Query parameters, JSON/form bodies, headers, session cookies and valid/invalid CSRF behavior are preserved and enforced.
+3. Multipart upload reaches the handler with expected metadata and bytes; size/type rejection is correct.
+4. JSON errors preserve status/content type/schema; file and binary downloads preserve bytes, headers and disposition.
+5. Unsupported methods, unknown actions, malformed/encoded paths, oversized bodies, missing sessions, unauthorized objects and backend failures fail safely.
+6. Direct requests to connector implementation filenames, private handler URLs, configuration, logs, backups and uploads are denied.
+7. All mapped legacy consumers and other modules sharing the dispatcher pass regression tests.
+8. Record exact DocumentRoot, PHP handler/SAPI, runtime, source revision and staging evidence. Missing route mapping or a failed request/response contract blocks release.
+
+If the provider does not support the required internal route and no approved, safely constrained public connector is possible, mark the requirement BLOCKED and document the provider limitation and residual risk. Do not weaken the public/private boundary merely to make a 404 disappear.
 
 ## Single-renderer and modular backend migrations
 
