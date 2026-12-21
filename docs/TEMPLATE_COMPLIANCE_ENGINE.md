@@ -22,7 +22,7 @@
 
 ## 2. Manifest contract
 
-Template 3.3.0 added six controls for dependency-first discovery, backend separation, server-managed runtime discovery, project-memory continuity and related controls. Template 3.4.0 added conditional critical `AUTH-ASSURANCE-BOT-DEFENSE` for privileged MFA assurance, step-up/recovery and adaptive CAPTCHA. Template 3.5.0 adds always-applicable critical `PAGE-SURFACE-SECURITY-COVERAGE`: every page, route, API, form, file operation, webhook, callback and background entry point must have an explicit security profile, owner and test evidence. The registry now contains 33 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
+Template 3.3.0 added six controls for dependency-first discovery, backend separation, server-managed runtime discovery, project-memory continuity, incremental evidence reuse and related controls. Template 3.4.0 added conditional critical `AUTH-ASSURANCE-BOT-DEFENSE` for privileged MFA assurance, step-up/recovery and adaptive CAPTCHA. Template 3.5.0 adds always-applicable critical `PAGE-SURFACE-SECURITY-COVERAGE`: every page, route, API, form, file operation, webhook, callback and background entry point must have an explicit security profile, owner and test evidence. The registry now contains 33 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
 
 Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). The manifest must use the exact schema, template and registry versions shipped together.
 
