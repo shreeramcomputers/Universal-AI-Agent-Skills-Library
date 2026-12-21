@@ -1,8 +1,8 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.4.0  
-**Prepared:** 20 December 2026  
+**Version:** 3.5.0  
+**Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
 **Status:** Architecture template — not a deployed implementation, security certification, or production-ready code package
@@ -119,7 +119,7 @@ Use this minimum assessment worksheet and add rows for every project-specific ro
 | Architecture | Frontend/backend boundary, entry points, common components | `[STATUS]` | `[EVIDENCE]` |
 | Public/private files | Real document root, secrets, backend, logs, backups, uploads | `[STATUS]` | `[EVIDENCE]` |
 | Design system | Tokens, shared header/footer/navigation, reusable components | `[STATUS]` | `[EVIDENCE]` |
-| Pages/routes | Core system pages and conditional policy pages | `[STATUS]` | `[EVIDENCE]` |
+| Pages/routes and system surfaces | Every page, route, API, alternate entry point, form, upload/download, webhook, callback and scheduled/background job | `[STATUS]` | `[EVIDENCE]` |
 | Frontend | HTML semantics, CSS organization, JS safety, responsive UX | `[STATUS]` | `[EVIDENCE]` |
 | Accessibility | Keyboard, focus, labels, contrast, zoom, screen readers | `[STATUS]` | `[EVIDENCE]` |
 | Backend/data | Validation, transactions, database permissions, integrity | `[STATUS]` | `[EVIDENCE]` |
@@ -825,6 +825,28 @@ A reusable helper may implement token validation mechanics, but it must not sile
 
 This section is a defensive control inventory. Apply controls that fit the actual attack surface; mark `NOT APPLICABLE` with a reason. A checklist by itself does not prove a system secure.
 
+### 12.0 Every-system, every-page and every-entry-point security contract
+
+This control applies to the whole product, not only Admin/login. It covers public pages, authenticated customer pages, staff screens, static documents, mobile app screens, desktop/browser interfaces, API/AJAX routes, file operations, webhooks, callbacks, message handlers, scheduled jobs, command/worker entry points and internal service-to-service operations. Use the platform-appropriate equivalent where a system has no browser page.
+
+- Before feature work or an audit, inventory every reachable page/screen, route, HTTP method, alternate/direct entry point, API endpoint, form action, upload/download handler, webhook/callback, queue consumer, cron/scheduled job and privileged operation. Include rewrite aliases, legacy scripts, hidden endpoints and background entry points.
+- Assign each surface a stable ID and an explicit security profile: public/read-only, authenticated user, privileged, machine-to-machine, or internal job. Record data sensitivity, allowed actors/actions, HTTP methods, owner, dependencies and evidence. A surface may not be omitted because it has no visible navigation link.
+- Maintain a page/route security matrix. For each surface, record authentication requirement, server-side authorization/object/tenant scope, input schema and size limits, output encoding/content type, CSRF or webhook-signature rule, security headers/TLS, CORS/cache policy, file ownership rules, rate/quota/abuse policy, safe error/log behavior and positive/negative regression tests.
+- Apply the security baseline at a trusted shared boundary and verify it for every surface. Direct requests, alternate methods, AJAX/API calls, file URLs, legacy scripts and background execution must not bypass the same policy. UI hiding, a disabled button or a navigation menu is never an access-control boundary.
+- Public does not mean unprotected: public/read-only surfaces still need safe output encoding, content-type and security-header policy, no secret/private-data leakage, bounded input/requests, safe external links, cache/CORS rules and abuse protection appropriate to their cost and risk. Do not force login or CAPTCHA onto genuinely public content solely to satisfy a checklist.
+- Protected does not mean Admin-only: enforce identity and permissions on every private route, object, record, file and mutation. Apply least privilege, default-deny for unapproved protected actions and tenant/owner isolation on every direct request.
+- Apply validation, prepared queries/safe APIs, contextual output encoding, secure file handling, CSRF for cookie-authenticated state changes, request integrity for webhooks, timeout/size/concurrency limits, privacy-safe monitoring and safe error handling wherever the corresponding surface exists.
+- Require MFA/step-up according to account/action assurance and require CAPTCHA only on risk-triggered human-facing abuse paths as defined in 11.4.1 and 12.8.1. These factors are not a substitute for the baseline security controls on every surface.
+- Mark an absent surface/feature NOT APPLICABLE only with a specific reason. Missing inventory, missing route policy or missing test evidence is UNVERIFIED/BLOCKED, never PASS.
+
+Minimum page/route inventory columns:
+
+| Surface ID / exact route | Type + methods | Exposure + data class | Actor / auth / permission | Validation + output | CSRF / signature | Headers / CORS / cache | Rate / abuse | Owner + tests + evidence |
+|---|---|---|---|---|---|---|---|---|
+| [ROUTE-ID] | [PAGE/API/JOB/FILE/HOOK] | [PUBLIC/PRIVATE + CLASS] | [ACTOR + POLICY] | [SCHEMA + ENCODING] | [RULE / N.A. REASON] | [POLICY] | [LIMIT] | [OWNER / TEST / EVIDENCE] |
+
+A complete inventory is a release gate. Re-run the coverage check whenever routes, methods, integrations, data classes or system entry points change.
+
 ### 12.1 Threat modelling and trust boundaries
 
 - Inventory assets, actors, trust zones, entry points, data flows, external providers, admin functions and critical business actions.
@@ -1132,6 +1154,7 @@ All relevant tests must be recorded against the exact source commit and environm
 
 | Test category | Minimum coverage |
 |---|---|
+| Every-page / system-surface coverage | Inventory-to-route reconciliation; every page/screen, method, API, file handler, webhook, callback and job has a policy owner, security profile and evidence |
 | Unit | Validators, domain rules, formatting, permission policy helpers |
 | Integration | DB queries, transactions, file storage, email/SMS/API adapters |
 | Authentication | Login, logout, expiry, recovery, MFA/OTP, session rotation |
@@ -1152,6 +1175,8 @@ All relevant tests must be recorded against the exact source commit and environm
 ### 16.1 Required negative tests
 
 - Unauthenticated request to protected page/API.
+- An unregistered/direct/legacy route, alternate HTTP method, AJAX endpoint, file URL, webhook or background entry point bypasses the declared surface policy.
+- Public/static page leaks private data or secrets, serves unsafe content types/cache headers, or lacks its applicable response security policy.
 - Authenticated user without grant; expired/revoked account or session.
 - User A reads/updates/downloads User B's object.
 - Tenant A accesses Tenant B's records via ID, filter, pagination, export or cache.
@@ -1433,6 +1458,15 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 - [ ] Browser/device compatibility matrix and exact tested versions recorded.
 - [ ] Localization, timezone, currency, date/number formats, Unicode and RTL behavior tested where applicable.
 - [ ] Loading, empty, success, validation, error and permission states implemented.
+
+### Every-page and system-surface coverage
+
+- [ ] A complete inventory reconciles every page/screen, route, API, method, AJAX/fetch endpoint, form action, upload/download handler, static/private file, webhook/callback, queue consumer, scheduled job and internal entry point.
+- [ ] Every surface has a stable ID, exposure/data classification, owner, actor/authentication requirement, server-side permission/object/tenant policy, applicable controls and current test evidence.
+- [ ] Public/read-only pages have safe output/content types, response headers, cache/CORS policy, bounded requests and no private-data/secret exposure; they are not forced through unnecessary login/CAPTCHA.
+- [ ] Protected routes and actions deny direct unauthorised requests regardless of navigation/UI state; alternate methods and legacy entry points cannot bypass middleware.
+- [ ] Every applicable surface enforces input/schema/size limits, contextual output encoding, safe query/API use, CSRF or provider-signature verification, file ownership, rate/quota limits, safe errors and privacy-safe logs.
+- [ ] Route coverage and regression evidence are rerun for every route/method/integration change; missing coverage is not PASS.
 
 ### Backend and security
 
