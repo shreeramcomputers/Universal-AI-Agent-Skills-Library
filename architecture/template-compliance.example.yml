@@ -1,6 +1,6 @@
 schema_version: "1.2.0"
-template_version: "3.4.0"
-registry_version: "1.3.0"
+template_version: "3.5.0"
+registry_version: "1.4.0"
 project:
   id: "example-project"
   source_revision: "REPLACE_WITH_EXACT_COMMIT"
@@ -31,6 +31,11 @@ controls:
     status: "NOT_RUN"
     owner: "unassigned"
     reason: "Assess whether human accounts, privileged routes or sensitive actions exist; verify MFA assurance, factor recovery, step-up and adaptive anti-automation controls."
+    evidence: []
+  - id: "PAGE-SURFACE-SECURITY-COVERAGE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Inventory and verify every page, screen, route, method, API, form, file operation, webhook, callback and background entry point with an explicit security profile, owner and test evidence."
     evidence: []
   - id: "APP-SECURITY-BASELINE"
     status: "NOT_RUN"
