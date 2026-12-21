@@ -109,12 +109,13 @@ class AdoptionWorkflowTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
 
+    def test_central_identity_skill_and_architecture_guide_exist(self):
     def test_api_route_connector_contract_is_mandatory(self):
         template = (ROOT / "docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md").read_text(encoding="utf-8")
         php = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
         rules = (ROOT / "SKILL_RULES.md").read_text(encoding="utf-8")
         index = (ROOT / "INDEX.md").read_text(encoding="utf-8")
-        self.assertIn("**Version:** 3.4.0", template)
+        self.assertIn("**Version:** 3.7.0", template)
         for phrase in (
             "### 33.1 API route and connector contract",
             "### 33.2 API connector acceptance and compatibility tests",
@@ -137,7 +138,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, php)
-        self.assertIn("### 1.4 API routing and connector contracts", rules)
+        self.assertIn("### 1.6 API routing and connector contracts", rules)
         self.assertIn("host route/connector", index)
         self.assertIn("target Web-SAPI in staging", index)
 
@@ -155,7 +156,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
     def test_privileged_relying_party_factor_is_distinct_from_central_mfa(self):
         auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
         guide = (ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.8.0"', auth)
+        self.assertIn('version: "3.9.0"', auth)
         for phrase in (
             "## Privileged relying-party factor requirements",
             "Only after that gate succeeds",
@@ -209,7 +210,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         php = (ROOT / "skills/php-shared-hosting-engineering/SKILL.md").read_text(encoding="utf-8")
         review = (ROOT / "skills/code-review-and-quality/SKILL.md").read_text(encoding="utf-8")
         tdd = (ROOT / "skills/test-driven-development/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('version: "1.1.0"', ciam)
+        self.assertIn('version: "1.2.0"', ciam)
         self.assertIn("## Uniform application permission profile option", ciam)
         self.assertIn("## Custom one-time handoff fallback", ciam)
         self.assertIn("at most one successful consumption", ciam)

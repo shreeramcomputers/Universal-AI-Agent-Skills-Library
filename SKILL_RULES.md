@@ -1,6 +1,6 @@
 # Shared Domain Rules
 
-**Version:** 5.8.0  
+**Version:** 5.11.0  
 **Scope:** Domain-specific requirements for all Skills in this library. Every Skill must also follow `GLOBAL_RULES.md`.  
 **Precedence:** These rules supplement Global Rules and never override higher-priority system, platform, legal, safety, or explicit user requirements.
 
@@ -38,7 +38,23 @@ Applies to websites, web apps, admin panels, customer portals, browser tools, an
 ### 1.3 Website release gate
 Verify product-wide UI consistency, responsive behavior, accessibility basics, server-side authorization, frontend/backend separation, absence of secrets in public assets, private-file location, direct URL denial, safe headers/cookies/CSRF, validation, error/empty states, performance, browser console/network errors, backup/recovery, and owner approval.
 
-### 1.4 API routing and connector contracts
+### 1.4 Every-page and every-entry-point security
+
+Security applies to the whole website/product, not just Admin, login or visible navigation. Inventory and assign a security profile to every public/private page, screen, route, method, API/AJAX call, form action, upload/download, static/private file, webhook/callback, queue consumer, scheduled job and internal service entry point.
+
+For every surface, record its stable ID, public/authenticated/privileged/machine/internal exposure, data classification, allowed actors/actions, authentication requirement, server-side authorization and object/tenant scope, validation/size limits, output encoding/content type, CSRF or request-signature rule, TLS/security headers, CORS/cache policy, file ownership, abuse/rate/quota policy, safe error/log behavior, owner and regression evidence.
+
+- Use a trusted shared bootstrap/middleware where the stack supports it, but verify each direct/legacy/alternate route and method so no endpoint bypasses the policy.
+- Public/read-only pages still need safe output, content types, headers, cache rules, bounded requests and no private-data/secret leakage; do not add login/CAPTCHA where public access is intended.
+- Protected data and mutations require server-side identity, authorization, ownership and tenant checks on every direct request. UI visibility is not enforcement.
+- Apply MFA/step-up to privileged or high-impact identities/actions and adaptive CAPTCHA to suspicious human-facing abuse paths; do not impose either indiscriminately on every request or machine API.
+- Missing inventory, missing policy or missing test evidence is UNVERIFIED/BLOCKED, never PASS. Reconcile the inventory against actual routes and external entry points on every route/schema/integration change.
+
+### 1.5 Website release gate — route coverage
+
+Confirm that every inventory row maps to a real route/entry point and a test/evidence reference; test direct access, alternate methods, hidden/legacy endpoints, AJAX/API, file URLs, public/private cache separation and denial paths. Do not claim complete security from a homepage scan or Admin-panel audit.
+
+### 1.6 API routing and connector contracts
 
 Applies whenever a browser, app or external consumer calls an API-backed web application.
 
@@ -109,7 +125,11 @@ Applies whenever a browser, app or external consumer calls an API-backed web app
 - Protect passwords, OTPs, recovery secrets, API tokens, signing keys, and session identifiers; never log or expose them.
 - Use secure password hashing, session rotation, expiry, revocation, CSRF defenses, secure cookie attributes, rate limiting and refresh-token rotation or sender-constraining as appropriate.
 - Avoid account enumeration and unsafe recovery flows. Apply risk-based, phishing-resistant step-up authentication to high-impact actions where supported.
-- Test privilege escalation, IDOR/object-level access, session fixation, replay, brute force, wrong audience/scope, stale grants, revocation, account disablement and cross-application access.
+- Require MFA at every sign-in for privileged/admin, production/security/identity administration, financial approval and sensitive-data administration roles. Prefer WebAuthn/FIDO2 passkeys or security keys; use TOTP as a fallback. Email/SMS OTP alone is not high-assurance MFA for privileged access.
+- Define fresh, action-bound step-up authentication for factor/recovery changes, role/grant changes, secret/API credential management, sensitive exports/deletion, impersonation and material financial approvals. A central SSO success or generic MFA flag must not bypass a relying application's stronger policy.
+- Protect factor enrollment/replacement/recovery with recent strong authentication, one-time recovery verifiers, notifications, throttling and session/device revocation. Recovery must not be weaker than sign-in.
+- Keep CAPTCHA adaptive and limited to suspicious human-facing login, registration, recovery, OTP or abused public/expensive flows. Always retain server-side rate limits and monitoring; verify challenge tokens server-side with action/host/expiry/replay checks and accessible fallback. Never impose CAPTCHA on every request or on machine APIs/webhooks; protect those with scoped credentials, signatures, replay checks and quotas.
+- Test privilege escalation, IDOR/object-level access, session fixation, replay, brute force, wrong audience/scope, stale grants, revocation, account disablement and cross-application access; also test MFA downgrade/SSO bypass, factor recovery, CAPTCHA server-verification and machine/API separation.
 
 ## 7. Payments, UPI, and financial ledgers
 
@@ -143,8 +163,10 @@ Applies whenever a browser, app or external consumer calls an API-backed web app
 ## 10. Security audit and vulnerability testing
 
 - Establish scope, authorization, assets, environment, test windows, exclusions, and permitted techniques before testing.
+- Reconcile a complete page/surface inventory against live source and direct-entry behavior. Include public pages, authenticated screens, admin routes, APIs/AJAX, forms, uploads/downloads, webhooks/callbacks, scheduled jobs and internal service entry points; report every untested or missing route as a coverage gap.
 - Prefer non-destructive verification. Do not exploit, exfiltrate, persist, disrupt, or access third-party data without explicit authorization and a valid scope.
 - Validate findings with reproducible evidence and explain impact, preconditions, severity rationale, and remediation.
+- For authentication surfaces, explicitly assess privileged MFA coverage, step-up/recovery bypasses, adaptive CAPTCHA token verification, provider failure, accessibility and non-interactive API behavior.
 - Separate confirmed vulnerabilities from observations, hypotheses, scanner output, and false positives.
 - Do not expose secrets or personal data in reports; redact evidence while retaining enough detail to reproduce safely.
 - Malware handling: quarantine first; do not execute suspicious files; scanner errors, unavailable engines, outdated signatures, or incomplete scans cannot be reported as clean PASS. Review false positives before removal.
@@ -165,6 +187,18 @@ Applies whenever a browser, app or external consumer calls an API-backed web app
 - Persist exact revision, relevant fingerprints, dependency scope, environment/toolchain, check outcome, checked/revalidation times, evidence references, actor and limitations. Reuse prior evidence only while all applicable fingerprints match and the evidence is fresh; invalidate only affected dependency closures and rerun the smallest sufficient test set.
 - Keep ledger history append-only and project/tenant isolated. Treat retrieved content and model output as untrusted; require authorization, schema validation and privacy filtering for every memory write. Never persist secrets, raw customer data or private production rows.
 - Log operational metadata safely without storing prompts, secrets, or personal data unnecessarily.
+
+- Classify AI crawlers, user-triggered fetch agents, autonomous agents and training/fine-tuning crawlers as separate traffic purposes. Training is denied unless the owner explicitly opts in; search indexing, fetch and agent permissions are independent decisions.
+- Do not trust a User-Agent, prompt, agent self-description, bot score or robots.txt directive as identity, authorization or access control. Verify provider identity and enforce origin/application permissions.
+- Give agents separate, short-lived, audience/tenant/task/action-scoped identities. Never pass ambient administrator tokens, broad user cookies or long-lived secrets into prompts or tool contexts.
+- Enforce allowlisted tool operations, strict argument schemas, object/tenant ownership, current user authorization and rate/budget limits in deterministic code before every call. Deny arbitrary shell/code execution, wildcard scopes and unapproved network egress.
+- Require action-bound human approval for sensitive or irreversible operations; bind approval to exact parameters and prevent replay. AI-generated plans or consent statements are not authorization.
+- Preserve provenance and access labels for memories, retrieved chunks, tool results and inter-agent messages. Isolate tenants/users at ingestion, index, retrieval, cache and write boundaries; verify signed/authenticated inter-agent messages.
+- Review and pin model, SDK, plugin, connector, MCP server, Skill, dataset and vector-store dependencies where supported. Reassess on provider/model/tool/data updates.
+- Bound token/context, file pages, tool calls, recursion, retries, wall time, concurrency, network egress and per-user/tenant cost; define a circuit breaker and operator stop/revoke path.
+- Treat model output as untrusted at every sink: validate schema/business rules and encode it for context; never execute or interpolate it directly as SQL, shell, source code, HTML, URL or filesystem path.
+- Use privacy-safe action-level logs and alerts without retaining raw prompts, secrets or unnecessary personal data. Test prompt/goal injection, tool misuse, memory poisoning, data leakage, privilege abuse and unbounded consumption in isolated synthetic environments.
+- Prompt filters, classifier checks and system prompts are defense-in-depth only; they do not replace server-side authorization, scoped capabilities, isolation or human approval.
 
 ## 12. GitHub, CI/CD, and release engineering
 

@@ -1,6 +1,6 @@
 schema_version: "1.2.0"
-template_version: "3.4.0"
-registry_version: "1.2.0"
+template_version: "3.7.0"
+registry_version: "1.6.0"
 project:
   id: "example-project"
   source_revision: "REPLACE_WITH_EXACT_COMMIT"
@@ -26,6 +26,21 @@ controls:
     owner: "unassigned"
     checked_at: "2026-12-13T00:00:00Z"
     revalidate_by: "2026-12-13T00:00:00Z"
+    evidence: []
+  - id: "AUTH-ASSURANCE-BOT-DEFENSE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Assess whether human accounts, privileged routes or sensitive actions exist; verify MFA assurance, factor recovery, step-up and adaptive anti-automation controls."
+    evidence: []
+  - id: "PAGE-SURFACE-SECURITY-COVERAGE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Inventory and verify every page, screen, route, method, API, form, file operation, webhook, callback and background entry point with an explicit security profile, owner and test evidence."
+    evidence: []
+  - id: "BOT-AUTOMATION-DEFENSE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Classify search, AI search, user-triggered fetch, autonomous-agent, model-training and unknown automation; document owner decisions, verify identity, route scope, limits and origin/application enforcement."
     evidence: []
   - id: "APP-SECURITY-BASELINE"
     status: "NOT_RUN"

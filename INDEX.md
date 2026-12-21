@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.2.0 | **AI Repository Context Version:** 1.18.0 | **Context updated:** 2026-12-21  
+**Repository version:** 4.5.0 | **AI Repository Context Version:** 1.21.0 | **Context updated:** 2026-12-22  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.8.0
+**GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.11.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -16,10 +16,14 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 - **Existing system:** assess the actual project against the template first. If the baseline is non-compliant or only partially verified, baseline remediation/upgrade is the first engineering workstream. Do not start unrelated feature work until mandatory applicable controls are verified.
 - **New system:** adopt the template before implementation; build and verify the common foundation before product-specific features.
 - Record evidence and use the template's compliance states. Documentation presence alone is not proof of compliance.
-- Inspect existing public entry points and map dependencies before creating diagnostics; test existing frontend/backend routes first. For every API, map the frontend URL through the host route/connector to the private handler and preserve methods, query/body, headers, cookies, multipart files and response contracts. Verify the actual DocumentRoot and target Web-SAPI in staging; missing mappings block release. Apply the backend-boundary gate and record host restrictions as BLOCKED.
+- Inventory existing public entry points and map each frontend/API caller through the public URL and host route/proxy to the optional thin connector and private handler; test the complete route before creating diagnostics. Preserve method, query/body, headers/cookies, CSRF, multipart data and response contracts. Verify actual DocumentRoot and target Web-SAPI/PHP-FPM in staging; missing mapping or failed transport is BLOCKED. Apply the backend migration gate and record host restrictions as BLOCKED.
 - When an AI/project memory workflow is used, update the authorized project-scoped ledger after every material verified event. Confirm the write, preserve append-only history, reuse only fingerprint-matched fresh evidence, and rerun the affected dependency closure.
 - The template is vendor-neutral. Adapt implementation to the actual stack and preserve project-specific behavior, but do not weaken privacy, security, accessibility, data-integrity, or verification controls.
 - This is an engineering baseline, not a substitute for higher-priority system/platform/legal requirements or this repository's `GLOBAL_RULES.md`.
+
+## Mandatory authentication assurance and anti-automation gate
+
+For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.1.0 and SKILL_RULES 5.11.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.7.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Keep search, fetch-agent, autonomous-agent and training-crawler permissions separate; deny training crawlers unless explicitly owner-approved, and never trust User-Agent or robots.txt as authorization. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Apply advanced LLM/agent containment (scoped tools, independent authorization, RAG/memory isolation, human approval, bounded use and adversarial testing) where AI features exist. Read the full `security-audit` Skill for complete coverage.
 
 ## Mandatory Android extension engineering first-read gate
 
@@ -67,12 +71,12 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-Repository version: 4.2.0
-AI Repository Context Version: 1.18.0
+Repository version: 4.1.2
+AI Repository Context Version: 1.17.0
 Catalogue version: 4.5.3
 Skill count: 48
-GLOBAL_RULES version: 5.0.0
-SKILL_RULES version: 5.8.0
+GLOBAL_RULES version: 5.1.0
+SKILL_RULES version: 5.7.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
 
@@ -125,7 +129,7 @@ For a task using this repository:
 2. For any website/browser-based system task, immediately read the complete [Universal Secure Web System & Website Engineering Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md). Do this before application source, feature planning, code changes or database work.
 3. For Android extension work, read the complete [Universal Android Extension Engineering Template](docs/UNIVERSAL_ANDROID_EXTENSION_ENGINEERING_TEMPLATE.md) before extension source.
 4. Read `GLOBAL_RULES.md`; it remains higher priority than repository templates and Skills.
-5. Read relevant sections of `SKILL_RULES.md`, including the API routing/connector contract when APIs are in scope.
+5. Read relevant sections of `SKILL_RULES.md`.
 6. For public search/discoverability work, read [AI_SEARCH_OPTIMIZATION.md](docs/AI_SEARCH_OPTIMIZATION.md) and the existing website SEO Skill; do not create a duplicate SEO Skill.
 7. For a project compliance manifest, read [TEMPLATE_COMPLIANCE_ENGINE.md](docs/TEMPLATE_COMPLIANCE_ENGINE.md) and use the schema/control registry from the same template version.
 8. Select and read only the relevant `skills/<skill-name>/SKILL.md`.

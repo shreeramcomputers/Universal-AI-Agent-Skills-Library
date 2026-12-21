@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.2.0",
-  "template_version": "3.4.0",
+  "registry_version": "1.6.0",
+  "template_version": "3.7.0",
   "controls": [
     {
       "id": "ARCH-BASELINE",
@@ -21,10 +21,28 @@
       "severity": "critical"
     },
     {
+      "id": "AUTH-ASSURANCE-BOT-DEFENSE",
+      "title": "Authentication assurance, factor recovery and adaptive human bot defense",
+      "applicability": "conditional",
+      "severity": "critical"
+    },
+    {
       "id": "APP-SECURITY-BASELINE",
       "title": "Application security baseline",
       "applicability": "always",
       "severity": "critical"
+    },
+    {
+      "id": "PAGE-SURFACE-SECURITY-COVERAGE",
+      "title": "Every-page and every-system-surface security inventory, policy and test coverage",
+      "applicability": "always",
+      "severity": "critical"
+    },
+    {
+      "id": "BOT-AUTOMATION-DEFENSE",
+      "title": "AI crawler, autonomous agent and automated traffic policy and abuse protection",
+      "applicability": "always",
+      "severity": "high"
     },
     {
       "id": "SECRETS-KEYS",
@@ -82,7 +100,7 @@
     },
     {
       "id": "API-LIFECYCLE",
-      "title": "API lifecycle and compatibility",
+      "title": "API route mapping, connector boundaries, lifecycle and consumer compatibility",
       "applicability": "conditional",
       "severity": "high"
     },
@@ -124,9 +142,9 @@
     },
     {
       "id": "API-AI-SECURITY",
-      "title": "AI, agent and third-party integration safeguards",
+      "title": "AI/LLM/agent threat containment and adversarial security verification",
       "applicability": "conditional",
-      "severity": "high"
+      "severity": "critical"
     },
     {
       "id": "SEO-INDEXABILITY",

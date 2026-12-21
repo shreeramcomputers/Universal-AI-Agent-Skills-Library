@@ -81,6 +81,7 @@ For restricted hosting, do not assume root access, Redis, Docker, daemons, shell
 
 Do not claim private-file protection without direct-access tests.
 
+## Single-renderer and modular backend migrations
 ## API front controllers, connectors and route integrity
 
 Use this workflow whenever a browser/API URL must reach PHP code, especially when the actual handler is intentionally outside the document root.

@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "3.8.0"
+  version: "3.9.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -70,6 +70,22 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 - Show the secret only during the controlled enrollment window. Do not expose it again in routine account views or logs.
 - Do not replace or invalidate an existing MFA factor until the new factor has been successfully verified, unless the approved recovery procedure explicitly requires otherwise.
 - Test enrollment, confirmation, cancellation, expiry, replay, session loss, and recovery. Inspect browser history, network requests, referrer behavior, proxy/application logs, and analytics payloads for secret leakage.
+
+## Risk-tiered MFA and adaptive human bot challenges
+
+Apply a route/action assurance matrix, not a single global checkbox:
+
+- Require MFA for every sign-in to privileged, platform-admin, production, security, identity/permission, financial approval and sensitive-data administration roles.
+- Prefer WebAuthn/FIDO2 passkeys or hardware security keys for privileged/high-impact work. TOTP is a fallback where phishing-resistant authentication is unavailable. Email/SMS OTP alone is not high-assurance MFA for privileged access.
+- Require fresh step-up authentication for recovery/factor changes, role/grant changes, API-secret management, sensitive exports/deletion, impersonation and material financial approvals. Bind proof to subject, relying party, audience, factor, purpose/action, session generation and transaction context.
+- Keep partial sessions restricted until all required factors pass. Rotate session identifiers after authentication/step-up; re-query account, role and grant state before issuing privileged sessions or accepting sensitive actions.
+- Protect enrollment and recovery: recent re-authentication, verified new factor before removing the old factor, one-time recovery codes stored as verifiers, owner notifications, attempt throttles and session/device revocation. Recovery must not downgrade the account.
+- Preserve approved relying-party step-up factors separately from central MFA. Never let a generic `mfa_complete` flag substitute for the correct factor, purpose, audience or freshness.
+- Use CAPTCHA only as adaptive friction for suspicious human login, registration, recovery, OTP and abused public/expensive flows. Keep server-side rate limits and anomaly detection active at all times.
+- Verify provider challenge responses server-side, including expected action/hostname, expiry, one-time/replay status and score where supported. Keep secrets server-side and tokens out of logs/analytics. Provide accessible alternatives and a documented provider-outage path.
+- Do not apply browser CAPTCHA to machine APIs, signed webhooks or service clients. Use scoped credentials, request signatures/mTLS where supported, replay controls and per-client quotas instead.
+
+Test positive and negative paths for missing/wrong/stale/replayed factors, SSO bypasses, partial sessions, factor replacement/recovery, wrong CAPTCHA action/host, expired/replayed tokens, provider outage, accessibility and API clients that must not receive browser challenges.
 
 ## Output
 

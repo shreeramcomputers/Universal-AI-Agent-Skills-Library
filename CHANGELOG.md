@@ -2,13 +2,32 @@
 
 ## Unreleased
 
-## 4.2.0 — 2026-12-21
+## 4.5.0 — 2026-12-22
 
-- Upgraded the Universal Secure Web System & Website Engineering Template to 3.4.0 with explicit API route/connector contracts, frontend-to-private-handler mapping, request/response preservation, target-Web-SAPI staging verification, private-handler denial and compatibility gates. The existing API-LIFECYCLE control is strengthened; no control IDs or compliance schema/registry versions changed.
-- Upgraded the existing php-shared-hosting-engineering Skill to 3.5.0 with thin connector/front-controller boundaries, fixed private-handler resolution, HTTP and multipart preservation, direct-entry denial and PHP-FPM staging tests. No new Skill was added.
-- Updated shared SKILL_RULES.md to 5.8.0 and AI Repository Context to 1.18.0. Catalogue remains 4.5.3 with 48 Skills; Global Rules remains 5.0.0.
-- Added regression coverage for API route contracts and aligned the compliance example, validator, migration helper and quick-start documentation to Template 3.4.0. Compliance schema/registry remain 1.2.0 with 31 stable control IDs.
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.7.0 with explicit API caller → public route/proxy → optional thin connector → private handler contracts, request/response preservation, direct-entry denial, compatibility testing and target-Web-SAPI staging gates.
+- Extended the existing conditional-high `API-LIFECYCLE` control without adding control IDs; Compliance Registry 1.6.0 remains at 34 controls and schema 1.2.0. Updated example, validator, migration and regression tests.
+- Upgraded `php-shared-hosting-engineering` to 3.5.0 and shared SKILL_RULES to 5.11.0. Repository version 4.5.0; AI Repository Context 1.21.0; Catalogue remains 4.5.3 (48 Skills); GLOBAL_RULES remains 5.1.0.
+- Preserved the merged Template 3.6.0 every-surface, AI crawler and advanced LLM/agent protections. API route documentation is not proof of any live project's route or PHP-FPM deployment.
 
+## 4.4.0 — 2026-12-22
+
+- Extended Universal Template to 3.6.0 with separate AI crawler, autonomous-agent and training-crawler controls; model-training crawlers are denied unless explicitly owner-approved, while search/fetch/agent permissions remain separate.
+- Added advanced LLM/agent threat containment for prompt and goal hijack, sensitive-data disclosure, excessive agency/tool misuse, identity/privilege abuse, memory/RAG poisoning, supply-chain risks, unsafe output handling, bounded consumption and cascading failures.
+- Added always-applicable `BOT-AUTOMATION-DEFENSE` and raised conditional `API-AI-SECURITY` to critical; compliance registry 1.5.0 now has 34 controls. Schema stays 1.2.0; migration, validator, examples and regression tests updated.
+- Updated Security Audit Skill to 3.9.0 and SKILL_RULES to 5.10.0. These are policy/template changes only; no live WAF, domain or production application was configured or deployed.
+
+## 4.3.0 — 2026-12-22
+
+- Extended Universal Template to 3.5.0: system-wide and every-page/route/entry-point security is mandatory across public and private pages, mobile/desktop surfaces, APIs, forms, files, webhooks, callbacks, workers and scheduled jobs.
+- Added a per-surface security inventory/matrix and release gate. Public content remains public when intended but must still have safe rendering, data boundaries, headers/cache/CORS policy and abuse controls; MFA/CAPTCHA stay risk-appropriate rather than blanket challenges.
+- Added the always-applicable critical `PAGE-SURFACE-SECURITY-COVERAGE` control. Compliance Registry is 1.4.0 with 33 controls; schema remains 1.2.0. Updated validator, migration and regression tests.
+- Upgraded GLOBAL_RULES to 5.1.0, SKILL_RULES to 5.9.0 and Security Audit Skill to 3.8.0. Repository version 4.3.0; AI Repository Context 1.19.0.
+
+## 4.2.0 — 2026-12-20
+
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.4.0 with mandatory risk-tiered MFA assurance for privileged/high-impact access, action-bound step-up, safer factor recovery and adaptive CAPTCHA/bot defence for suspicious human-facing flows.
+- Added the critical conditional `AUTH-ASSURANCE-BOT-DEFENSE` compliance control; upgraded registry to 1.3.0 and retained schema 1.2.0. Extended migration, version-alignment validation and tests so existing schema 1.2.0 manifests can be upgraded without overwriting source files.
+- Updated authentication, security-audit and central-identity Skills plus shared authentication rules. CAPTCHA remains adaptive, accessible and server-verified; machine APIs/webhooks use client credentials/signatures and quotas, not browser CAPTCHA.
 
 ## 4.1.2 — 2026-12-17
 

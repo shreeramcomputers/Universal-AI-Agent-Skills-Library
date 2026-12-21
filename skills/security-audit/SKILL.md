@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.6.0"
+  version: "3.9.0"
 ---
 ## Mandatory interaction contract
 
@@ -45,6 +45,49 @@ For application-builder or hosted workspace audits, use the shared [Application 
 9. For Android/mobile, inspect manifests, permissions, exported components, intents, WebView, providers, services, storage, local databases, secrets, TLS, IPC, reflection, dynamic loading, lifecycle, and threading.
 10. Use static analysis, dependency checks, configuration review, and active tests only when authorized and technically appropriate.
 
+## AI crawler, agent and automated-traffic defense
+
+For websites, APIs, apps, browser-use products and public content, classify AI/bot traffic by purpose instead of treating every bot as equivalent.
+
+- Inventory conventional search, AI search/index, user-triggered page fetch, autonomous/browser-use agents, model-training/fine-tuning crawlers, known machine clients, generic scrapers and unknown automation.
+- Verify claimed crawler identity using current official provider IP/DNS or supported identity mechanisms. User-Agent-only matching is spoofable and cannot justify trusted access.
+- Inspect robots.txt/meta directives as crawl preferences only; test server-side access controls, direct-origin bypass, WAF/CDN policy and private-route denial independently.
+- Verify owner decisions by provider/purpose (ALLOW/LIMIT/BLOCK), public route scope, training permissions, agent permissions, crawl budget, rate/concurrency, cache and data-retention implications. Model training is denied by default unless an owner explicitly opts in; search discovery must remain a separate decision.
+- Test anonymous and authenticated routes for scraping, bulk extraction, enumeration, bandwidth/resource exhaustion, credential stuffing, OTP floods and AI endpoint abuse. Confirm server-side per-account/session/client/route limits remain active after a successful challenge.
+- For authenticated agents, verify a distinct delegated identity, short-lived task/audience/tenant/action-scoped credentials, per-action authorization, audit trail and revocation. Reject ambient admin tokens, broad user cookies, self-asserted user identity and wildcard scopes.
+- Keep browser CAPTCHA off machine APIs and signed webhooks. Test adaptive challenges only on suspicious human-facing flows with server-side token verification, accessibility and provider-outage behavior.
+- Report plan/provider feature availability as UNVERIFIED until current official documentation and the exact connected account/domain settings are checked.
+
+## Advanced LLM and agent security assessment
+
+For any AI, LLM, RAG, OCR, vector, MCP, tool-using or autonomous-agent capability, assess current OWASP LLM and Agentic risk categories. Do not claim an AI system is immune to prompt injection; test how the application contains impact if a model is manipulated.
+
+- **Prompt/goal hijack:** direct and indirect instructions in user prompts, webpages, HTML, PDF, office files, image OCR, email, search, memory, tool results and cross-agent messages; hidden, encoded, multilingual and split-context payloads.
+- **Sensitive information disclosure:** test secret/customer/tenant data leakage through context construction, retrieval, completion, citations, traces, browser outputs, caches and analytics.
+- **Excessive agency/tool misuse:** inspect allowlists, least-privilege tool scopes, schema validation, per-action server-side authorization, object/tenant ownership, arbitrary URLs/paths, file access, command execution, SSRF and network egress.
+- **Identity and privilege abuse:** test forged user/agent claims, ambient session/cookie/key reuse, long-lived credentials, cross-tenant delegation, token audience/subject mismatch, stale/replayed proof, privilege escalation and revocation.
+- **Memory/context and vector weaknesses:** test poisoned records/chunks, provenance loss, ACL/filter bypass, cache contamination, cross-user retrieval, stale embedding references, unreviewed writes and deletion/retention mismatch.
+- **Supply chain and inter-agent trust:** inspect model/provider, SDK, weights, tools/plugins, MCP servers, Skills, datasets and connector versions/provenance; verify signatures/hashes where supported and authenticate/sign inter-agent requests.
+- **Unexpected code execution and output handling:** test unsafe use of model output in HTML, SQL, shell, JavaScript, path, URL, templates and executable files; require deterministic parsing, escaping and a sandbox for any approved execution.
+- **Human approval and goal drift:** verify action-bound human approvals for payment/refund, deletion, export, permission, deployment, publication and external messaging; approval must bind to exact parameters and resist replay.
+- **Unbounded consumption/cascades:** cap token/context/file size, tool calls, recursive depth, retries, concurrent agents, wall time, egress and per-tenant cost; test circuit breakers, idempotency and kill switch.
+- **Safe observability:** log decision and action metadata without storing raw prompts, secrets or unnecessary personal content; verify alerts, revoke/pause, incident triage and recovery.
+
+Use synthetic accounts/data and isolated staging. Record each case as PASS/FAIL/NOT TESTED/BLOCKED/UNVERIFIED with source revision, model/tool/provider version and evidence. Repeat relevant tests when prompts, models, tools, connectors, indexes, embeddings, datasets or policy change. Prompt filtering is defense-in-depth, never the primary authorization boundary.
+
+## Complete surface coverage matrix
+
+
+Before rating a system, build a route/entry-point inventory and reconcile it against source routing, rewrite rules, framework routers, direct scripts, API documentation, mobile/deep links, file handlers, webhooks, callbacks, message queues, workers, cron/scheduled tasks and service-to-service entry points.
+
+For each surface record:
+- Stable ID, route/pattern or entry point, supported methods/protocol, system type and exposure class (public, authenticated, privileged, machine-to-machine or internal job).
+- Data classification, allowed actors/actions, authentication requirement, server-side authorization, object/tenant scope and owner.
+- Validation/size/time limits, output encoding/content type, CSRF or request signature, TLS/security headers, CORS/cache behavior, file access controls and rate/quota/abuse rules.
+- Positive and negative tests, direct-request/bypass checks, evidence revision and uncovered limitations.
+
+Do not assume a page is safe because it is absent from navigation or a service is safe because it has no visible UI. Public content must remain public when intended but must not disclose private data or secrets. 2FA/CAPTCHA are risk- and identity-dependent controls, not blanket substitutes for this per-surface baseline.
+
 ## Findings and remediation
 11. Each finding must include evidence, affected component/version, preconditions, impact, severity rationale, safe reproduction steps, remediation, regression test, and confidence.
 12. Distinguish confirmed findings from hypotheses. Use `NOT TESTED`, `BLOCKED`, or `UNVERIFIED` honestly.
@@ -56,6 +99,10 @@ For application-builder or hosted workspace audits, use the shared [Application 
 For CRM, billing, inventory, and other role-based business systems, include these checks when the features exist:
 
 - **Secret transport:** MFA/TOTP provisioning secrets must not appear in URL paths or query strings, browser history, referrers, analytics, proxy logs, or application logs. Verify the complete enrollment flow, not only QR rendering.
+- **Privileged MFA assurance:** verify mandatory MFA for privileged/admin, production, identity/permission, finance approval and sensitive-data administration roles; prefer phishing-resistant factors; test missing-factor, downgrade, stale/replayed proof, SSO/API/deep-link bypass and partial-session access.
+- **Factor lifecycle and recovery:** test enrollment, replacement, disablement, password reset, recovery codes, lost devices, owner notifications and session/device revocation. Recovery must not be weaker than normal authentication.
+- **Adaptive CAPTCHA integrity:** test missing, forged, expired, wrong-host, wrong-action, replayed and unverifiable challenges; verify only server-side provider responses are trusted and that rate limits remain active when CAPTCHA is absent or unavailable.
+- **Human/API separation:** verify CAPTCHA is only used on risk-triggered human-facing routes, accessible alternatives exist, and service APIs, signed webhooks and machine clients use scoped credentials/signatures/quotas rather than browser CAPTCHA.
 - **Public lookup tokens:** status, receipt, tracking, and share links must use cryptographically secure, sufficiently unpredictable tokens; apply expiry, revocation, rate limits, and minimal data disclosure appropriate to the use case.
 - **Server-side financial authority:** recalculate or verify product cost, sale price, discounts, tax, fees, balances, and payment state on the server. Treat browser-supplied totals as untrusted input.
 - **Record-level correction access:** test authorization for each target record and action. A role-level permission or hidden UI button is not proof that a user may correct that specific record.
