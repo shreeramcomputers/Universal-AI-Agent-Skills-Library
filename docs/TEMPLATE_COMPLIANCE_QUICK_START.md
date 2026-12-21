@@ -1,6 +1,6 @@
 # Universal Template Compliance — Quick Start
 
-Use this guide when adopting Universal Secure Web System Template 3.3.0.
+Use this guide when adopting Universal Secure Web System Template 3.4.0.
 
 ## 1. Copy the starter files
 
@@ -33,7 +33,7 @@ Replace:
 - assessment.assessed_at and assessment.assessor_role with actual values;
 - each control owner, checked_at, revalidate_by, status, reason and evidence with verified project information.
 
-Do not mark controls PASS merely because a document exists. Evidence must support the exact claim and scope. Include a relative evidence path, SHA-256, concise claim and evidence_type. Use live_external_fact plus an HTTPS source_url when the claim depends on changing external facts.
+Do not mark controls PASS merely because a document exists. Evidence must support the exact claim and scope. For API-enabled systems, assess API-LIFECYCLE against the 3.4.0 route/connector contract: map the frontend URL through host routing and any thin connector to the private handler, then verify request/response preservation and direct-entry denial through the target Web-SAPI in staging. Include a relative evidence path, SHA-256, concise claim and evidence_type. Use live_external_fact plus an HTTPS source_url when the claim depends on changing external facts.
 
 The example intentionally uses NOT_RUN and justified NOT_APPLICABLE states. It is a starter, not a compliant assessment.
 
@@ -60,7 +60,7 @@ A structurally valid manifest can still be incomplete. Only strict mode checks w
 python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.2.yml
 ~~~
 
-The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls as UNVERIFIED, and never invents fresh evidence or approvals. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
+The migration never overwrites the source or an existing output. It preserves FAIL and justified NOT_APPLICABLE, but converts historical PASS and EXCEPTION_APPROVED to UNVERIFIED, adds absent 3.3.0 controls as UNVERIFIED, targets Template 3.4.0, and never invents fresh evidence or approvals. Reassess API-LIFECYCLE against the new route/connector requirements; migration does not create route evidence. Historical evidence keeps its old checked_at as revalidate_by where available, so it must be refreshed.
 
 Inspect the generated file, update actual evidence and dates, then validate it. Do not delete the original until the owner has reviewed and accepted the migrated manifest.
 
