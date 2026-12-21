@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.4.0",
-  "template_version": "3.5.0",
+  "registry_version": "1.5.0",
+  "template_version": "3.6.0",
   "controls": [
     {
       "id": "ARCH-BASELINE",
@@ -37,6 +37,12 @@
       "title": "Every-page and every-system-surface security inventory, policy and test coverage",
       "applicability": "always",
       "severity": "critical"
+    },
+    {
+      "id": "BOT-AUTOMATION-DEFENSE",
+      "title": "AI crawler, autonomous agent and automated traffic policy and abuse protection",
+      "applicability": "always",
+      "severity": "high"
     },
     {
       "id": "SECRETS-KEYS",
@@ -136,9 +142,9 @@
     },
     {
       "id": "API-AI-SECURITY",
-      "title": "AI, agent and third-party integration safeguards",
+      "title": "AI/LLM/agent threat containment and adversarial security verification",
       "applicability": "conditional",
-      "severity": "high"
+      "severity": "critical"
     },
     {
       "id": "SEO-INDEXABILITY",
