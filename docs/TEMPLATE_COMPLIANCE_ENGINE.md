@@ -1,7 +1,7 @@
 # Universal Template Compliance Engine
 
 **Version:** 1.2.0  
-**Prepared:** 17 December 2026  
+**Prepared:** 21 December 2026  
 **Purpose:** Validate a project's template manifest, control coverage, evidence integrity, evidence freshness and review metadata.  
 **Status:** Reference validator; not a security certification or runtime audit.
 
@@ -22,13 +22,13 @@
 
 ## 2. Manifest contract
 
-Template 3.3.0 adds six controls for dependency-first discovery, backend separation, server-managed runtime discovery, authorized project-memory continuity, incremental revalidation and conditional AI-memory privacy. The registry contains 31 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
+Template 3.3.0 adds six controls for dependency-first discovery, backend separation, server-managed runtime discovery, authorized project-memory continuity, incremental revalidation and conditional AI-memory privacy. Template 3.4.0 strengthens the existing API-LIFECYCLE assessment with explicit frontend/public-route/connector/private-handler mapping and target-Web-SAPI staging tests; it adds no control IDs. The registry therefore remains at 31 stable controls, schema/registry version 1.2.0. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
 
 Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). The manifest must use the exact schema, template and registry versions shipped together.
 
 Required top-level fields:
 - schema_version: 1.2.0
-- template_version: 3.3.0
+- template_version: 3.4.0
 - registry_version: 1.2.0
 - project: project id and exact source revision
 - assessment: timezone-aware assessed_at and assessor_role
@@ -147,7 +147,7 @@ The migration:
 - preserves FAIL and justified NOT_APPLICABLE states;
 - changes historical PASS and EXCEPTION_APPROVED to UNVERIFIED because the old manifest does not establish the new freshness and independent-review requirements;
 - adds evidence_type=file to existing file evidence;
-- adds the six 3.3.0 controls as UNVERIFIED with explicit reasons when absent;
+- adds the six 3.3.0 controls as UNVERIFIED with explicit reasons when absent;\n- sets the new manifest target to Template 3.4.0; adopting systems must reassess API-LIFECYCLE against the 3.4.0 route/connector contract, because migration does not create route evidence or promote a historical API result;
 - sets revalidate_by to the historical checked_at, deliberately making prior evidence immediately due for revalidation rather than inventing a new validity period;
 - never creates human-review metadata or declares compliance.
 
