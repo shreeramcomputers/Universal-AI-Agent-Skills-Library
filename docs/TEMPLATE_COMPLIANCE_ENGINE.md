@@ -147,7 +147,8 @@ The migration:
 - preserves FAIL and justified NOT_APPLICABLE states;
 - changes historical PASS and EXCEPTION_APPROVED to UNVERIFIED because the old manifest does not establish the new freshness and independent-review requirements;
 - adds evidence_type=file to existing file evidence;
-- adds the six 3.3.0 controls as UNVERIFIED with explicit reasons when absent;\n- sets the new manifest target to Template 3.4.0; adopting systems must reassess API-LIFECYCLE against the 3.4.0 route/connector contract, because migration does not create route evidence or promote a historical API result;
+- adds the six 3.3.0 controls as UNVERIFIED with explicit reasons when absent;
+- sets the new manifest target to Template 3.4.0; adopting systems must reassess API-LIFECYCLE against the 3.4.0 route/connector contract, because migration does not create route evidence or promote a historical API result;
 - sets revalidate_by to the historical checked_at, deliberately making prior evidence immediately due for revalidation rather than inventing a new validity period;
 - never creates human-review metadata or declares compliance.
 
