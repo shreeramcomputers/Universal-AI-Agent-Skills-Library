@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.2.0 | **AI Repository Context Version:** 1.18.0 | **Context updated:** 2026-12-20  
+**Repository version:** 4.3.0 | **AI Repository Context Version:** 1.19.0 | **Context updated:** 2026-12-22  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.8.0
+**GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.9.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -23,7 +23,7 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 
 ## Mandatory authentication assurance and anti-automation gate
 
-For any web system with accounts, privileged routes, sensitive data or state-changing operations, apply Universal Template 3.4.0 Sections 11.4–11.5 and 12.8.1 before feature work. Privileged and high-impact access requires risk-appropriate MFA and fresh step-up; phishing-resistant factors are preferred. CAPTCHA is adaptive friction for suspicious human-facing flows only, not a universal gate and never a control for machine APIs/webhooks. Server-side rate limits, authentication, authorization, replay protection, recovery safeguards and audit evidence remain mandatory. Read the full `authentication-and-session-security` and `security-audit` Skills; add `central-identity-and-access-management` when multiple apps share identities.
+For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.1.0 and SKILL_RULES 5.9.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.5.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Read the full `security-audit` Skill for complete coverage.
 
 ## Mandatory Android extension engineering first-read gate
 
