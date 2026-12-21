@@ -25,7 +25,7 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [Application delivery lifecycle for apps, websites, APIs, and integrations](docs/APPLICATION_DELIVERY_LIFECYCLE.md)
 - [Central identity and access architecture](docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md)
 - [Universal AI Search & Answer Engine Optimization Standard](docs/AI_SEARCH_OPTIMIZATION.md)
-- [Universal Secure Web System Template 3.2.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
+- [Universal Secure Web System Template 3.4.0](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md)
 - [Universal Template Compliance Engine](docs/TEMPLATE_COMPLIANCE_ENGINE.md)
 - [Universal Template Compliance Quick Start](docs/TEMPLATE_COMPLIANCE_QUICK_START.md)
 - [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
@@ -95,7 +95,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 
 ## Universal web engineering and compliance
 
-The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for website/browser-system work. Version 3.2.0 adds machine-enforced evidence freshness, strict schema/template/registry version alignment, independent review metadata for high/critical PASS claims, and a safe migration path. Version 3.1.0 added risk-based live technology/API verification, project-specific server profiles, and a verification ledger. Version 3.0.0 added AI Search Optimization, disaster recovery, Secure SDLC, data governance, WCAG 2.2 AA, browser compatibility, localization, observability, release/rollback, API lifecycle, feature flags, cost governance, documentation, operations, user data rights and a reusable compliance evidence engine. The engine validates a project's manifest and evidence integrity; it does not certify runtime compliance.
+The [Universal Secure Web System Template](docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md) is the mandatory first-read engineering baseline for website/browser-system work. Version 3.4.0 adds explicit API route/connector contracts, frontend-to-private-handler mapping, request/response preservation, direct-entry denial and target-Web-SAPI staging gates. Version 3.3.0 added dependency-first discovery, backend separation, server-managed runtime discovery and project-memory/evidence continuity. Version 3.2.0 added strict evidence freshness, version alignment and independent review metadata. The compliance engine validates a project's manifest and evidence integrity; it does not certify runtime compliance.
 
 ## Skill catalogue
 
@@ -172,6 +172,7 @@ Every website, web app, admin panel, customer portal, browser-based tool, and we
 - Sensitive files and data—including environment files, credentials, private keys, logs, backups, private uploads, and customer data—outside the actual document root wherever the host permits.
 - Shared server-side code outside the public document root where possible.
 - Direct URL tests for sensitive paths before claiming that they are protected.
+- An explicit frontend → public API route/connector → private handler map, with request/response preservation and target-Web-SAPI staging tests.
 
 See [SKILL_RULES.md §1](SKILL_RULES.md) for the full standard.
 
@@ -216,4 +217,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CON
 
 ## Project status
 
-Verified main baseline after UACS/UASM merge: AI Repository Context **1.11.0**, Catalogue **4.4.0** (48 Skills), GLOBAL_RULES **5.0.0**, SKILL_RULES **5.5.0**. This feature proposes AI Repository Context **1.12.0** and Catalogue **4.5.1** (48 Skills), upgrading the two existing YouTube Skills and adding a strict no-API operating model plus manual Studio templates. The UACS/UASM standard is now merged into main; this branch preserves and integrates that standard. This project will not use YouTube APIs, API keys or OAuth integrations. A catalogue/context version change is not a release tag or GitHub Release. Live channel access, private Studio data and non-API client UI automation remain unverified.
+Verified main baseline at the start of this release branch: repository **4.1.2**, AI Repository Context **1.17.0**, Catalogue **4.5.3** (48 Skills), GLOBAL_RULES **5.0.0**, SKILL_RULES **5.7.0**. This draft proposes repository **4.2.0**, AI Repository Context **1.18.0**, and SKILL_RULES **5.8.0**; the existing PHP shared-hosting Skill becomes **3.5.0** and the Universal Secure Web System Template becomes **3.4.0**. No new Skill or catalogue entry is added. The draft adds vendor-neutral API route/connector contract requirements and regression tests; no live project is certified or deployed by this documentation release.
