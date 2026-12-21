@@ -1,6 +1,6 @@
-schema_version: "1.1.0"
-template_version: "3.2.0"
-registry_version: "1.1.0"
+schema_version: "1.2.0"
+template_version: "3.3.0"
+registry_version: "1.2.0"
 project:
   id: "example-project"
   source_revision: "REPLACE_WITH_EXACT_COMMIT"
@@ -167,4 +167,30 @@ controls:
     checked_at: "2026-12-13T00:00:00Z"
     revalidate_by: "2026-12-13T00:00:00Z"
     reason: "No local business or location entity is represented."
+    evidence: []
+
+  - id: "DEPENDENCY-FIRST-DISCOVERY"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    evidence: []
+  - id: "BACKEND-OUTSIDE-DOCUMENT-ROOT"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    evidence: []
+  - id: "SERVER-RUNTIME-CONFIG-DISCOVERY"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    evidence: []
+  - id: "PROJECT-MEMORY-CONTINUITY"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    evidence: []
+  - id: "INCREMENTAL-REVALIDATION"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    evidence: []
+  - id: "AI-MEMORY-PRIVACY"
+    status: "NOT_APPLICABLE"
+    owner: "unassigned"
+    reason: "This synthetic example has no AI/agent memory or multi-tenant retrieval workflow."
     evidence: []

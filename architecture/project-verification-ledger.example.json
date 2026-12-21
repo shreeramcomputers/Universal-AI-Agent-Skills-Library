@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "synthetic-example",
+    "source_revision": "NOT_ASSESSED",
+    "updated_at": "2026-12-17T00:00:00Z"
+  },
+  "storage": {
+    "kind": "private_project_repository",
+    "scope": "project",
+    "access_controlled": true,
+    "secrets_allowed": false,
+    "customer_data_allowed": false
+  },
+  "checks": [],
+  "events": []
+}

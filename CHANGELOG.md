@@ -8,6 +8,12 @@
 - Added security boundaries for fixed-repository access, allowlisted document IDs, bounded response sizes, short process-local caching, optional reviewed commit pinning, and no-silent-truncation context assembly.
 - Added setup, self-hosting, privacy, compatibility and verification documentation. No client-native installation/activation, private-memory access, GitHub write operations, background synchronization, or hosted public endpoint is claimed.
 - Updated AI Repository Context version to 1.17.0. Catalogue and Skill count remain unchanged.
+## 4.1.2 — 2026-12-17
+
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.3.0 with dependency-first discovery, existing-route connectivity verification, backend-outside-document-root migration gates, server-managed runtime discovery, project-scoped persistent memory, append-only evidence continuity, fingerprint-based reuse and selective revalidation.
+- Added six machine-enforced controls, compliance schema/registry 1.2.0, explicit STALE/INVALIDATED states, a project verification ledger schema and example, an append-only local update helper, validation tooling and regression tests.
+- Updated the existing `incremental-verification-and-evidence-ledger` Skill to 1.1.0; no new Skill was added. Catalogue remains 4.5.3 with 48 Skills. Shared SKILL_RULES is now 5.7.0 and AI Repository Context is 1.17.0.
+- Clarified that AI-native memory changes require a confirmed authorized write; otherwise an owner-approved private project store is used or the update is reported BLOCKED. No hidden platform-memory write or background sync is implied.
 
 ## 4.1.1 — 2026-12-14
 

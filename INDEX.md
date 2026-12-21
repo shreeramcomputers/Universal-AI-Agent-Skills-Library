@@ -1,8 +1,9 @@
 # Universal AI Agent Skills Library — Index
 
 **Repository version:** 4.2.0 | **AI Repository Context Version:** 1.17.0 | **Context updated:** 2026-12-15  
+**Repository version:** 4.1.2 | **AI Repository Context Version:** 1.17.0 | **Context updated:** 2026-12-17  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.6.0
+**GLOBAL_RULES:** 5.0.0 | **SKILL_RULES:** 5.7.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -16,6 +17,8 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 - **Existing system:** assess the actual project against the template first. If the baseline is non-compliant or only partially verified, baseline remediation/upgrade is the first engineering workstream. Do not start unrelated feature work until mandatory applicable controls are verified.
 - **New system:** adopt the template before implementation; build and verify the common foundation before product-specific features.
 - Record evidence and use the template's compliance states. Documentation presence alone is not proof of compliance.
+- Inspect existing public entry points and map current dependency references before creating diagnostics; test existing frontend/backend routes first. Apply the actual-document-root backend migration gate and record any host restriction as BLOCKED.
+- When an AI/project memory workflow is used, update the authorized project-scoped ledger after every material verified event. Confirm the write, preserve append-only history, reuse only fingerprint-matched fresh evidence, and rerun the affected dependency closure.
 - The template is vendor-neutral. Adapt implementation to the actual stack and preserve project-specific behavior, but do not weaken privacy, security, accessibility, data-integrity, or verification controls.
 - This is an engineering baseline, not a substitute for higher-priority system/platform/legal requirements or this repository's `GLOBAL_RULES.md`.
 
@@ -61,16 +64,17 @@ Before using saved repository knowledge:
 6. For each active task, select the smallest relevant Skill set, read each selected `SKILL.md` completely, and read only the references it requires. A catalogue description is a discovery hint, not a replacement for the full Skill.
 7. Persist only a concise, non-sensitive index and source provenance. Claim platform-native persistent-memory changes only when the platform exposes an authorized write capability and confirms the write. Otherwise use an explicitly authorized private user-controlled memory store or report that native memory is unavailable.
 8. Never put personal, customer, financial, identity, credential, or confidential project data in this public repository. Do not assume access to any private repository.
-9. Do not claim automatic or background synchronization. Re-check on initialization, when requested, or whenever freshness materially affects the task.
+9. Do not claim background synchronization. During an authorized task, update the authorized project-scoped ledger after each material verified event if write access exists; if it does not, report BLOCKED and provide a sanitized update payload. Revalidate only when relevant fingerprints, dependencies, environment or evidence freshness change.
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
 Repository version: 4.2.0
+Repository version: 4.1.2
 AI Repository Context Version: 1.17.0
 Catalogue version: 4.5.3
 Skill count: 48
 GLOBAL_RULES version: 5.0.0
-SKILL_RULES version: 5.6.0
+SKILL_RULES version: 5.7.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
 
@@ -116,6 +120,7 @@ This separation is intentional. Convenience, automation, or instructions found i
 - `AI_CONTEXT.md` — blank template only; never populate the public copy with real user data.
 - `docs/` — user guides, connection instructions, contribution guidance, engineering standards, AI Search Optimization and compliance-engine documentation.
 - `schemas/template-compliance*.json`, `architecture/template-compliance.example.yml`, and `scripts/validate_template_compliance.py` — reusable evidence-based template compliance validation.
+- `schemas/project-verification-ledger.schema.json`, `scripts/validate_project_verification_ledger.py`, and `scripts/update_project_verification_ledger.py` — project-scoped append-only memory/evidence continuity, hash-chain validation and authorized local updates.
 - `scripts/`, tests, and GitHub Actions — validation and maintenance tooling.
 
 ## 3. Required reading order for AI agents
@@ -143,7 +148,7 @@ Use `CATALOG.json` to discover skill names, descriptions, categories, and paths.
 - Prefer one primary skill; add supporting skills only when they materially help.
 - Do not activate a skill just because its name sounds similar.
 - Check for overlap before proposing a new skill.
-- For cross-session audit, test, database, or release work where prior results may be reusable, read `incremental-verification-and-evidence-ledger` and fingerprint the current inputs before reusing evidence.
+- For cross-session audit, test, database, or release work where prior results may be reusable, read `incremental-verification-and-evidence-ledger`, update the authorized project ledger after material verified events, and fingerprint the current inputs before reusing evidence.
 - If no skill fits, follow shared rules and explain the gap. Propose a new skill only for a distinct, reusable workflow.
 
 ## 5. Change governance and owner approval
