@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 4.5.0 — 2026-12-26
+
+- Added the read-only MCP server integration for the public Skills Library. It provides bounded repository status, catalogue search, exact Skill/document reads, and commit-pinned task-context assembly over local stdio or optional self-hosted Streamable HTTP.
+- Added fixed-repository and allowlisted-document boundaries, bounded request/response handling, short-lived process-local caching, request coalescing, safe optional HTTP handling, and no-silent-truncation behavior. No private-memory access, GitHub write tools, arbitrary path/URL access, hosted endpoint, or background synchronization is included.
+- Added MCP library unit tests, protocol smoke coverage, setup and security documentation, and a dedicated CI workflow. Direct dependencies are pinned in package.json; a reviewed lockfile and live client/deployment compatibility checks remain follow-up work.
+- Repository version 4.5.0; AI Repository Context 1.20.0; Catalogue 4.5.3 (48 Skills); GLOBAL_RULES 5.1.0; SKILL_RULES 5.10.0. No existing Skill or catalogue entry is added or removed.
+
 ## 4.4.0 — 2026-12-22
 
 - Extended Universal Template to 3.6.0 with separate AI crawler, autonomous-agent and training-crawler controls; model-training crawlers are denied unless explicitly owner-approved, while search/fetch/agent permissions remain separate.
