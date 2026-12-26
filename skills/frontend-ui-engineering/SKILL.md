@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Design and implement coherent, production-ready web interfaces and design systems. Use for pages, dashboards, forms, navigation, responsive layouts, and UI refactoring.
 license: CC-BY-4.0
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 ## Mandatory interaction contract
 
@@ -65,6 +65,18 @@ For substantial web products, follow the shared [Application Delivery Lifecycle]
 - Confirm the preview corresponds to the exact tested source revision.
 
 A static screenshot is not proof of responsive or interactive correctness.
+
+## Schema-driven adaptive intake and prompt workflows
+
+For tools that need structured user context before generating a prompt or starting an AI task:
+
+- Define a separate, versioned schema for each tool. Use stable field IDs, field types, labels, helper text, option values, required state and validation constraints; do not build one generic questionnaire that asks irrelevant questions for every tool.
+- Use conditional fields for follow-up questions. An `Other` option reveals a bounded custom input. Provide an optional additional-context field for information that cannot be represented by the fixed choices.
+- Recalculate visible fields when answers change and clear hidden or inapplicable values. Never include stale answers from an earlier branch in the final prompt.
+- Add attachments only to tools that need them. Display filename and status, enforce client-side UX limits and server-side limits where uploads are processed, and allow removal before execution. Treat OCR and extracted content as untrusted input.
+- Assemble the prompt deterministically from the schema and validated answers. Do not call an AI API just to combine fields or render a prompt. Keep prompt preview, editing, copy and return-to-form separate from a distinct user-confirmed execute action.
+- Prevent accidental duplicate provider requests and show an in-flight state. A preview/copy action must never execute the workflow.
+- Test conditional paths, required and invalid values, Other/custom values, stale-answer clearing, attachment removal, keyboard access, focus management and small-screen layouts.
 
 ## Output
 Provide component map, design tokens, responsive behavior, accessibility notes, changed files, and browser/test evidence.
