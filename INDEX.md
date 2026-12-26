@@ -1,6 +1,6 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.5.0 | **AI Repository Context Version:** 1.21.0 | **Context updated:** 2026-12-25  
+**Repository version:** 4.6.0 | **AI Repository Context Version:** 1.21.0 | **Context updated:** 2026-12-26  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
 **GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.10.0
 
