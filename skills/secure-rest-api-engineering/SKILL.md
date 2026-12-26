@@ -3,7 +3,7 @@ name: secure-rest-api-engineering
 description: Design, implement, test, and review secure REST/JSON APIs with clear contracts, authentication, authorization, abuse controls, and reliable error handling.
 license: CC-BY-4.0
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 ## Mandatory interaction contract
 
@@ -88,6 +88,21 @@ Treat tenant isolation as a layered invariant, not a single middleware check:
 - For user-controlled outbound URLs, defend against SSRF, private/link-local/loopback addresses, unsafe schemes, redirects, DNS rebinding, and IPv4/IPv6 bypasses.
 - For webhooks, verify signatures and timestamps, enforce replay windows, and process event IDs idempotently.
 - Test missing, expired, revoked, and wrong-scope credentials; cross-tenant IDs; privilege escalation; malformed/oversized requests; replay; duplicate/concurrent writes; rate-limit behavior; and degraded dependencies.
+
+## Temporary files and job-ownership lifecycle
+
+Use this section for uploads and short-lived file-processing jobs that create, transform, join, archive, preview or download temporary artifacts.
+
+- Define the job lifecycle and allowed operations explicitly: create/upload, validate, process, status/read, join/zip/export, discard and download. Apply one consistent owner/authentication contract to every route and HTTP method in that lifecycle.
+- Choose and document one ownership model for each workflow. Do not issue a session-bound token during upload and then expect a bearer token alone on a later route, or remove session checks from only some endpoints.
+- **Session-bound anonymous ownership:** where the product explicitly permits anonymous processing, a minimal anonymous session may bind a CSRF token and ephemeral job ownership only. It is not a login, account, verified identity or persistent customer profile. Use secure, HttpOnly, SameSite cookies; rotate the session identifier where appropriate; enforce idle and absolute expiry; release PHP/session locks before long-running work; and re-check the current session's ownership for every protected job operation.
+- **Bearer-capability ownership:** alternatively, use a cryptographically random, high-entropy, short-lived capability with one job/resource scope and only the required operations. Bind it to an audience/purpose, support revocation and expiry, store only a verifier/hash where persistence is unavoidable, and disclose the minimum response data. Do not put capability secrets in query strings, referrers, browser history or access logs; prefer protected headers or narrowly scoped POST bodies.
+- Do not mix models accidentally. A capability may supplement a session only when the contract clearly defines which check is authoritative and tests prove that all routes enforce it.
+- Keep temporary files outside the public document root. Use unpredictable server-generated paths, safe exclusive creation, symlink/path containment checks, MIME/signature and size/pixel limits, quotas, bounded concurrency and atomic output. Never trust a client-supplied filesystem path.
+- Set a short documented TTL and cleanup policy. Enforce expiry at request time; scheduled cleanup is housekeeping, not the access-control boundary. Handle abandoned uploads, partial writes, failed processing, failed downloads and cleanup errors without exposing private files.
+- Return opaque job references and only the minimum status fields. Never expose local paths, raw capability tokens, stack traces or customer data in job status responses.
+
+Required tests include direct API calls that bypass the UI; cross-session/cross-owner upload, process, status, join, archive, discard and download; wrong or missing CSRF; expired/revoked session or capability; replay and duplicate requests; altered job IDs; wrong HTTP methods; concurrent access; path traversal/symlink attempts; quota and size limits; interrupted writes; cleanup after success/failure/expiry; and session-lock behavior during long processing. Verify that every operation is denied when the declared owner proof is absent or invalid.
 
 ## Existing-client compatibility audit
 

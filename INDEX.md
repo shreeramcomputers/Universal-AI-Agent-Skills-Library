@@ -1,6 +1,6 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.5.0 | **AI Repository Context Version:** 1.20.0 | **Context updated:** 2026-12-26  
+**Repository version:** 4.6.0 | **AI Repository Context Version:** 1.21.0 | **Context updated:** 2026-12-26  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
 **GLOBAL_RULES:** 5.1.0 | **SKILL_RULES:** 5.10.0
 
@@ -23,7 +23,7 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 
 ## Mandatory authentication assurance and anti-automation gate
 
-For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.1.0 and SKILL_RULES 5.10.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.6.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Keep search, fetch-agent, autonomous-agent and training-crawler permissions separate; deny training crawlers unless explicitly owner-approved, and never trust User-Agent or robots.txt as authorization. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Apply advanced LLM/agent containment (scoped tools, independent authorization, RAG/memory isolation, human approval, bounded use and adversarial testing) where AI features exist. Read the full `security-audit` Skill for complete coverage.
+For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.1.0 and SKILL_RULES 5.10.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.7.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Keep search, fetch-agent, autonomous-agent and training-crawler permissions separate; deny training crawlers unless explicitly owner-approved, and never trust User-Agent or robots.txt as authorization. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Apply advanced LLM/agent containment (scoped tools, independent authorization, RAG/memory isolation, human approval, bounded use and adversarial testing) where AI features exist. Read the full `security-audit` Skill for complete coverage.
 
 ## Mandatory Android extension engineering first-read gate
 
@@ -71,7 +71,6 @@ Before using saved repository knowledge:
 
 ```text
 Memory source: https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library
-Repository version: 4.2.0
 Repository version: 4.1.2
 AI Repository Context Version: 1.17.0
 Catalogue version: 4.5.3
@@ -80,10 +79,6 @@ GLOBAL_RULES version: 5.1.0
 SKILL_RULES version: 5.7.0
 Latest commit: resolve the live `main` HEAD and record the exact SHA actually inspected; never reuse a stale example SHA.
 ```
-
-## Public MCP integration
-
-A read-only MCP server is available at [`integrations/universal-skills-mcp/`](integrations/universal-skills-mcp/), with setup and security documentation in [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md). It exposes public catalogue discovery, complete Skill/document reads, and commit-pinned task-context assembly. It does not provide private-memory access, GitHub writes, native Skill activation, background synchronization, or a hosted endpoint. Verify each MCP client separately.
 
 ## AI initialization guide
 
