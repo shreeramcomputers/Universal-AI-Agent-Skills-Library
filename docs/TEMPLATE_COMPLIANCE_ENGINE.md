@@ -15,21 +15,21 @@
 - scripts/validate_project_verification_ledger.py — ledger schema, evidence freshness/hash and event-chain validator.
 - scripts/update_project_verification_ledger.py — owner-authorized append-only local ledger writer.
 - scripts/validate_template_compliance.py — YAML/schema/control/evidence/version/freshness validator.
-- scripts/migrate_template_compliance.py — non-destructive schema 1.0.0/1.1.0/1.2.0 manifest migration to Template 3.6.0 and registry 1.5.0.
+- scripts/migrate_template_compliance.py — non-destructive schema 1.0.0/1.1.0/1.2.0 manifest migration to Template 3.7.0 and registry 1.5.0.
 - tests/test_project_verification_ledger.py — evidence hash, event-chain and append-only writer tests.
 - tests/test_template_compliance.py — synthetic positive and negative tests.
 - docs/TEMPLATE_COMPLIANCE_QUICK_START.md — adoption and migration guide.
 
 ## 2. Manifest contract
 
-Template 3.3.0 added six controls for dependency-first discovery, backend separation, server-managed runtime discovery, project-memory continuity, incremental evidence reuse and related controls. Template 3.4.0 added conditional critical `AUTH-ASSURANCE-BOT-DEFENSE` for privileged MFA assurance, step-up/recovery and adaptive CAPTCHA. Template 3.5.0 added always-applicable critical `PAGE-SURFACE-SECURITY-COVERAGE`. Template 3.6.0 adds always-applicable high `BOT-AUTOMATION-DEFENSE`: every system surface remains inventoried and verified, and conventional search, AI search, fetch agents, autonomous agents, training crawlers and unknown automation receive explicit identity, scope, rate and access policies. `API-AI-SECURITY` is now conditional critical. The registry contains 34 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
+Template 3.3.0 added six controls for dependency-first discovery, backend separation, server-managed runtime discovery, project-memory continuity, incremental evidence reuse and related controls. Template 3.4.0 added conditional critical `AUTH-ASSURANCE-BOT-DEFENSE` for privileged MFA assurance, step-up/recovery and adaptive CAPTCHA. Template 3.5.0 added always-applicable critical `PAGE-SURFACE-SECURITY-COVERAGE`. Template 3.6.0 adds always-applicable high `BOT-AUTOMATION-DEFENSE`: every system surface remains inventoried and verified, and conventional search, AI search, fetch agents, autonomous agents, training crawlers and unknown automation receive explicit identity, scope, rate and access policies. Template 3.7.0 adds structured adaptive intake and deterministic prompt-assembly requirements, with acceptance tests in the template; it adds no new compliance control. `API-AI-SECURITY` remains conditional critical. The registry contains 34 controls. `STALE` and `INVALIDATED` are recorded historical states and never satisfy a current PASS gate.
 
 Each adopting project maintains architecture/template-compliance.yml (or an explicitly documented equivalent). The manifest must use the exact schema, template and registry versions shipped together.
 
 Required top-level fields:
 - schema_version: 1.2.0
-- template_version: 3.5.0
-- registry_version: 1.4.0
+- template_version: 3.7.0
+- registry_version: 1.5.0
 - project: project id and exact source revision
 - assessment: timezone-aware assessed_at and assessor_role
 - controls: every registry control exactly once
@@ -136,18 +136,19 @@ Normal mode validates shape, coverage, integrity, freshness and review metadata 
 Run the migration from the project root:
 
 ~~~bash
-python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.4.yml
+python3 scripts/migrate_template_compliance.py --input architecture/template-compliance.yml --output architecture/template-compliance.v1.5.yml
 ~~~
 
 The migration:
 - supports schema 1.0.0, 1.1.0 and 1.2.0;
 - writes a separate output and refuses to overwrite either the input or an existing output;
 - preserves the original file;
-- updates schema/template/registry version markers to schema 1.2.0, template 3.6.0 and registry 1.5.0;
+- updates schema/template/registry version markers to schema 1.2.0, template 3.7.0 and registry 1.5.0;
 - preserves FAIL and justified NOT_APPLICABLE states;
 - changes historical PASS and EXCEPTION_APPROVED to UNVERIFIED because the old manifest does not establish the new freshness and independent-review requirements;
 - adds evidence_type=file to existing file evidence;
-- adds any missing 3.3.0 controls, the 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control and the 3.5.0 `PAGE-SURFACE-SECURITY-COVERAGE` control as UNVERIFIED with explicit reasons;
+- adds any missing 3.3.0 controls, the 3.4.0 `AUTH-ASSURANCE-BOT-DEFENSE` control, the 3.5.0 `PAGE-SURFACE-SECURITY-COVERAGE` control and the 3.6.0 `BOT-AUTOMATION-DEFENSE` control as UNVERIFIED with explicit reasons;
+- adds no new compliance control for Template 3.7.0; adaptive-intake requirements are verified through the applicable existing controls and the template's application-level tests;
 - sets revalidate_by to the historical checked_at, deliberately making prior evidence immediately due for revalidation rather than inventing a new validity period;
 - never creates human-review metadata or declares compliance.
 

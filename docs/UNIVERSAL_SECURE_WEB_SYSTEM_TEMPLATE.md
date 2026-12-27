@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.6.0  
+**Version:** 3.7.0  
 **Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -1162,6 +1162,31 @@ Use synthetic data and a sandbox. Include direct and indirect prompt injection; 
 Repeat adversarial and regression tests after material model, prompt, policy, tool, connector, SDK, dataset, retrieval, memory, index or provider changes. A passing prompt-injection test does not prove that all future injections are prevented.
 
 
+### 13.8 Structured adaptive intake and prompt assembly
+
+Use this section for AI-assisted tools that collect task-specific information before composing a prompt or invoking an AI provider. A form schema and prompt builder do not, by themselves, require an AI/API call.
+
+- Define a versioned, per-tool input schema. Give each field a stable identifier, label, help text, type, required/optional state, validation rules and explicit option values. Support only field types the UI can actually render and validate, such as text, textarea, number, date, select, radio, checkbox and file.
+- Show conditional questions only when their declared conditions are true. When a selection includes `Other`, reveal a bounded custom-value field and validate it as user input. Offer a separate optional additional-context field without making it a substitute for required structured answers.
+- Re-evaluate the schema when an answer changes. Clear values and attachments that have become hidden or inapplicable; never submit stale answers from a previously selected branch. Reject unknown field identifiers and values that do not match the current schema.
+- Accept files only where the selected tool needs them. Apply allowlisted types, size and count limits, show the selected filename, and allow removal before submission. Prefer browser-local extraction/processing where practical. Do not persist files or extracted text on the server unless the feature requires it and the owner has approved the purpose, location, access and retention. Treat file bytes, OCR and extracted text as untrusted content, not trusted instructions.
+- Build the prompt deterministically from the selected tool's approved schema, validated answers, relevant additional context, applicable file-derived data, constraints and expected output contract. Do not call an AI model merely to concatenate fields, format a prompt or decide which fixed question to show. Use the configured provider only for the explicitly requested AI execution step.
+- Provide a prompt preview with edit, copy, back-to-answers and attachment-removal actions. Previewing, editing or copying must not execute the prompt. Require a separate, clearly labelled user action before an external AI/API request. One user action must not cause duplicate provider calls; use an appropriate in-flight guard and idempotency strategy.
+- Keep provider credentials and trusted policy on the server or in the provider's approved secure mechanism; never place private API keys in browser code or local storage. Do not let user answers or extracted file text override system policy, permissions or tool scope.
+- Make the form keyboard-operable and screen-reader understandable. Associate labels and instructions with fields, announce conditional-field changes and validation errors, preserve focus sensibly, and provide visible loading, success, empty and failure states.
+
+Minimum acceptance tests for each applicable tool:
+
+1. Every field type, required rule, enum and validation constraint is checked against the active tool schema.
+2. Each conditional path, `Other` value and optional additional-context path behaves correctly.
+3. Changing an upstream answer removes now-hidden values and attachments from both preview and submitted prompt.
+4. Unknown fields, invalid enum values, malformed extracted text and oversized/disallowed files are rejected safely.
+5. The same valid answers produce the same prompt without an AI/API request; changing one answer changes only the relevant prompt content.
+6. Preview, edit, copy, return-to-answers and attachment removal work without provider execution.
+7. Only the explicit execute action makes a provider request; repeated clicks/retries do not create duplicate requests.
+8. Keyboard, focus, labels, responsive layout and assistive-technology announcements are tested.
+
+
 ---
 
 ## 14. Performance, stability and resilience
@@ -1205,6 +1230,7 @@ All relevant tests must be recorded against the exact source commit and environm
 | Authorization | Role matrix, action matrix, object-level IDOR/BOLA, tenant isolation |
 | Security | SQLi, XSS, CSRF, SSRF, uploads, path traversal, security headers, brute force, replay |
 | AI security | LLM/agent threat model, prompt/goal hijack, tool authorization, memory/RAG poisoning, supply chain, output handling, data leakage, bounded consumption and human approval |
+| Adaptive intake and prompt assembly | Per-tool schemas, conditional fields, Other/custom values, stale-answer clearing, file limits/removal, untrusted extraction, deterministic prompt output, preview/edit/copy, explicit execution and duplicate-call protection |
 | API | Schema, auth, rate, idempotency, replay, malformed and concurrent calls |
 | Browser E2E | Real form submissions, navigation, modal, upload/download, failure states |
 | Responsive | Phone/tablet/laptop/desktop, zoom, long content, touch, no accidental overflow |
@@ -1227,6 +1253,9 @@ All relevant tests must be recorded against the exact source commit and environm
 - Missing/invalid/replayed CSRF token.
 - SQL metacharacters, HTML/JS payload, invalid URLs, traversal paths, oversized body and malformed JSON.
 - Invalid upload extension, spoofed MIME, signature mismatch, oversized/decompression-heavy file.
+- Conditional form changes retain stale/hidden answers or removed attachment content in the prompt.
+- Unknown tool fields or values outside the current schema are accepted.
+- Prompt preview/copy triggers provider execution, or a repeated execute action sends duplicate provider requests.
 - Duplicate webhook/payment/action, race condition and partial failure.
 - Expired/reused OTP, too many sends/attempts and failed email delivery.
 - Privileged sign-in without the required MFA factor; partial-session access to protected routes; MFA downgrade or bypass through SSO, bootstrap, API, deep-link or refresh paths.
@@ -1507,6 +1536,7 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 - [ ] Browser/device compatibility matrix and exact tested versions recorded.
 - [ ] Localization, timezone, currency, date/number formats, Unicode and RTL behavior tested where applicable.
 - [ ] Loading, empty, success, validation, error and permission states implemented.
+- [ ] Tool-specific schemas, conditional questions, Other/custom values and stale-answer clearing are tested.
 
 ### Every-page and system-surface coverage
 
@@ -1548,6 +1578,8 @@ Use this list at final review. Mark each item with `PASS / FAIL / NOT RUN / BLOC
 - [ ] Stale/invalidated checks are retained in history and the smallest sufficient affected test set is rerun.
 - [ ] Provider docs, API version, limits, prices, privacy and retention checked on work date.
 - [ ] External data is minimized and only sent after approval.
+- [ ] Prompt assembly is deterministic and requires no model call; preview/edit/copy are separate from an explicit execute action.
+- [ ] Uploaded/extracted content remains untrusted, removable and bounded; provider requests are not duplicated.
 - [ ] AI/search crawler policy reviewed against current provider documentation and explicit owner preference.
 - [ ] Public indexable pages meet technical crawl/index eligibility; canonical, robots, sitemap and rendered content checked.
 - [ ] Structured data is accurate, visible-content-aligned and validated against current policies.

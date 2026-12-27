@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-## 4.5.0 — 2026-12-26
+## 4.6.0 — 2026-12-26
 
-- Added the read-only MCP server integration for the public Skills Library. It provides bounded repository status, catalogue search, exact Skill/document reads, and commit-pinned task-context assembly over local stdio or optional self-hosted Streamable HTTP.
-- Added fixed-repository and allowlisted-document boundaries, bounded request/response handling, short-lived process-local caching, request coalescing, safe optional HTTP handling, and no-silent-truncation behavior. No private-memory access, GitHub write tools, arbitrary path/URL access, hosted endpoint, or background synchronization is included.
-- Added MCP library unit tests, protocol smoke coverage, setup and security documentation, and a dedicated CI workflow. Direct dependencies are pinned in package.json; a reviewed lockfile and live client/deployment compatibility checks remain follow-up work.
-- Repository version 4.5.0; AI Repository Context 1.20.0; Catalogue 4.5.3 (48 Skills); GLOBAL_RULES 5.1.0; SKILL_RULES 5.10.0. No existing Skill or catalogue entry is added or removed.
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.7.0 with schema-driven adaptive intake and deterministic prompt assembly, including conditional fields, stale-answer clearing, bounded untrusted file intake, preview/edit/copy separation and explicit provider execution.
+- Added acceptance coverage for adaptive forms and prompt integrity; retained the existing compliance control registry at 34 controls because this release adds no independent compliance control.
+- Updated template compliance schema/registry target version, migration, validator, example and regression tests to 3.7.0; schema remains 1.2.0 and control registry remains 1.5.0.
+- Updated Frontend UI Engineering to 3.3.0, Image and Document Photo Preparation to 1.1.0, and Secure REST API Engineering to 3.5.0 for adaptive intake, authority-backed presets/real byte-size verification, and temporary job ownership.
+- Repository and documentation guidance only; no application deployment or production configuration is implied.
 
 ## 4.4.0 — 2026-12-22
 
