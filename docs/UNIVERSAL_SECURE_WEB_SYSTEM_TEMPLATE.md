@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.7.0  
+**Version:** 3.8.0  
 **Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -48,6 +48,7 @@ This priority applies to the full system—not only its home page or visual appe
 | Rule | Mandatory implementation |
 |---|---|
 | Existing-first | Pehle existing repository, live app (authorized access), routes, schema, components, dependencies aur tests inspect karo. Naya system tabhi banao jab confirm ho ki existing system reuse/upgrade nahi ho sakta. |
+| Zero-regression / preserve working behavior | Existing working features, functions, routes, APIs, data, integrations and user workflows must not be degraded or broken. Prefer additive, backward-compatible upgrades; prove behavior parity with regression evidence before release. No removal or breaking change without exact owner approval and a tested migration/rollback plan. |
 | One design language | Sab pages/modules common design tokens, layout, header/footer, controls aur states use karein. |
 | Shared code, separate policy | Reusable helpers/components share karo; poora login workflow, permissions ya sensitive business process copy-paste/share mat karo. |
 | Backend trust boundary | Browser ko untrusted mano. Authentication, authorization, validation, pricing, calculations, payment verification aur sensitive business rules server par enforce hon. |
@@ -64,6 +65,35 @@ This priority applies to the full system—not only its home page or visual appe
 - **Existing project:** Source, routes, shared files, database, runtime, deployed behavior, dependencies aur current tests map karo. Pehle gaps identify karo; phir minimal compatible upgrade plan banao.
 - **New project:** Neeche di hui folder structure aur component architecture ko starting point samjho. Actual host, product requirements aur user roles ke hisaab se adjust karo.
 - **Unknown state:** Kisi archive mein file na milne ka matlab yeh nahi ki woh live server par bhi missing hai. Archive-only, source-only, staged, deployed aur production-verified facts alag rakho.
+### 1.2 Zero-regression and backward-compatibility contract
+
+This is a mandatory release rule for every existing-system upgrade, refactor, security hardening, dependency update, shared-component migration, database change and new feature that touches an existing product. The objective is to improve the system without degrading or breaking any previously working capability.
+
+**Core rule:** Preserve the observable behavior and supported contracts of every existing working feature, function, route, API, form, scheduled job, file operation, integration, data workflow and user journey. Internal implementation may be improved or replaced only when the supported external behavior, security boundaries and data compatibility remain intact.
+
+1. **Establish the baseline before editing.** Inventory existing features and critical workflows; record their entry points, inputs, outputs, permissions, side effects, data contracts, integrations and expected behavior. Capture a source revision and relevant test/evidence baseline. Do not assume that an undocumented or hidden route is unused.
+2. **Trace the full dependency closure.** Inspect direct and dynamic callers, includes/imports, reflection, configuration, browser clients, mobile clients, bookmarks, partner systems, webhooks, scheduled jobs, external API consumers and stored data dependencies before changing or removing a component.
+3. **Prefer compatible upgrades.** Prefer additive changes, adapters, compatibility wrappers, stable interfaces, expand/contract database migrations and controlled feature flags. Preserve existing URLs, request/response fields, status codes, authentication/session boundaries, permission semantics, file formats and integration behavior unless a change is explicitly approved.
+4. **No silent breaking changes or removals.** Do not delete, rename, replace, disable, deprecate or materially alter a working feature, function, route, API, field, table, integration or file contract merely to simplify the architecture. A breaking change requires explicit owner approval for the exact affected behavior, a consumer/dependency impact assessment, a documented migration and communication plan where applicable, and tested rollback or forward-recovery.
+5. **Prove behavior parity.** Before and after each change, run the applicable existing tests and add regression tests for the preserved behavior. Cover positive and negative paths, permissions, ownership/tenant isolation, validation, error handling, concurrency, retries, data integrity and adjacent workflows where relevant. A test that only exercises the new implementation is insufficient to prove old behavior was preserved.
+6. **Upgrade, do not downgrade.** A change must not knowingly reduce correctness, security, privacy, data integrity, accessibility, compatibility, reliability or measured performance. If a trade-off is unavoidable, document the evidence, impact, compensating controls and alternatives, then obtain explicit owner approval before proceeding. Convenience or code reduction is not a valid reason to weaken a control.
+7. **Use small, reversible slices.** Separate unrelated changes. Keep migrations and rollouts staged; use feature flags or adapters only where their defaults and failure behavior are safe. Preserve a known-good revision/artifact and a practical rollback or forward-fix path.
+8. **Stop on regression.** If an existing workflow, test, integration or data invariant fails after a change, stop the affected rollout. Do not suppress or weaken the test to obtain a green result. Revert the change or fix the regression, then rerun the affected dependency-closure tests.
+9. **Verify the exact release artifact.** Test the exact packaged revision from a clean extraction/build where applicable. Record source/artifact hashes, commands, environment and results. Separate unit, integration, fake-service, real-database, Web-SAPI, browser/E2E, staging and production evidence; one type does not substitute for another.
+10. **Report honestly.** Release acceptance requires zero known regressions in the tested scope and all required checks passing. NOT RUN, BLOCKED, UNVERIFIED or incomplete coverage must never be described as proof that no regression exists. No finite test suite can guarantee the absence of every possible defect; state the tested scope and residual uncertainty.
+
+Minimum change record:
+
+| Item | Required evidence |
+|---|---|
+| Baseline | Source revision/artifact hash, existing behavior and critical workflow inventory |
+| Impact | Changed files/components, dependency closure, affected routes/APIs/data/integrations/clients |
+| Compatibility | Preserved contracts, adapters, migration/deprecation decision and owner approval if breaking |
+| Tests | Existing and new regression tests, negative paths, exact commands/environment/results |
+| Data safety | Schema/data compatibility, backup/restore and reconciliation evidence when applicable |
+| Recovery | Known-good revision, rollback/forward-recovery steps and tested limitations |
+| Release verdict | Zero known regression in tested scope, unresolved gaps and explicit UNVERIFIED items |
+
 
 ---
 
@@ -140,13 +170,13 @@ If an existing website/system does not meet this template, perform this sequence
 
 1. **Freeze unrelated feature work.** Keep the existing production service operating; do not make a broad freeze that blocks essential operations or urgent defensive fixes.
 2. **Inventory and fingerprint.** Record repository commit, branch, release artifact, live environment, route/API list, scheduled jobs, data stores, integrations, dependencies and current tests. Keep archive/source evidence separate from production evidence.
-3. **Protect and preserve.** Verify backups and restore capability before any consequential migration. Preserve existing data, user accounts, transaction/history records, URLs, API contracts and business behavior. Never reset or overwrite history to simplify adoption.
+3. **Protect and preserve.** Verify backups and restore capability before any consequential migration. Establish a baseline of existing working features, functions, critical workflows, routes, API contracts, integrations and data invariants. Preserve existing data, user accounts, transaction/history records, URLs, API contracts and business behavior. Never reset or overwrite history to simplify adoption.
 4. **Assess gaps.** Produce a requirement-by-requirement compliance matrix. Separate confirmed defects from missing evidence and assumptions.
 5. **Contain material risks.** Prioritize confirmed critical/high security, privacy, data-loss and availability risks using safe, authorized mitigations. Do not wait for the visual redesign to close a serious exposure.
-6. **Create an incremental migration plan.** Map old components to template components; identify adapters, compatibility layers, feature flags, database changes, rollback/forward-recovery and regression tests.
+6. **Create an incremental migration plan.** Map old components to template components; identify the full dependency closure, adapters, compatibility layers, feature flags, database changes, rollback/forward-recovery and before/after regression tests. Prefer additive, backward-compatible changes.
 7. **Upgrade the foundation first.** Correct public/private file boundaries and secret loading; establish common design tokens, shared header/footer/navigation, component contracts, backend bootstrap, validation/error handling, logging, session/CSRF/security middleware and versioned shared helpers as applicable.
-8. **Migrate modules in controlled slices.** Replace duplicated code with shared components only after behavior equivalence is reviewed. Preserve per-application authorization, sessions, tenant boundaries and domain rules.
-9. **Prove parity and security.** Run critical workflow regression, negative authorization tests, data integrity checks, responsive/accessibility tests and relevant security tests using synthetic/staging data.
+8. **Migrate modules in controlled slices.** Replace duplicated code with shared components only after behavior equivalence is reviewed and regression coverage exists. Preserve every working workflow and per-application authorization, sessions, tenant boundaries, data contracts and domain rules. Do not remove or silently change a working component.
+9. **Prove parity and security.** Run existing and new critical-workflow regression tests, negative authorization tests, data-integrity checks, integration/contract tests, responsive/accessibility tests and relevant security tests using synthetic/staging data. Any known regression blocks release; do not weaken tests to make the result pass.
 10. **Release under a separate gate.** Obtain exact approval for production/database changes, deploy a tested artifact, monitor and verify critical flows. A local refactor or passing CI is not production proof.
 11. **Re-assess.** Update the compliance matrix and mark `COMPLIANT_VERIFIED` only when every applicable mandatory control has evidence.
 
@@ -207,7 +237,7 @@ Then read the project's own INDEX/AGENTS/README/architecture/security instructio
 FIRST PRIORITY:
 - If this is an existing system, complete the template compliance assessment.
 - If the system is not COMPLIANT_VERIFIED, pause unrelated feature work and upgrade the existing system to this standard first.
-- Preserve existing data, users, business rules, URLs, APIs and working features. Use an incremental migration and regression tests; do not rewrite/reset blindly.
+- Preserve all existing working features, functions, routes, APIs, integrations, user workflows, data and business rules. Apply the Zero-regression and backward-compatibility contract in Section 1.2. Prefer additive upgrades; do not silently remove, replace or break behavior. Use an incremental migration, dependency tracing and before/after regression tests; do not rewrite/reset blindly.
 - If this is a new system, use this template as the architecture and security baseline before implementing product features.
 
 Do not claim compliance without current evidence. Mark every control PASS, FAIL, NOT RUN, BLOCKED, UNVERIFIED or NOT APPLICABLE with a reason. Production, database, access-control, publication and deployment changes need the required specific approval.
@@ -1240,7 +1270,7 @@ All relevant tests must be recorded against the exact source commit and environm
 | AI search readiness | Crawl/index eligibility, crawler policy, rendered content, canonical/sitemap, structured data, content evidence and analytics instrumentation |
 | Compatibility | Supported browser/OS/device matrix, assistive technology and localized content |
 | Compliance manifest | Schema, control coverage, evidence path/hash integrity, expiry and strict-gate behavior |
-| Regression | Existing flows adjacent to every changed component/helper |
+| Zero-regression / compatibility | Baseline behavior inventory; dependency-closure tests; existing and new feature parity; API/route/client compatibility; no silent removals; exact artifact tests; rollback/forward-recovery evidence |
 
 ### 16.1 Required negative tests
 
