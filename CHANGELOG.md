@@ -7,10 +7,6 @@
 
 ## Unreleased
 
-- Upgraded the Universal Secure Web System & Website Engineering Template to 3.8.0 with a mandatory zero-regression and backward-compatibility contract for existing-system upgrades, refactors, shared components, dependencies, APIs and database changes. Requires baseline behavior/dependency inventory, additive compatible changes by default, explicit approval for breaking changes/removals, before/after regression evidence, exact-artifact verification, and a stop/revert/fix gate for known regressions.
-- Strengthened existing regression/release verification requirements; no new independent compliance control ID is introduced. Existing control registry/schema remain unchanged. This is a public engineering-standard update only; no application deployment or production changes are implied.
-
-
 ## 4.6.0 — 2026-12-26
 
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.7.0 with schema-driven adaptive intake and deterministic prompt assembly, including conditional fields, stale-answer clearing, bounded untrusted file intake, preview/edit/copy separation and explicit provider execution.
