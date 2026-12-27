@@ -68,19 +68,21 @@ UACS does not train models, grant permissions, guarantee identical behavior, gua
 
 ## Current implementation boundary — repository evidence
 
-The public repository at main commit `f5afd0b102c459dc1f4bca02b2fd611f856838e0` provides reusable Skills, shared rules, a static validator, and a Python installer. The UACS/UASM documents and capability schema are a portable standard proposal; documentation is not itself a running manager.
+The public repository provides reusable Skills, shared rules, a static validator, a Python installer, and a **read-only MCP server integration** in `integrations/universal-skills-mcp/`. The exact live commit and repository version must be resolved at use time; do not hard-code an old example SHA.
 
-Verified existing tooling:
+Verified repository tooling and integration source:
 
 - `scripts/install_skill.py` can install selected Skills or the catalogue; it provides dry-run, preserves an existing user-owned `AI_CONTEXT.md`, refuses conflicting overwrites unless explicitly forced, verifies backups, and attempts restoration after an interrupted/failed installation.
 - `scripts/validate_skills.py` validates Skill frontmatter, content contracts, local links, catalogue paths/count, routing, and generic credential patterns.
 - Existing installer tests cover dry-run, overwrite refusal, backups, symlinks, partial-failure recovery, and idempotent re-runs.
+- `integrations/universal-skills-mcp/` implements five read-only tools: repository status, bounded lexical Skill search, exact catalogue Skill reads, allowlisted public document reads, and task-context assembly pinned to one commit. It supports stdio and optional self-hosted Streamable HTTP. Source-level unit tests cover path/catalogue validation, lexical search, commit pinning, cache coalescing, size limits and no-silent-truncation context assembly.
+- A full MCP package installation, protocol handshake, real MCP host tool-call test, and cross-client compatibility test remain **NOT RUN** until performed in a dependency-enabled environment.
 
 Not yet implemented or verified as a complete UASM product:
 
 - A persistent installed-state registry and a manager API/CLI for activation, deactivation, update, rollback, repair, and uninstall.
 - Executable client-specific adapters for ChatGPT, Claude, Gemini, Microsoft Copilot, GitHub Copilot, Cursor, Codex, or generic clients.
-- Automated cross-client discovery, trigger activation, relative-reference loading, private-memory authorization, or provider-native memory read/write.
-- Background synchronization or a hosted UASM service.
+- Automated cross-client discovery, native trigger activation, automatic relative-reference loading, private-memory authorization, or provider-native memory read/write.
+- Background synchronization, a publicly hosted MCP endpoint, or a hosted UASM service.
 
-Therefore the current Engine A workflow can be followed manually using the portable standard, and Engine B has partial installer support. Do not describe UACS/UASM as fully implemented, universally compatible, deployed, or synchronized until the missing components have code and passing evidence.
+Therefore Engine A remains a portable manual workflow, Engine B has partial installer support, and the new MCP integration provides read-only repository discovery and retrieval only. Do not describe UACS/UASM as fully implemented, universally compatible, deployed, or synchronized until the missing components have code and passing evidence.

@@ -14,7 +14,11 @@ Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
 The [LICENSE-CODE](LICENSE-CODE) applies to:
 - Files under `scripts/**` and `tests/**`.
+- Source code and automated tests under `integrations/**/src/**` and `integrations/**/test/**`.
+- Package manifests for software integrations under `integrations/**/package.json`.
 - GitHub Actions workflow code and repository automation configuration.
+
+Markdown documentation, READMEs, guides and other written content under `integrations/**` remain CC BY 4.0 unless a file explicitly states otherwise.
 
 The MIT copyright and permission notice must be preserved in copies or substantial portions of that code.
 

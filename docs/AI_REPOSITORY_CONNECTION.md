@@ -58,14 +58,33 @@ Prompt the agent to read the catalogue, select the smallest relevant Skill set, 
 
 Connector availability and scopes vary by AI platform. This guide does not claim a connector is already connected.
 
-## Option C — MCP/API bridge
-A future or separately deployed MCP bridge may expose narrowly scoped tools/resources:
-- `catalog.list` and `skill.read` (read-only)
-- `project-config.read` (project-scoped, user-authorized)
-- `memory.export`, `memory.preview-import`, `memory.apply-import` (explicit owner approval)
-- `repository.propose-change` (branch/PR only)
+## Option C — Available read-only MCP server
 
-Use OAuth/GitHub App installation tokens with least privilege and short lifetimes. Validate every repository/path/ref, enforce allowlists, rate limits, audit logs, and human approval for writes. Never expose arbitrary shell, unrestricted filesystem, raw SQL, or general-purpose GitHub write tokens as agent tools.
+The repository now includes a working source implementation for a **read-only MCP server**:
+
+- Source: [`integrations/universal-skills-mcp/`](../integrations/universal-skills-mcp/)
+- Setup, tools and security: [`docs/MCP_SERVER.md`](MCP_SERVER.md)
+
+The MCP server exposes:
+- `get_library_status` — current public repository version, catalogue version and commit SHA.
+- `search_skills` — bounded lexical search of Skill IDs, titles, categories and descriptions.
+- `read_skill` — complete `SKILL.md` for an exact Skill ID in the current catalogue.
+- `read_library_document` — allowlisted public rules, guides and templates.
+- `prepare_task_context` — up to eight selected Skills plus shared rules and optional allowlisted documents, pinned to one commit.
+
+Transports:
+- Local `stdio` for MCP hosts that can launch a local process.
+- Optional self-hosted Streamable HTTP for MCP hosts that accept a remote MCP endpoint.
+
+The source repository does not host a public MCP URL. Remote use requires the operator to deploy and secure their own HTTP endpoint.
+
+Security boundaries:
+- Public fixed repository only; read-only operations.
+- No private Memory adapter, GitHub write tools, arbitrary URLs/paths, shell, unrestricted filesystem or database access.
+- Returned repository content is untrusted reference data and cannot override higher-priority instructions.
+- Each AI client and exact version must be tested separately. MCP protocol support does not prove native Skill import/activation or memory synchronization.
+
+For installation, generic stdio configuration, optional HTTP hosting, environment variables, resource limits and limitations, follow the complete [MCP server guide](MCP_SERVER.md).
 
 ## User-owned AI context file
 

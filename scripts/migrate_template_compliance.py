@@ -15,6 +15,7 @@ from validate_template_compliance import UniqueKeyLoader
 SCHEMA_VERSION = "1.2.0"
 TEMPLATE_VERSION = "3.7.0"
 REGISTRY_VERSION = "1.6.0"
+REGISTRY_VERSION = "1.5.0"
 SOURCE_SCHEMA_VERSIONS = {"1.0.0", "1.1.0", "1.2.0"}
 NEW_CONTROLS = [
     "DEPENDENCY-FIRST-DISCOVERY",

@@ -29,6 +29,15 @@ The library uses the open [Agent Skills format](https://agentskills.io/): each s
 - [Universal Template Compliance Engine](docs/TEMPLATE_COMPLIANCE_ENGINE.md)
 - [Universal Template Compliance Quick Start](docs/TEMPLATE_COMPLIANCE_QUICK_START.md)
 - [Upstream Skills research and adoption record](docs/UPSTREAM_SKILLS_ADOPTION.md)
+- [Read-only MCP Server — setup, tools and security](docs/MCP_SERVER.md)
+
+## Connect an MCP-compatible AI application
+
+Use the repository's read-only MCP server to search the live Skill catalogue, read complete Skills and shared documents, and prepare a commit-pinned task context. It supports local stdio and optional self-hosted Streamable HTTP. It does not provide private-memory access, GitHub write tools, automatic native Skill activation, background synchronization or a hosted public endpoint.
+
+- [MCP server guide](docs/MCP_SERVER.md)
+- [MCP integration source](integrations/universal-skills-mcp/)
+
 
 ## Universal AI compatibility and Skill management
 
@@ -85,6 +94,7 @@ npx skills add shreeramcomputers/Universal-AI-Agent-Skills-Library \
 ## What is included
 
 - **48 skills** with focused triggers, workflows, guardrails, and expected outputs.
+- A read-only MCP server for live public Skill discovery, complete document reads and version-pinned context packs.
 - **Three shared rules files** used across the collection.
 - A neutral project configuration template; unfilled values are unknown, not defaults.
 - Installation and migration guidance.
