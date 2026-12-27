@@ -1,4 +1,5 @@
 {
+  "registry_version": "1.6.0",
   "registry_version": "1.5.0",
   "template_version": "3.7.0",
   "controls": [
@@ -100,7 +101,7 @@
     },
     {
       "id": "API-LIFECYCLE",
-      "title": "API lifecycle and compatibility",
+      "title": "API route mapping, connector boundaries, lifecycle and consumer compatibility",
       "applicability": "conditional",
       "severity": "high"
     },

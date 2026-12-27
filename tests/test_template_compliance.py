@@ -28,6 +28,7 @@ class TemplateComplianceTests(unittest.TestCase):
             controls.append(self.make_control(definition, status,
                 "Not part of this synthetic fixture." if status == "NOT_APPLICABLE" else None))
         self.manifest = {
+            "schema_version": "1.2.0", "template_version": "3.7.0", "registry_version": "1.6.0",
             "schema_version": "1.2.0", "template_version": "3.7.0", "registry_version": "1.5.0",
             "project": {"id": "synthetic-test", "source_revision": "a" * 40, "environment": "test"},
             "assessment": {"assessed_at": self.iso(self.now - timedelta(minutes=10)), "assessor_role": "test"},
@@ -191,6 +192,7 @@ class TemplateComplianceTests(unittest.TestCase):
         old["controls"]=[c for c in old["controls"] if c["id"] not in {"AUTH-ASSURANCE-BOT-DEFENSE","PAGE-SURFACE-SECURITY-COVERAGE","BOT-AUTOMATION-DEFENSE"}]
         old["controls"][0]["status"]="PASS"; old["controls"][1]["status"]="FAIL"; old["controls"][1]["evidence"]=[]
         m=migrate_manifest(old)
+        self.assertEqual((m["schema_version"],m["template_version"],m["registry_version"]),("1.2.0","3.7.0","1.6.0"))
         self.assertEqual((m["schema_version"],m["template_version"],m["registry_version"]),("1.2.0","3.7.0","1.5.0"))
         self.assertEqual(m["controls"][0]["status"],"UNVERIFIED"); self.assertEqual(m["controls"][1]["status"],"FAIL")
         self.assertEqual(next(c for c in m["controls"] if c["id"]=="I18N-LOCALIZATION")["status"],"NOT_APPLICABLE")
@@ -207,6 +209,7 @@ class TemplateComplianceTests(unittest.TestCase):
         old["controls"]=[c for c in old["controls"] if c["id"] not in {"PAGE-SURFACE-SECURITY-COVERAGE","BOT-AUTOMATION-DEFENSE"}]
         migrated=migrate_manifest(old)
         self.assertEqual((migrated["schema_version"],migrated["template_version"],migrated["registry_version"]),
+                         ("1.2.0","3.7.0","1.6.0"))
                          ("1.2.0","3.7.0","1.5.0"))
         for control_id in ("PAGE-SURFACE-SECURITY-COVERAGE","BOT-AUTOMATION-DEFENSE"):
             added=next(c for c in migrated["controls"] if c["id"]==control_id)
@@ -223,6 +226,7 @@ class TemplateComplianceTests(unittest.TestCase):
         added=next(c for c in migrated["controls"] if c["id"]=="BOT-AUTOMATION-DEFENSE")
         self.assertEqual(added["status"],"UNVERIFIED")
         self.assertIn("3.7.0",added["reason"])
+        self.assertEqual((migrated["template_version"],migrated["registry_version"]),("3.7.0","1.6.0"))
         self.assertEqual((migrated["template_version"],migrated["registry_version"]),("3.7.0","1.5.0"))
 
     def test_migration_from_template_3_6_adds_no_new_controls(self):
