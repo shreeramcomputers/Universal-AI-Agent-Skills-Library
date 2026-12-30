@@ -1302,7 +1302,8 @@ All relevant tests must be recorded against the exact source commit and environm
 - Prompt preview/copy triggers provider execution, or a repeated execute action sends duplicate provider requests.
 - Duplicate webhook/payment/action, race condition and partial failure.
 - Expired/reused OTP, too many sends/attempts and failed email delivery.
-- Manual-entry-only sensitive field accepts copy/cut/paste, drag/drop, browser/password-manager autofill or platform OTP autofill contrary to the declared client policy; test keyboard, context-menu, mobile and assistive-technology paths.
+- A classified non-password manual-entry-only field accepts copy/cut/paste, drag/drop or platform OTP autofill contrary to its declared client policy; test keyboard, context-menu, mobile and assistive-technology paths.
+- A password field has password-manager/browser credential generation, save, autofill, copy or paste disabled or broken; verify that these password-manager features remain available.
 - Privileged sign-in without the required MFA factor; partial-session access to protected routes; MFA downgrade or bypass through SSO, bootstrap, API, deep-link or refresh paths.
 - MFA factor enrollment/replacement/disable/recovery without recent authentication, owner notification, one-time recovery protection or required session/device revocation.
 - CAPTCHA missing, forged, expired, replayed, wrong-action, wrong-host or provider-verification-timeout tokens; client-side success flag bypass.
