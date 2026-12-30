@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Design and implement coherent, production-ready web interfaces and design systems. Use for pages, dashboards, forms, navigation, responsive layouts, and UI refactoring.
 license: CC-BY-4.0
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 ## Mandatory interaction contract
 
@@ -65,6 +65,17 @@ For substantial web products, follow the shared [Application Delivery Lifecycle]
 - Confirm the preview corresponds to the exact tested source revision.
 
 A static screenshot is not proof of responsive or interactive correctness.
+
+## Manual-entry-only sensitive controls
+
+For fields explicitly classified by the trusted form schema as manual-entry-only:
+
+- Add field-scoped, best-effort handlers for copy, cut, paste, drop, dragstart, context menu and clipboard keyboard shortcuts; cancel paste/drop `beforeinput` where supported.
+- Use appropriate autocomplete/autofill suppression hints and verify actual browser, password-manager, mobile OS and OTP suggestion behavior. Attributes and vendor hints are not universal enforcement.
+- Never access clipboard contents or request clipboard permission. Do not store sensitive field values in local/session storage or expose them through analytics, URLs, logs, errors or AI prompts.
+- Keep restrictions limited to classified controls. Preserve normal copy/paste elsewhere and provide keyboard/screen-reader/voice/switch-input alternatives.
+- Distinguish human-entered CAPTCHA answers from provider-generated challenge tokens. Do not ask users to manually enter provider tokens.
+- Do not claim absolute prevention: extensions, developer tools, OS automation and accessibility services can bypass or require an exception. The backend validates purpose and value; it cannot prove that a user typed rather than pasted it.
 
 ## Schema-driven adaptive intake and prompt workflows
 
