@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.7.2 — 2026-12-30
+
+- Added a universal critical-thinking and idea-evaluation protocol to GLOBAL_RULES 5.2.2 and routed relevant proposal/decision tasks through it without forcing ratings on routine requests.
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.8.2 with project-decision evaluation, evidence/assumption separation, calibrated scoring, risk and trade-off review, and explicit separation between idea ratings and implementation/deployment approval.
+- Updated AI Repository Context to 1.22.2 and repository version to 4.7.2; no Skill catalogue entry or compliance control was added.
+- Public reusable guidance only; no adopter application, production system, or deployment was changed.
+
 ## 4.7.1 — 2026-12-30
 
 - Clarified the manual-entry-only policy: password fields are explicitly excluded so users can use password managers and browser credential managers for password generation, saving, autofill, copy and paste. Manual-entry restrictions continue to apply only to the separately classified non-password fields.
