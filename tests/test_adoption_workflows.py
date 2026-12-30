@@ -122,7 +122,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
     def test_privileged_relying_party_factor_is_distinct_from_central_mfa(self):
         auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
         guide = (ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md").read_text(encoding="utf-8")
-        self.assertIn('version: "3.9.0"', auth)
+        self.assertIn('version: "4.0.0"', auth)
         for phrase in (
             "## Privileged relying-party factor requirements",
             "Only after that gate succeeds",

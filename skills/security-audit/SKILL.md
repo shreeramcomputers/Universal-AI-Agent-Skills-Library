@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "3.9.0"
+  version: "4.0.0"
 ---
 ## Mandatory interaction contract
 
@@ -87,6 +87,17 @@ For each surface record:
 - Positive and negative tests, direct-request/bypass checks, evidence revision and uncovered limitations.
 
 Do not assume a page is safe because it is absent from navigation or a service is safe because it has no visible UI. Public content must remain public when intended but must not disclose private data or secrets. 2FA/CAPTCHA are risk- and identity-dependent controls, not blanket substitutes for this per-surface baseline.
+
+## Sensitive-field clipboard and autofill audit
+
+When manual-entry-only fields exist, inventory every rendering and submission path (web, native, mobile, API and alternate/legacy forms) and verify the owner-defined field classification.
+
+- Test copy/cut/paste, context menu, keyboard shortcuts, drag/drop, paste/drop `beforeinput`, browser autofill, password-manager autofill and OS OTP suggestions on supported clients.
+- Verify that suppression is field-scoped, does not interfere with ordinary fields, and does not disable screen readers, keyboard navigation, switch/voice input or other approved accessible alternatives.
+- Confirm no clipboard API reads, hidden clipboard capture, sensitive values in URLs/history, browser storage, logs, analytics, crash reports, telemetry or AI context.
+- Test direct API submissions separately. State accurately that server-side code cannot reliably distinguish typed input from pasted input; verify the actual authentication/authorization purpose server-side instead.
+- Test CAPTCHA human answers separately from provider-generated challenge tokens; verify provider tokens are server-checked, short-lived, single-use, action/host-bound and never logged.
+- Record client/version, exact tests, PASS/FAIL/NOT TESTED/BLOCKED/UNVERIFIED, bypasses and residual limits. Never report clipboard blocking as absolute protection.
 
 ## Findings and remediation
 11. Each finding must include evidence, affected component/version, preconditions, impact, severity rationale, safe reproduction steps, remediation, regression test, and confidence.
