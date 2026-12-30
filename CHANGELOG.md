@@ -2,6 +2,9 @@
 
 ## 4.7.0 — 2026-12-27
 
+- Added field-scoped manual-entry-only sensitive-input controls to Universal Template 3.8.0, GLOBAL_RULES 5.2.0, Authentication and Session Security 4.0.0, Security Audit 4.0.0, and Frontend UI Engineering 3.4.0. Covers clipboard shortcuts/events, drag/drop, supported autofill suppression, secret-safe handling, CAPTCHA token distinction, accessible alternatives and explicit browser/OS bypass limitations; no new compliance control ID was added.
+- Aligned template compliance schema, registry, migration, validator, example, engine guide and regression tests to Template 3.8.0 after the prior PR's version-alignment check failed.
+
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.8.0 with a mandatory zero-regression and backward-compatibility contract for existing-system upgrades, refactors, shared components, dependencies, APIs and database changes. Requires baseline behavior/dependency inventory, additive compatible changes by default, explicit approval for breaking changes/removals, before/after regression evidence, exact-artifact verification, and a stop/revert/fix gate for known regressions.
 - Strengthened existing regression/release verification requirements; no new independent compliance control ID is introduced. Existing control registry/schema remain unchanged. This is a public engineering-standard update only; no application deployment or production changes are implied.
 
