@@ -3,7 +3,7 @@ name: security-audit
 description: Audit explicitly authorized source code, APIs, databases, mobile apps, and deployments using evidence-based defensive methods.
 license: CC-BY-4.0
 metadata:
-  version: "4.0.0"
+  version: "4.0.1"
 ---
 ## Mandatory interaction contract
 
@@ -92,8 +92,8 @@ Do not assume a page is safe because it is absent from navigation or a service i
 
 When manual-entry-only fields exist, inventory every rendering and submission path (web, native, mobile, API and alternate/legacy forms) and verify the owner-defined field classification.
 
-- Test copy/cut/paste, context menu, keyboard shortcuts, drag/drop, paste/drop `beforeinput`, browser autofill, password-manager autofill and OS OTP suggestions on supported clients.
-- Verify that suppression is field-scoped, does not interfere with ordinary fields, and does not disable screen readers, keyboard navigation, switch/voice input or other approved accessible alternatives.
+- Test copy/cut/paste, context menu, keyboard shortcuts, drag/drop, paste/drop `beforeinput` and OS OTP suggestions on classified non-password fields. Separately verify that password-manager/browser credential generation, save, autofill, copy and paste remain functional on password fields.
+- Verify that suppression is field-scoped, password fields are exempt, password managers remain functional, ordinary fields are unaffected, and screen readers, keyboard navigation, switch/voice input and other approved accessible alternatives continue working.
 - Confirm no clipboard API reads, hidden clipboard capture, sensitive values in URLs/history, browser storage, logs, analytics, crash reports, telemetry or AI context.
 - Test direct API submissions separately. State accurately that server-side code cannot reliably distinguish typed input from pasted input; verify the actual authentication/authorization purpose server-side instead.
 - Test CAPTCHA human answers separately from provider-generated challenge tokens; verify provider tokens are server-checked, short-lived, single-use, action/host-bound and never logged.
