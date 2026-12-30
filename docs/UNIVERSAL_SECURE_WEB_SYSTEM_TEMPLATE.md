@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.8.0  
+**Version:** 3.8.1  
 **Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -990,16 +990,16 @@ Treat AI crawlers, autonomous agents, browser-use agents, scrapers and generic a
 
 ### 12.8.3 Sensitive-field manual-entry and clipboard controls
 
-For fields explicitly classified by the data inventory as **manual-entry-only**, the product policy is to require the person to enter the value into the intended field rather than copying, cutting, pasting, dragging, dropping or using autofill. Apply this to CAPTCHA answers entered by a person, OTPs, TOTP values, security PINs, recovery codes, passwords, API keys/secrets and designated identity/financial/customer-sensitive fields when the owner has selected this policy. Apply it consistently to create, edit, verify, recovery, confirmation and re-entry forms.
+For fields explicitly classified by the data inventory as **manual-entry-only**, the product policy is to require the person to enter the value into the intended field rather than copying, cutting, pasting, dragging, dropping or using autofill. Apply this to CAPTCHA answers entered by a person, OTPs, TOTP values, security PINs, recovery codes, API keys/secrets and designated identity/financial/customer-sensitive fields when the owner has selected this policy. **Password fields are explicitly excluded:** users may use browser credential managers and password managers to generate, save, autofill, copy and paste passwords. Do not suppress password-manager or browser credential autofill on password fields. Apply the manual-entry policy consistently to the applicable create, edit, verify, recovery, confirmation and re-entry forms, excluding password fields.
 
 - Define a stable field classification (for example `manual_entry_only`) in the server-owned form/schema contract. Do not infer it solely from a label, CSS class, field name or client-supplied flag. Keep the policy purpose- and route-specific; do not apply it to ordinary text, public search or accessible assistive-technology workflows without a justified need.
 - On supported web clients, add best-effort blocking for `copy`, `cut`, `paste`, `drop`, `dragstart`, context-menu actions and clipboard keyboard shortcuts (including platform variants). Prevent cancellable `beforeinput` events with `insertFromPaste` or `insertFromDrop`. Apply selection restrictions only to the classified control, not the whole page.
-- Set appropriate field hints such as `autocomplete="off"`, `autocapitalize="off"` and `spellcheck="false"` where applicable. Disable password-manager, browser credential and OS OTP autofill only through documented, supported, field-scoped mechanisms when available; vendor-specific attributes are hints, not guarantees. Verify actual behavior on the supported browser/device matrix.
+- Set appropriate field hints such as `autocomplete="off"`, `autocapitalize="off"` and `spellcheck="false"` where applicable to classified non-password fields. Suppress browser/OS OTP autofill only through documented, supported, field-scoped mechanisms when available; vendor-specific attributes are hints, not guarantees. **Never disable or suppress password-manager/browser credential autofill on password fields**; preserve password generation, saving, filling, copy and paste. Verify behavior on the supported browser/device matrix.
 - Do not read the user's clipboard, request clipboard permissions, poll clipboard contents, or transmit clipboard data. Do not use hidden fields or covert techniques to capture clipboard contents.
 - Keep sensitive values out of URLs, query strings, browser history, analytics, telemetry, crash reports, logs, screenshots and AI prompts unless a separately approved, minimized processing flow requires a protected transfer. Never echo the value in validation errors.
 - Treat CAPTCHA user answers and provider-generated challenge tokens as different data. A person may manually solve an interactive challenge, but provider-generated verification tokens are machine artifacts: keep them short-lived, single-use, server-verified and out of logs/URLs; never ask a person to type a provider token.
 - Server-side verification remains authoritative for the actual security purpose: OTP/PIN verification, expiry, single-use atomic consumption, replay prevention, attempt throttling, session/purpose binding, CAPTCHA provider verification and authorization. A server generally cannot prove whether a submitted value was typed or pasted; do not claim server-side manual-entry enforcement.
-- Provide accessible alternatives and test keyboard-only, screen reader, switch input, voice input, zoom, mobile and low-bandwidth use. Do not break password managers globally or disable assistive technology as a side effect. If strict manual entry conflicts with an accessibility requirement, use an approved accessible equivalent that preserves assurance.
+- Provide accessible alternatives and test keyboard-only, screen reader, switch input, voice input, zoom, mobile and low-bandwidth use. Password fields remain outside this restriction, and password managers must continue to work normally for them. Do not disable assistive technology as a side effect. If strict manual entry on another classified field conflicts with an accessibility requirement, use an approved accessible equivalent that preserves assurance.
 - Document the residual limitation: browser events and attributes cannot stop every extension, developer tool, OS-level automation, virtual keyboard, accessibility service, external camera/OCR or compromised client. This is a friction/privacy control, not a cryptographic boundary or proof of human typing.
 
 ### 12.9 Security headers and transport
@@ -1302,7 +1302,8 @@ All relevant tests must be recorded against the exact source commit and environm
 - Prompt preview/copy triggers provider execution, or a repeated execute action sends duplicate provider requests.
 - Duplicate webhook/payment/action, race condition and partial failure.
 - Expired/reused OTP, too many sends/attempts and failed email delivery.
-- Manual-entry-only sensitive field accepts copy/cut/paste, drag/drop, browser/password-manager autofill or platform OTP autofill contrary to the declared client policy; test keyboard, context-menu, mobile and assistive-technology paths.
+- A classified non-password manual-entry-only field accepts copy/cut/paste, drag/drop or platform OTP autofill contrary to its declared client policy; test keyboard, context-menu, mobile and assistive-technology paths.
+- A password field has password-manager/browser credential generation, save, autofill, copy or paste disabled or broken; verify that these password-manager features remain available.
 - Privileged sign-in without the required MFA factor; partial-session access to protected routes; MFA downgrade or bypass through SSO, bootstrap, API, deep-link or refresh paths.
 - MFA factor enrollment/replacement/disable/recovery without recent authentication, owner notification, one-time recovery protection or required session/device revocation.
 - CAPTCHA missing, forged, expired, replayed, wrong-action, wrong-host or provider-verification-timeout tokens; client-side success flag bypass.

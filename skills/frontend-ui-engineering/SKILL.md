@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Design and implement coherent, production-ready web interfaces and design systems. Use for pages, dashboards, forms, navigation, responsive layouts, and UI refactoring.
 license: CC-BY-4.0
 metadata:
-  version: "3.4.0"
+  version: "3.4.1"
 ---
 ## Mandatory interaction contract
 
@@ -71,7 +71,7 @@ A static screenshot is not proof of responsive or interactive correctness.
 For fields explicitly classified by the trusted form schema as manual-entry-only:
 
 - Add field-scoped, best-effort handlers for copy, cut, paste, drop, dragstart, context menu and clipboard keyboard shortcuts; cancel paste/drop `beforeinput` where supported.
-- Use appropriate autocomplete/autofill suppression hints and verify actual browser, password-manager, mobile OS and OTP suggestion behavior. Attributes and vendor hints are not universal enforcement.
+- Use appropriate autofill suppression hints only on classified non-password fields and verify browser, mobile OS and OTP suggestion behavior. Password fields are exempt: preserve password-manager/browser credential generation, save, autofill, copy and paste. Attributes and vendor hints are not universal enforcement.
 - Never access clipboard contents or request clipboard permission. Do not store sensitive field values in local/session storage or expose them through analytics, URLs, logs, errors or AI prompts.
 - Keep restrictions limited to classified controls. Preserve normal copy/paste elsewhere and provide keyboard/screen-reader/voice/switch-input alternatives.
 - Distinguish human-entered CAPTCHA answers from provider-generated challenge tokens. Do not ask users to manually enter provider tokens.

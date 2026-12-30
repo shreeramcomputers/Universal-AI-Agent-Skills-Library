@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "4.0.0"
+  version: "4.0.1"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -65,15 +65,15 @@ Apply [`../../SKILL_RULES.md`](../../SKILL_RULES.md) §1 in full. The complete w
 
 ## Sensitive-field manual-entry policy
 
-For owner-classified manual-entry-only fields (passwords, OTP/TOTP, PINs, recovery codes, API keys/secrets, human-entered CAPTCHA answers and designated identity/financial/customer-sensitive fields):
+For owner-classified manual-entry-only fields (OTP/TOTP, PINs, recovery codes, API keys/secrets, human-entered CAPTCHA answers and designated identity/financial/customer-sensitive fields): password fields are excluded; preserve browser credential managers and password managers, including password generation, save, autofill, copy and paste.
 
 - Declare the classification in the trusted server-owned form contract; never trust a client-supplied flag.
 - Apply best-effort field-scoped blocking for copy/cut/paste, drag/drop, context menu and clipboard keyboard shortcuts; reject cancellable paste/drop `beforeinput` operations.
-- Set supported autocomplete/autofill suppression hints and test browser, password-manager, OS OTP and mobile behavior. These hints are not guarantees; do not claim all clients obey them.
+- Set supported autofill suppression hints only on classified non-password fields and test browser, OS OTP and mobile behavior. Do not suppress password-manager or browser credential autofill on password fields. These hints are not guarantees; do not claim all clients obey them.
 - Do not read/request clipboard data or log, echo, URL-encode, persist in browser storage, or send sensitive values to analytics/AI prompts.
 - Keep provider-generated CAPTCHA tokens distinct from human-entered challenge answers.
 - Continue to enforce OTP/PIN verification, expiry, atomic one-time use, purpose/session binding, replay protection, attempt limits and authorization on the server. The server cannot reliably determine whether a value was typed or pasted.
-- Test keyboard-only and assistive-technology alternatives. Do not disable password managers globally; any field-scoped suppression must be owner-approved and its usability/security trade-off documented.
+- Test keyboard-only and assistive-technology alternatives. Keep password managers fully available on password fields. Any autofill suppression on other classified fields must be owner-approved and its usability/security trade-off documented.
 - Record residual risk: browser extensions, developer tools, OS automation, virtual keyboards and accessibility services may bypass or require exceptions.
 
 ## MFA/TOTP provisioning transport

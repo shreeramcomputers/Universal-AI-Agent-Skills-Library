@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.7.0 | **AI Repository Context Version:** 1.22.0 | **Context updated:** 2026-12-26  
+**Repository version:** 4.7.1 | **AI Repository Context Version:** 1.22.1 | **Context updated:** 2026-12-30  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.2.0 | **SKILL_RULES:** 5.10.0
+**GLOBAL_RULES:** 5.2.1 | **SKILL_RULES:** 5.10.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -27,7 +27,7 @@ For any system that has pages, screens, routes, APIs, forms, files, webhooks, ca
 
 ## Mandatory manual-entry-only sensitive-field gate
 
-When a system contains owner-classified manual-entry-only fields, apply the field-scoped clipboard/autofill policy in GLOBAL_RULES 5.2.0, Universal Template 3.8.0 §12.8.3, and the Authentication, Frontend UI and Security Audit Skills. Treat browser blocking as best-effort friction only; verify sensitive values server-side for their actual purpose and never claim that the server can prove a value was typed. Keep accessible alternatives and do not read clipboard contents.
+When a system contains owner-classified manual-entry-only fields, apply the field-scoped clipboard policy in GLOBAL_RULES 5.2.1, Universal Template 3.8.1 §12.8.3, and the Authentication, Frontend UI and Security Audit Skills. Password fields are expressly excluded; preserve password-manager/browser credential generation, saving, autofill, copy and paste. For other classified fields, treat browser blocking as best-effort friction only; verify values server-side for their actual purpose and never claim that the server can prove a value was typed. Keep accessible alternatives and do not read clipboard contents.
 
 ## Mandatory Android extension engineering first-read gate
 
