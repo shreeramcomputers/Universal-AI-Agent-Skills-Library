@@ -1,12 +1,16 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.7.1 | **AI Repository Context Version:** 1.22.1 | **Context updated:** 2026-12-30  
+**Repository version:** 4.7.2 | **AI Repository Context Version:** 1.22.2 | **Context updated:** 2026-12-30  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.2.1 | **SKILL_RULES:** 5.10.0
+**GLOBAL_RULES:** 5.2.2 | **SKILL_RULES:** 5.10.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
 **Repository purpose:** Public, reusable AI agent skills and shared operating rules.
+
+## Mandatory critical-thinking and idea-evaluation rule
+
+For proposals, plans, architecture, product/business ideas, technology choices and consequential recommendations, apply GLOBAL_RULES.md Section 2.1. Evaluate independently rather than agreeing by default; distinguish facts from assumptions; surface evidence, counterarguments, risks and better alternatives; and use calibrated /10 ratings only when useful. Do not score routine questions or straightforward tasks. For website/system decisions, also apply Section 1.3 of the Universal Secure Web System Template. A score never replaces approval, security gates, evidence or regression testing.
 
 ## Mandatory website/system first-read gate
 

@@ -97,6 +97,22 @@ Minimum change record:
 
 ---
 
+
+### 1.3 Critical thinking and idea evaluation
+
+For project proposals, architecture choices, feature requests, technology selections, implementation plans and scope trade-offs, apply the shared Critical thinking and idea evaluation protocol in the public library's GLOBAL_RULES.md. Do not treat this as a reason to delay straightforward execution or to score every routine request.
+
+Before recommending a material project decision:
+- Confirm the intended outcome, current baseline, constraints, dependencies and acceptance criteria.
+- Distinguish verified repository/runtime evidence, owner-approved decisions, user-provided claims, assumptions, estimates and unknowns.
+- Test both the strongest supporting argument and the strongest counterargument. Do not agree automatically or invent criticism.
+- Assess applicable user value, technical feasibility, compatibility, security/privacy, legal or platform constraints, total lifecycle cost, operations, scalability and reversibility.
+- When a score helps compare options, provide a calibrated score out of 10 with explicit criteria, confidence and evidence gaps. Mark evidence-limited scores provisional; do not imply mathematical certainty or use a high average to conceal a critical blocker.
+- Recommend a better option or a small validation experiment, state trade-offs, and identify the next decision/action.
+- For existing systems, preserve the zero-regression and owner-approval requirements in Section 1.2. A high idea score does not authorize implementation, production deployment, data migration or a breaking change.
+
+**Rating calibration:** 1–2 fundamentally weak/unsafe; 3–4 major unresolved weaknesses; 5–6 plausible but incomplete; 7–8 strong with manageable gaps; 9 excellent with minor residual gaps; 10 exceptional and supported by strong evidence across all material dimensions. Use NOT SCORABLE when a meaningful score cannot be justified. Ratings are decision aids, not guarantees.
+
 ## 2. Universal first-read and repository operating protocol
 
 ### 2.1 This document must be read first
