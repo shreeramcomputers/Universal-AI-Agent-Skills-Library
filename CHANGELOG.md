@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.7.1 — 2026-12-30
+
+- Clarified the manual-entry-only policy: password fields are explicitly excluded so users can use password managers and browser credential managers for password generation, saving, autofill, copy and paste. Manual-entry restrictions continue to apply only to the separately classified non-password fields.
+- Updated template, global rules, authentication, frontend and security-audit guidance and regression expectations to preserve password-manager functionality.
+
 ## 4.7.0 — 2026-12-27
 
 - Added field-scoped manual-entry-only sensitive-input controls to Universal Template 3.8.0, GLOBAL_RULES 5.2.0, Authentication and Session Security 4.0.0, Security Audit 4.0.0, and Frontend UI Engineering 3.4.0. Covers clipboard shortcuts/events, drag/drop, supported autofill suppression, secret-safe handling, CAPTCHA token distinction, accessible alternatives and explicit browser/OS bypass limitations; no new compliance control ID was added.
