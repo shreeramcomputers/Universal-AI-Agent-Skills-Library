@@ -1,6 +1,6 @@
 # Global Rules for Universal AI Agent Skills Library
 
-**Version:** 5.2.0  
+**Version:** 5.2.1  
 **Applies to:** Every Skill, agent workflow, repository tool, and shared library process.  
 **Rule status:** Mandatory. These rules supplement and never override higher-priority system, platform, legal, safety, or explicitly applicable organizational requirements.
 
@@ -82,7 +82,7 @@ Apply instructions in this order, subject to the actual authority and scope of e
 
 ## 6.1 Sensitive-field manual-entry policy
 
-When a product owner classifies a field as manual-entry-only, require best-effort field-scoped blocking of copy, cut, paste, drag/drop, clipboard shortcuts and supported browser/password-manager/OS autofill. Apply the declared policy to OTP/TOTP, PIN, recovery code, password, API secret/key, human-entered CAPTCHA answers and designated identity/financial/customer-sensitive fields. Do not read, request or transmit clipboard contents. Keep provider-generated CAPTCHA tokens distinct from human answers.
+When a product owner classifies a field as manual-entry-only, require best-effort field-scoped blocking of copy, cut, paste, drag/drop, clipboard shortcuts and supported browser/password-manager/OS autofill. Apply the declared policy to OTP/TOTP, PIN, recovery code, API secret/key, human-entered CAPTCHA answers and designated identity/financial/customer-sensitive fields. **Password fields are excluded:** preserve browser credential managers and password managers, including password generation, save, autofill, copy and paste. Do not read, request or transmit clipboard contents. Keep provider-generated CAPTCHA tokens distinct from human answers.
 
 This is a client-side friction control, not a security boundary: browsers, extensions, OS automation, developer tools and assistive technologies may bypass or require alternatives. Never claim universal prevention or server-side proof of manual typing. Keep actual verification, authorization, expiry, replay protection, throttling, session binding and secret redaction server-side. Test supported browsers/devices and accessible alternatives. Do not globally disable password managers or assistive technology unless the owner explicitly approves the field-specific trade-off and the implementation remains accessible.
 
