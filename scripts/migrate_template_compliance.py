@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely migrate schema 1.0.0, 1.1.0 or 1.2.0 manifests to template 3.8.1."""
+"""Safely migrate schema 1.0.0, 1.1.0 or 1.2.0 manifests to template 3.9.0."""
 from __future__ import annotations
 
 import argparse
@@ -13,8 +13,8 @@ from yaml.tokens import AliasToken, AnchorToken, TagToken
 from validate_template_compliance import UniqueKeyLoader
 
 SCHEMA_VERSION = "1.2.0"
-TEMPLATE_VERSION = "3.8.1"
-REGISTRY_VERSION = "1.5.0"
+TEMPLATE_VERSION = "3.9.0"
+REGISTRY_VERSION = "1.6.0"
 SOURCE_SCHEMA_VERSIONS = {"1.0.0", "1.1.0", "1.2.0"}
 NEW_CONTROLS = [
     "DEPENDENCY-FIRST-DISCOVERY",
@@ -26,6 +26,7 @@ NEW_CONTROLS = [
     "AUTH-ASSURANCE-BOT-DEFENSE",
     "PAGE-SURFACE-SECURITY-COVERAGE",
     "BOT-AUTOMATION-DEFENSE",
+    "USER-ACCOUNT-LIFECYCLE-ERASURE",
 ]
 
 
@@ -75,7 +76,7 @@ def migrate_manifest(old: dict) -> dict:
                 "id": control_id,
                 "status": "UNVERIFIED",
                 "owner": "unassigned",
-                "reason": "Control absent from the source manifest; assess the actual project under template 3.8.1 before assigning a result.",
+                "reason": "Control absent from the source manifest; assess the actual project under template 3.9.0 before assigning a result.",
                 "evidence": [],
             })
     return result

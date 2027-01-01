@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.5.0",
-  "template_version": "3.8.1",
+  "registry_version": "1.6.0",
+  "template_version": "3.9.0",
   "controls": [
     {
       "id": "ARCH-BASELINE",
@@ -203,6 +203,12 @@
     {
       "id": "AI-MEMORY-PRIVACY",
       "title": "Project/tenant isolation and memory poisoning protection",
+      "applicability": "conditional",
+      "severity": "critical"
+    },
+    {
+      "id": "USER-ACCOUNT-LIFECYCLE-ERASURE",
+      "title": "Account lifecycle, seven-day recovery and verified end-to-end data erasure",
       "applicability": "conditional",
       "severity": "critical"
     }

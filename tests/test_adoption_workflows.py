@@ -122,7 +122,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
     def test_privileged_relying_party_factor_is_distinct_from_central_mfa(self):
         auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
         guide = (ROOT / "docs/CENTRAL_IDENTITY_AND_ACCESS_ARCHITECTURE.md").read_text(encoding="utf-8")
-        self.assertIn('version: "4.0.1"', auth)
+        self.assertIn('version: "4.1.0"', auth)
         self.assertIn("password fields are excluded", auth)
         self.assertIn("preserve browser credential managers and password managers", auth)
         for phrase in (
@@ -145,6 +145,18 @@ class AdoptionWorkflowTests(unittest.TestCase):
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, guide)
+
+    def test_account_deletion_requires_verified_recovery_lifecycle(self):
+        auth = (ROOT / "skills/authentication-and-session-security/SKILL.md").read_text(encoding="utf-8")
+        template = (ROOT / "docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md").read_text(encoding="utf-8")
+        registry = json.loads((ROOT / "schemas/template-compliance-controls.json").read_text(encoding="utf-8"))
+        self.assertIn("## Account deletion and recovery lifecycle", auth)
+        self.assertIn("Seven-day recovery", auth)
+        self.assertIn("already verified primary email", auth)
+        self.assertIn("## 38. User data rights, account lifecycle and privacy operations", template)
+        self.assertIn("USER-ACCOUNT-LIFECYCLE-ERASURE", {item["id"] for item in registry["controls"]})
+        self.assertEqual(registry["template_version"], "3.9.0")
+        self.assertEqual(registry["registry_version"], "1.6.0")
 
     def test_evidence_ledger_states_and_catalogue_route(self):
         skill = (ROOT / "skills/incremental-verification-and-evidence-ledger/SKILL.md").read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 schema_version: "1.2.0"
-template_version: "3.8.1"
-registry_version: "1.5.0"
+template_version: "3.9.0"
+registry_version: "1.6.0"
 project:
   id: "example-project"
   source_revision: "REPLACE_WITH_EXACT_COMMIT"
@@ -208,4 +208,9 @@ controls:
     status: "NOT_APPLICABLE"
     owner: "unassigned"
     reason: "This synthetic example has no AI/agent memory or multi-tenant retrieval workflow."
+    evidence: []
+  - id: "USER-ACCOUNT-LIFECYCLE-ERASURE"
+    status: "NOT_RUN"
+    owner: "unassigned"
+    reason: "Conditional: assess whether this product supports human accounts; if so verify the account-specific deletion preview, password + verified-email OTP + required MFA, seven-day recovery, purge concurrency, downstream propagation, backup expiry and legal-retention exceptions."
     evidence: []
