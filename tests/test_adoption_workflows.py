@@ -151,7 +151,7 @@ class AdoptionWorkflowTests(unittest.TestCase):
         template = (ROOT / "docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md").read_text(encoding="utf-8")
         registry = json.loads((ROOT / "schemas/template-compliance-controls.json").read_text(encoding="utf-8"))
         self.assertIn("## Account deletion and recovery lifecycle", auth)
-        self.assertIn("seven-day recovery", auth)
+        self.assertIn("Seven-day recovery", auth)
         self.assertIn("already verified primary email", auth)
         self.assertIn("## 38. User data rights, account lifecycle and privacy operations", template)
         self.assertIn("USER-ACCOUNT-LIFECYCLE-ERASURE", {item["id"] for item in registry["controls"]})
