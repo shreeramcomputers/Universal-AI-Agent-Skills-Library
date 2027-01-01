@@ -15,6 +15,13 @@
 
 ## Unreleased
 
+## 4.8.0 — 2027-01-01
+
+- Upgraded the Universal Secure Web System & Website Engineering Template to 3.9.0 with a complete account lifecycle and data-erasure standard: account-specific impact preview, password plus verified-email OTP and existing required MFA, immediate session/token revocation, seven-day recovery, atomic recovery-versus-purge protection, idempotent downstream deletion, backup-expiry transparency and lawful-retention exceptions.
+- Added conditional critical compliance control `USER-ACCOUNT-LIFECYCLE-ERASURE`; compliance registry is now 1.6.0 with 35 controls. Kept schema structure at 1.2.0 while aligning template/registry version constants, migration, validator, example and regression tests.
+- Updated Authentication and Session Security to 4.1.0 and GLOBAL_RULES to 5.3.0. Documentation and reusable policy only; no application database, production account or live service was modified or deployed.
+
+
 ## 4.6.0 — 2026-12-26
 
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.7.0 with schema-driven adaptive intake and deterministic prompt assembly, including conditional fields, stale-answer clearing, bounded untrusted file intake, preview/edit/copy separation and explicit provider execution.

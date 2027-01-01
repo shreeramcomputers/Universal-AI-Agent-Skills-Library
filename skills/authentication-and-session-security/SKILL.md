@@ -3,7 +3,7 @@ name: authentication-and-session-security
 description: Design, implement, and audit account authentication, MFA, OTP, recovery, sessions, device trust, and authorization.
 license: CC-BY-4.0
 metadata:
-  version: "4.0.1"
+  version: "4.1.0"
   collection: "universal-ai-agent-skills-library"
 ---
 ## Mandatory interaction contract
@@ -99,6 +99,22 @@ Apply a route/action assurance matrix, not a single global checkbox:
 - Do not apply browser CAPTCHA to machine APIs, signed webhooks or service clients. Use scoped credentials, request signatures/mTLS where supported, replay controls and per-client quotas instead.
 
 Test positive and negative paths for missing/wrong/stale/replayed factors, SSO bypasses, partial sessions, factor replacement/recovery, wrong CAPTCHA action/host, expired/replayed tokens, provider outage, accessibility and API clients that must not receive browser challenges.
+
+## Account deletion and recovery lifecycle
+
+Use this workflow whenever an authenticated human account can be deleted. Treat deletion as a high-impact operation, not a profile preference toggle.
+
+1. **Inventory first:** build a server-derived, account-scoped preview of profile fields, content, uploads, conversations, AI memory/RAG/embeddings, exports, connected apps, tokens, billing/transaction records, audit records and downstream processors. For each category show DELETE, ANONYMIZE, RETAIN-BY-LAW, EXPIRE-LATER or PROCESSOR-PENDING, with reason and expected timing. Never expose another tenant's records or raw secrets.
+2. **Explain consequences:** distinguish temporary deactivation, seven-day pending deletion and completed permanent deletion. Display the exact recovery deadline and timezone. Warn that successfully purged data cannot be restored through the application; disclose backups, legal holds and downstream retention exceptions.
+3. **Step-up proof:** require fresh server-side verification of the current password and a new short-lived, unpredictable, single-use email OTP sent only to the already verified primary email. Bind OTP to account, deletion request, purpose, session generation and expiry. Apply existing required MFA in addition; email OTP is not a replacement for privileged MFA. Throttle resend/attempts and reject replay or wrong-purpose proofs.
+4. **Accept pending request:** require explicit final confirmation, CSRF protection, authorization, idempotency and atomic state transition. Revoke sessions, refresh/API tokens, device grants and delegated credentials immediately; block normal sign-in while pending.
+5. **Seven-day recovery:** keep primary data intact during the recovery window. Recovery requires fresh password + purpose-bound email OTP + required MFA. Atomically change `DELETION_PENDING` to `ACTIVE`, cancel purge work, rotate sessions and notify the owner. A worker must re-check state and deadline before every destructive batch.
+6. **Finalization:** after the deadline, atomically enter `FINALIZING`. Run bounded, resumable, idempotent jobs with durable progress, locks, retries and per-target reconciliation. Re-check request ID, account state, deadline and legal holds before each batch.
+7. **Propagation:** cover databases, file/object storage, AI memory, RAG chunks, embeddings, vector/search indexes, caches, analytics, exports, logs, email providers, connected apps and subprocessors. Track acknowledgements and report unavailable targets honestly.
+8. **Backups and legal retention:** document backup expiry and prevent tombstoned data from being restored into active service. Cryptographic erasure is acceptable only after verifying key isolation, key backups, replicas and restore compatibility. Retain records only where a current legal/contractual obligation applies.
+9. **Audit and completion:** store minimal metadata for request, proof outcome, deadline, processing status and exception; never log password, OTP, token or deleted payload. Mark `DELETED` only after required targets are reconciled or an approved exception is documented.
+
+Required negative/concurrency tests: wrong or stale password, wrong/expired/replayed OTP, wrong purpose/session/account, resend flood, cross-tenant IDOR, missing MFA, recovery racing with finalization, delayed stale worker after recovery, duplicate worker retry, partial processor outage, legal hold, backup restore and downstream deletion acknowledgement failure.
 
 ## Output
 

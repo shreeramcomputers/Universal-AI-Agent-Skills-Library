@@ -1,8 +1,8 @@
 # Universal AI Agent Skills Library — Index
 
-**Repository version:** 4.7.1 | **AI Repository Context Version:** 1.22.1 | **Context updated:** 2026-12-30  
+**Repository version:** 4.8.0 | **AI Repository Context Version:** 1.23.0 | **Context updated:** 2026-12-30  
 **Catalogue version:** 4.5.3 | **Skills listed:** 48  
-**GLOBAL_RULES:** 5.2.1 | **SKILL_RULES:** 5.10.0
+**GLOBAL_RULES:** 5.3.0 | **SKILL_RULES:** 5.10.0
 
 > The AI Repository Context Version identifies this index's AI onboarding, routing, privacy-boundary, and synchronization instructions. It is separate from the Skills catalogue/release version. Increment it when those instructions or the repository's AI-facing structure materially change. On every initialization, record this version and the latest inspected commit SHA.
 
@@ -23,11 +23,15 @@ For every task that creates, upgrades, audits, redesigns, maintains, or deploys 
 
 ## Mandatory authentication assurance and anti-automation gate
 
-For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.2.0 and SKILL_RULES 5.10.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.8.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Keep search, fetch-agent, autonomous-agent and training-crawler permissions separate; deny training crawlers unless explicitly owner-approved, and never trust User-Agent or robots.txt as authorization. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Apply advanced LLM/agent containment (scoped tools, independent authorization, RAG/memory isolation, human approval, bounded use and adversarial testing) where AI features exist. Read the full `security-audit` Skill for complete coverage.
+For any system that has pages, screens, routes, APIs, forms, files, webhooks, callbacks or background jobs, follow GLOBAL_RULES 5.3.0 and SKILL_RULES 5.10.0. Inventory every entry point and assign a security policy, owner and tests. For websites/web systems, use Universal Template 3.9.0 as the implementation baseline. Public pages stay public when intended but must still protect data, render safely and use appropriate headers/cache/abuse controls. Keep search, fetch-agent, autonomous-agent and training-crawler permissions separate; deny training crawlers unless explicitly owner-approved, and never trust User-Agent or robots.txt as authorization. Do not force login, MFA or CAPTCHA on every public page; enforce MFA/step-up for privileged/high-impact identities/actions and adaptive CAPTCHA for suspicious human abuse. Apply advanced LLM/agent containment (scoped tools, independent authorization, RAG/memory isolation, human approval, bounded use and adversarial testing) where AI features exist. Read the full `security-audit` Skill for complete coverage.
 
 ## Mandatory manual-entry-only sensitive-field gate
 
-When a system contains owner-classified manual-entry-only fields, apply the field-scoped clipboard policy in GLOBAL_RULES 5.2.1, Universal Template 3.8.1 §12.8.3, and the Authentication, Frontend UI and Security Audit Skills. Password fields are expressly excluded; preserve password-manager/browser credential generation, saving, autofill, copy and paste. For other classified fields, treat browser blocking as best-effort friction only; verify values server-side for their actual purpose and never claim that the server can prove a value was typed. Keep accessible alternatives and do not read clipboard contents.
+When a system contains owner-classified manual-entry-only fields, apply the field-scoped clipboard policy in GLOBAL_RULES 5.3.0, Universal Template 3.9.0 §12.8.3, and the Authentication, Frontend UI and Security Audit Skills. Password fields are expressly excluded; preserve password-manager/browser credential generation, saving, autofill, copy and paste. For other classified fields, treat browser blocking as best-effort friction only; verify values server-side for their actual purpose and never claim that the server can prove a value was typed. Keep accessible alternatives and do not read clipboard contents.
+
+## Mandatory account lifecycle and deletion gate
+
+For every product with human accounts, apply Universal Template 3.9.0 §38 and the Authentication and Session Security Skill 4.1.0. Show a server-derived account-specific data inventory and consequences before confirmation; require fresh current-password verification, a purpose-bound single-use OTP to the already verified email, and any existing required MFA. Keep primary data intact during the seven-day recovery window, revoke sessions/tokens on acceptance, and make recovery atomic against delayed purge workers. After the deadline, use idempotent, resumable deletion across primary stores, files, AI memory/RAG, indexes, caches, processors and connected services. Disclose backup expiry and lawful retention; never claim universal immediate erasure without evidence. The new conditional critical compliance control is `USER-ACCOUNT-LIFECYCLE-ERASURE`.
 
 ## Mandatory Android extension engineering first-read gate
 

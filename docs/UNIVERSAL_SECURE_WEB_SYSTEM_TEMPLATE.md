@@ -1,7 +1,7 @@
 # Universal Secure Web System & Website Engineering Template
 
 **Document type:** Universal first-read architecture, compliance and implementation master standard  
-**Version:** 3.8.1  
+**Version:** 3.9.0  
 **Prepared:** 22 December 2026  
 **Scope:** Vendor-neutral; reusable by individuals, businesses, agencies, teams and organizations  
 **Use:** Mandatory first-read baseline for every existing-system upgrade **or** genuinely new website/system  
@@ -647,6 +647,7 @@ Do not force every legal page into every product. Page requirement depends on th
 - Active sessions/devices and sign-out/revocation controls where supported.
 - Security notices, recovery and account disablement process.
 - Consent and notification preferences where the product needs them.
+- Data access/export, account deactivation and account deletion with an itemized impact preview, fresh re-authentication, recovery deadline and completion status where accounts are supported.
 
 Never expose whether an email/phone/account exists through recovery responses. Do not invent MFA behavior or reuse one application's challenge/session as another application's proof.
 
@@ -1281,6 +1282,7 @@ All relevant tests must be recorded against the exact source commit and environm
 | Accessibility | Keyboard, focus, landmarks, labels, contrast, screen-reader announcements, reduced motion |
 | Performance | Core route response, query count, bundle and image size, bounded payloads |
 | Recovery | Backup restore, failed migration recovery, provider outage, interrupted file write, RPO/RTO exercise |
+| Account lifecycle | Account-specific deletion inventory, password + verified-email OTP + required MFA, seven-day recovery, stale-worker race, idempotent purge, downstream propagation, legal hold and backup-expiry behavior |
 | AI search readiness | Crawl/index eligibility, crawler policy, rendered content, canonical/sitemap, structured data, content evidence and analytics instrumentation |
 | Compatibility | Supported browser/OS/device matrix, assistive technology and localized content |
 | Compliance manifest | Schema, control coverage, evidence path/hash integrity, expiry and strict-gate behavior |
@@ -2037,16 +2039,24 @@ Track separate measures; do not combine them into a fabricated AI SEO score:
 - Verify monitoring, backups, restore, alerts and support contacts after material infrastructure changes.
 - Keep a maintenance log with date, scope, evidence, owner and follow-up actions.
 
-## 38. User data rights and privacy operations
+## 38. User data rights, account lifecycle and privacy operations
 
-- Provide a clear process for data access, correction, export, deletion and consent withdrawal where applicable.
-- Verify requester identity proportionately before disclosing or changing personal data; avoid excessive identity proof.
-- Define scope across primary databases, file stores, search indexes, caches, analytics, processors and backups.
-- Document deletion propagation, backup expiry and legal-retention exceptions. Do not promise immediate erasure from immutable backups unless supported.
-- Preserve audit evidence of request, verification, decision, completion and exceptions without retaining deleted sensitive payloads.
-- Ensure export is authenticated, tenant-scoped, time-limited and delivered securely; prevent public or guessable download links.
-- Identify jurisdiction-specific deadlines and exemptions from current official law/regulator sources; do not invent universal deadlines.
-- Test access/export/correction/deletion workflows with synthetic data and verify tenant isolation.
+- Provide a clear, authenticated process for data access, correction, export, consent withdrawal, account deactivation and account deletion where applicable. Explain the difference between deactivation, deletion-request pending, and completed permanent deletion.
+- Before final deletion confirmation, show an itemized, account-specific inventory of data categories and linked services in scope, the proposed action for each category, expected timing, and every legal/contractual retention exception. Distinguish data to be deleted, anonymized, retained by law, awaiting downstream acknowledgement, or awaiting backup expiry. Do not expose secrets or unnecessary sensitive payloads in this preview.
+- Use a two-stage lifecycle: `ACTIVE -> DELETION_PENDING -> FINALIZING -> DELETED`. A seven-calendar-day recovery window begins only after the authenticated request is accepted. Display the exact deadline and timezone. Do not irreversibly purge primary data during this window.
+- Require fresh server-side verification of the current password against the existing password verifier and a fresh, purpose-bound, single-use email OTP sent only to the already verified primary email. Bind OTP to account, deletion-request ID, purpose, session generation and expiry. A pending email-change address must not replace the verified destination. Enforce attempt/resend limits, replay protection and uniform responses.
+- Apply the account's existing required MFA/step-up assurance in addition to password and email OTP where policy requires it. Email OTP alone is not high-assurance MFA for privileged actions.
+- Require explicit final confirmation after the inventory and warning. Use a state-changing POST/API operation with CSRF protection for cookie sessions, server-side authorization, idempotency and atomic state transition. Never delete through GET or client-only controls.
+- On acceptance, immediately revoke existing sessions, refresh tokens, API tokens, app passwords, device grants and delegated agent credentials; invalidate password-reset and pending authentication challenges; block new sign-in and privileged activity. Preserve only a narrowly scoped recovery path.
+- Notify the verified account owner of acceptance and the exact recovery deadline. Do not include OTPs, passwords, tokens or sensitive data in notifications or URLs.
+- Recovery before the deadline requires fresh password verification, fresh purpose-bound email OTP and any required MFA. Atomically transition `DELETION_PENDING -> ACTIVE`, cancel queued purge jobs, rotate/re-establish sessions safely and notify the owner. A stale worker must re-check state and deadline immediately before every destructive batch.
+- After the deadline, atomically enter `FINALIZING` and run an idempotent, resumable deletion workflow. Re-check request ID, account state, deadline, legal holds and authorization before each batch. Use durable progress/outbox records, bounded retries, concurrency locks and reconciliation.
+- Map deletion across primary databases, uploaded files, object stores, AI memory, RAG chunks/embeddings/vector indexes, search indexes, caches, analytics, logs, exports, derived data, email providers, connected apps, subprocessors and downstream processors. Track each target's acknowledgement or documented limitation.
+- Define backup treatment honestly. Backups may expire on a documented schedule; prevent deleted data from being restored into active service without reapplying deletion tombstones. Use per-account cryptographic erasure only when key isolation, key backups, replicas and restore compatibility are verified. Do not promise instant deletion from every backup.
+- Retain only minimum audit metadata needed to prove request, verification, deadline, outcome and exceptions. Never retain passwords, OTPs, authentication secrets or deleted payloads in the audit record.
+- Identify jurisdiction-specific rights, deadlines, legal holds, tax/accounting requirements and exceptions from current official sources and qualified counsel. Do not invent a universal deadline or erase records that must lawfully be retained.
+- Show a completion report with completed, pending, retained-by-law and unavailable/downstream items. Mark `DELETED` only when required targets are reconciled or an approved exception is recorded.
+- Test synthetic account deletion for tenant isolation, wrong-password/OTP, expiry/replay, rate limits, concurrent recovery-versus-purge, worker retry, partial downstream failure, backup restore and legal-hold paths.
 
 ## 39. Universal Template Compliance Automation Engine
 

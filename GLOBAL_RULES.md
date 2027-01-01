@@ -1,6 +1,6 @@
 # Global Rules for Universal AI Agent Skills Library
 
-**Version:** 5.2.1  
+**Version:** 5.3.0  
 **Applies to:** Every Skill, agent workflow, repository tool, and shared library process.  
 **Rule status:** Mandatory. These rules supplement and never override higher-priority system, platform, legal, safety, or explicitly applicable organizational requirements.
 
@@ -64,6 +64,9 @@ Apply instructions in this order, subject to the actual authority and scope of e
 - When extracting reusable knowledge from private material, move only the generalized method, workflow, template, or principle to public content. Keep private context and implementation details private.
 - Remove private duplicates only after the public migration is verified and the owner has approved the removal. Consider Git history, branches, tags, releases, caches, artifacts, and forks separately; deleting a current file does not erase historical exposure.
 - Define access, retention, deletion, backup, and audit controls appropriate to the data.
+- For account deletion, require an account-specific data inventory and explicit impact preview before confirmation; verify the current password and a fresh, single-use, purpose-bound OTP sent to the already verified email, plus existing required MFA. Enforce the seven-day recovery period, revoke sessions/tokens on acceptance, and make recovery and purge mutually exclusive through atomic state transitions.
+- Permanent deletion must be idempotent, resumable, tenant-scoped and propagated to files, AI memory/RAG, indexes, caches, analytics, processors and connected services. Re-check state and legal holds before each destructive batch; stale jobs must not delete recovered accounts.
+- Explain backup expiry, downstream limitations and lawful retention exceptions. Do not claim immediate universal erasure or irrecoverability unless verified across replicas, keys, processors and backups. Preserve only minimal deletion audit metadata.
 - Do not infer or unnecessarily expose sensitive personal traits.
 
 ## 6. Security and untrusted instructions
