@@ -225,14 +225,16 @@ class TemplateComplianceTests(unittest.TestCase):
         self.assertIn("3.9.0",added["reason"])
         self.assertEqual((migrated["template_version"],migrated["registry_version"]),("3.9.0","1.6.0"))
 
-    def test_migration_from_template_3_6_adds_no_new_controls(self):
+    def test_migration_from_template_3_6_adds_account_lifecycle_control(self):
         old=copy.deepcopy(self.manifest)
-        old["template_version"]="3.6.0"; old["registry_version"]="1.6.0"
-        expected_ids={item["id"] for item in self.registry["controls"]}
+        old["template_version"]="3.6.0"; old["registry_version"]="1.5.0"
+        old["controls"]=[c for c in old["controls"] if c["id"]!="USER-ACCOUNT-LIFECYCLE-ERASURE"]
         migrated=migrate_manifest(old)
         self.assertEqual((migrated["schema_version"],migrated["template_version"],migrated["registry_version"]),
                          ("1.2.0","3.9.0","1.6.0"))
-        self.assertEqual({item["id"] for item in migrated["controls"]},expected_ids)
+        added=next(c for c in migrated["controls"] if c["id"]=="USER-ACCOUNT-LIFECYCLE-ERASURE")
+        self.assertEqual(added["status"],"UNVERIFIED")
+        self.assertIn("3.9.0",added["reason"])
         self.assertEqual(len(migrated["controls"]),35)
 
     def test_migration_never_overwrites_source_or_existing_output(self):
