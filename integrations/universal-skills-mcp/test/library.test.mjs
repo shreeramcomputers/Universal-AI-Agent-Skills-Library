@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import {
   DOCS, REPO, assertSkillId, createLibrary, searchCatalogue, validateCatalogue
 } from '../src/library.mjs';
+import {
+  parseTemplateSections,
+  searchTemplateSections,
+  readTemplateSection,
+  selectRelevantTemplateSections
+} from '../src/template.mjs';
 
 const SHA = 'a'.repeat(40);
 const catalogue = {
@@ -26,9 +32,11 @@ function fakeFetchFactory() {
     ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/CATALOG.json', JSON.stringify(catalogue)],
     ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/skills/mcp-and-api-integration/SKILL.md', '# MCP Skill\nFull body.'],
     ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/skills/frontend-ui-engineering/SKILL.md', '# Frontend Skill\nFrontend body.'],
-    ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/GLOBAL_RULES.md', '# Global rules\nRule A.'],
+    ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/GLOBAL_RULES.md', '# Global rules\n- Must preserve the trust boundary.\nRule A.'],
     ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/SKILL_RULES.md', '# Skill rules\nRule B.'],
-    ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/docs/MCP_SERVER.md', '# MCP guide\nGuide body.']
+    ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/docs/MCP_SERVER.md', '# MCP guide\nGuide body.'],
+    ['https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + SHA + '/docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md',
+      '# Universal Template\n\n## 4. Product architecture — one system, clean boundaries\nMandatory required server-side authorization.\n\n## 12. Security baseline — implement, verify and record\nRecommended rate limiting and mandatory SSRF controls.']
   ]);
   const fetcher = async url => {
     const key = String(url);
@@ -143,4 +151,40 @@ test('coalesces concurrent snapshot reads and rejects oversized files', async ()
   assert.equal(requests.filter(url => url.endsWith('/commits/main')).length, 1);
   const limited = createLibrary({ fetcher, maxBytes: 8 });
   await assert.rejects(limited.status(), /512 KiB safety limit/);
+});
+
+test('retrieves and searches bounded Universal Template sections', async () => {
+  const { fetcher } = fakeFetchFactory();
+  const library = createLibrary({ fetcher, pinnedSha: SHA });
+  const section = await library.readTemplateSection({ section: '4' });
+  assert.equal(section.section.section_number, '4');
+  assert.equal(section.source.path, 'docs/UNIVERSAL_SECURE_WEB_SYSTEM_TEMPLATE.md');
+  assert.match(section.section.content_sha256, /^[a-f0-9]{64}$/);
+  await assert.rejects(library.readTemplateSection({ section: 'unknown-section' }), /Unknown Universal Template section/);
+
+  const search = await library.searchTemplate({ query: 'SSRF', limit: 5 });
+  assert.equal(search.matching, 'Case-insensitive lexical matching; not semantic/vector search.');
+  assert.ok(search.results.some(item => item.section_number === '12'));
+});
+
+test('Template section parser ignores headings inside fenced examples', () => {
+  const text = '## 1. One\ntext\n```md\n## Verdict\nexample\n```\n\n## 2. Two\nmore';
+  const sections = parseTemplateSections(text);
+  assert.deepEqual(sections.map(section => section.section_number), ['1', '2']);
+});
+
+test('adds relevant Template guidance and structured uncertainty to task context', async () => {
+  const { fetcher } = fakeFetchFactory();
+  const library = createLibrary({ fetcher, pinnedSha: SHA });
+  const context = await library.taskContext({
+    skillNames: ['mcp-and-api-integration'],
+    taskSummary: 'Build a secure MCP API integration with SSRF controls',
+    includeGlobalRules: true,
+    includeSkillRules: true
+  });
+  assert.ok(context.task_summary);
+  assert.ok(context.template_guidance.length);
+  assert.ok(context.applicable_mandatory_rules.length);
+  assert.ok(context.known_limitations.some(text => /lexical/i.test(text)));
+  assert.ok(context.security_constraints.some(text => /untrusted/i.test(text)));
 });
