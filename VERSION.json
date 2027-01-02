@@ -1,11 +1,11 @@
 {
   "repository": "shreeramcomputers/Universal-AI-Agent-Skills-Library",
-  "version": "4.8.0",
-  "release_date": "2027-01-01",
+  "version": "4.9.0",
+  "release_date": "2027-01-02",
   "versioning": "SemVer 2.0.0",
   "components": {
     "ai_repository_context": "1.23.0",
-    "catalogue": "4.5.3",
+    "catalogue": "4.5.4",
     "global_rules": "5.3.0",
     "skill_rules": "5.10.0"
   }

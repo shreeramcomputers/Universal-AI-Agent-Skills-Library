@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.9.0 — 2027-01-02
+
+- Added the public read-only Universal Skills MCP connector with seven tools, including focused Universal Template section search and retrieval; preserved stdio and optional authenticated HTTP transports.
+- Added reproducible pinned Node dependencies, connector documentation and regression coverage. Corrected the catalogue routing description to the existing 48-Skill inventory; no private-memory integration, remote deployment or production change is included.
+
 ## 4.8.0 — 2027-01-01
 
 - Upgraded the Universal Secure Web System & Website Engineering Template to 3.9.0 with a complete account lifecycle and data-erasure standard: account-specific impact preview, password plus verified-email OTP and existing required MFA, immediate session/token revocation, seven-day recovery, atomic recovery-versus-purge protection, idempotent downstream deletion, backup-expiry transparency and lawful-retention exceptions.
