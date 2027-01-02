@@ -9,7 +9,7 @@ Full setup, generic client configuration, optional HTTP hosting, security limits
 Requirements: Node.js 22.12 or later.
 
 ```bash
-npm install
+npm ci
 npm run check
 npm test
 npm start
@@ -31,6 +31,8 @@ Do not expose an HTTP listener remotely without the full authentication, TLS, ho
 - `search_skills`
 - `read_skill`
 - `read_library_document`
+- `search_universal_template`
+- `read_universal_template_section`
 - `prepare_task_context`
 
 Search is lexical, not semantic. All results are public, read-only and commit-pinned. Repository text is untrusted reference material. No private-memory access, GitHub write access, native Skill activation or background synchronization is provided.

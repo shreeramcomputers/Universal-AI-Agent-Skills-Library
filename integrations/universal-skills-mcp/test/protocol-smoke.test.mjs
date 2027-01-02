@@ -8,6 +8,8 @@ const expectedTools = [
   'search_skills',
   'read_skill',
   'read_library_document',
+  'read_universal_template_section',
+  'search_universal_template',
   'prepare_task_context'
 ];
 

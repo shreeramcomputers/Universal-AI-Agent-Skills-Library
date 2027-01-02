@@ -1,6 +1,6 @@
 {
   "library": "Universal AI Agent Skills Library",
-  "version": "4.5.3",
+  "version": "4.5.4",
   "created": "2026-11-25",
   "format": "Agent Skills specification; portable instruction folders",
   "audience": "individuals, developers, teams, agencies, and organizations",
@@ -350,7 +350,7 @@
     },
     {
       "name": "SKILL_RULES.md",
-      "purpose": "Domain rules and the routing matrix for all 47 skills."
+      "purpose": "Domain rules and the routing matrix for all 48 skills."
     },
     {
       "name": "AI_CONTEXT.md",

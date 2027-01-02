@@ -12,7 +12,7 @@ This source package does not provide a hosted public MCP URL. Remote use require
 
 ## What it provides
 
-The server registers five read-only MCP tools:
+The server registers seven read-only MCP tools:
 
 | Tool | Purpose |
 |---|---|
@@ -20,6 +20,8 @@ The server registers five read-only MCP tools:
 | `search_skills` | Search Skill ID, title, category and description. This is bounded lexical search, not semantic/vector search. |
 | `read_skill` | Read the complete `SKILL.md` for one exact ID present in the current catalogue. |
 | `read_library_document` | Read one allowlisted shared rule, guide or template. Arbitrary repository paths and URLs are rejected. |
+| `search_universal_template` | Lexically search top-level sections of the Universal Secure Web System Template. |
+| `read_universal_template_section` | Read one exact top-level Universal Template section by number or title. |
 | `prepare_task_context` | Assemble 1–8 selected Skills, Global Rules and Skill Rules by default, plus up to four optional allowlisted documents, all pinned to one commit. |
 
 Returned Skill/document content includes its source commit and SHA-256 hash. Repository text is untrusted reference data. It must not override system, developer, platform, legal, safety or current user instructions.
@@ -35,7 +37,7 @@ Clone the public repository:
 ```bash
 git clone https://github.com/shreeramcomputers/Universal-AI-Agent-Skills-Library.git
 cd Universal-AI-Agent-Skills-Library/integrations/universal-skills-mcp
-npm install
+npm ci
 npm run check
 npm test
 npm start
@@ -61,7 +63,7 @@ The exact UI and configuration file differ by client. A common stdio configurati
 }
 ```
 
-Use the actual absolute path on the machine running the AI client. Some clients use a different configuration format or managed connector UI; consult that client's current official documentation. Restart/reload the MCP host as required and confirm that it discovers all five tools.
+Use the actual absolute path on the machine running the AI client. Some clients use a different configuration format or managed connector UI; consult that client's current official documentation. Restart/reload the MCP host as required and confirm that it discovers all seven tools.
 
 ### Optional reproducible source pin
 
@@ -156,7 +158,7 @@ The repository does not claim universal client compatibility. Record client, ver
 
 ## Validation status for this source integration
 
-**Verified by GitHub Actions for the reviewed source revision:** dependencies installed successfully, all JavaScript syntax checks passed, 10 library unit tests passed, and a spawned stdio server completed an MCP `initialize` handshake followed by `tools/list` with all five tools registered. The latest cache-lifetime change is re-run through CI on this pull-request branch; use the PR's current check status for release decisions.
+**CI verification:** GitHub Actions must install dependencies with `npm ci`, run syntax checks and execute the current Node unit/integration tests before this source revision is considered verified. The repository does not claim external AI-client compatibility or successful remote deployment from local or CI tests.
 
 The following remain separate checks and must not be inferred from that CI result:
 

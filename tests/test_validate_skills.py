@@ -1,4 +1,5 @@
 """Tests for YAML parsing, interaction contracts, and redacted credential scanning."""
+import json
 import sys
 import tempfile
 import unittest
@@ -120,6 +121,21 @@ class FrontmatterTests(unittest.TestCase):
             errors, warnings = validate_skill(file, root)
             self.assertEqual(errors, [])
             self.assertEqual(warnings, [])
+
+
+class CatalogueConsistencyTests(unittest.TestCase):
+    def test_catalogue_count_matches_directories_names_and_routing_description(self):
+        catalogue = json.loads((ROOT / "CATALOG.json").read_text(encoding="utf-8"))
+        directories = sorted((ROOT / "skills").glob("*/SKILL.md"))
+        entries = catalogue["skills"]
+        names = [entry["name"] for entry in entries]
+        skill_count = len(directories)
+        self.assertEqual(catalogue["skill_count"], skill_count)
+        self.assertEqual(len(entries), skill_count)
+        self.assertEqual(len(set(names)), skill_count)
+        self.assertEqual(sorted(directory.parent.name for directory in directories), sorted(names))
+        skill_rules = next(item for item in catalogue["shared_files"] if item["name"] == "SKILL_RULES.md")
+        self.assertIn(str(skill_count), skill_rules["purpose"])
 
 
 class CredentialScanTests(unittest.TestCase):
